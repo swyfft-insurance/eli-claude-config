@@ -15,10 +15,11 @@
 
 ### Steps
 
-1. **Start from the ticket's evidence:** record IDs, attachments, log queries, repro steps. Someone else's diagnosis, the ticket's included, is a starting point: verify each of its claims.
-2. **Read the code to find where to look.** Read the full inheritance chain, base to leaf, before saying what a class does or doesn't override.
-3. **Pin down what happened to the failing records:** prod-copy queries (Eli runs them), and log searches through `/search-logs` with the ticket's query run verbatim.
-4. **Write a test that recreates the failing record** from that data and reproduces the failure on current code.
+1. **A bug that is a failing test is reproduced by running that test.** Run it unchanged before anything else. A separate reproducing test may come on top of it, never instead of it.
+2. **Start from the ticket's evidence:** record IDs, attachments, log queries, repro steps. Someone else's diagnosis, the ticket's included, is a starting point: verify each of its claims.
+3. **Read the code to find where to look.** Read the full inheritance chain, base to leaf, before saying what a class does or doesn't override.
+4. **Pin down what happened to the failing records:** prod-copy queries (Eli runs them), and log searches through `/search-logs` with the ticket's query run verbatim.
+5. **Write a test that recreates the failing record** from that data and reproduces the failure on current code.
 
 ### What each kind of evidence proves
 

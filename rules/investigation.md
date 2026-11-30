@@ -18,6 +18,10 @@ Before drawing a conclusion from a beta record or log line, place it in that cyc
 - **Never suspect established infrastructure.** Treat core Swyfft components (ClosedSets, DI, EF, equality operators) like Microsoft framework code: assume they work unless one is itself the subject of the feature or bug being worked on. A defect in one would fail hundreds of tests, not a handful.
 - **Read the full inheritance chain**, base to leaf, before saying what a class does or doesn't override.
 
+## A bug that is a failing test is reproduced by running that test
+
+When the bug is a failing test, reproducing it means running that test, unchanged, before anything else. A separate reproducing test may come on top of it, never instead of it.
+
 ## Git history investigation
 
 To find when or why something changed, always scope to a file or method. Never sweep whole-repo history; a hook blocks unscoped `git log -S` and bare `git log`. Prefer `/eli--file-history`. Commands:
