@@ -30,6 +30,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
 
 4. **Settle the design from the ticket and what discovery found:**
    - **The smallest change that meets the AC.** A repo convention or another ticket's precedent never justifies more, and a mechanism the ticket names is the design.
+   - **Same requirement, same behavior.** When the ticket gives several carriers, configs or product lines the same requirement, the design gives all of them the same behavior. A difference in how those carriers or configs are built today, such as an element one has and another lacks, is code to change, never a reason for their behavior to diverge. A design where their behavior diverges is unacceptable.
    - **Design against `development` plus Eli's open PRs.** Their code isn't on `development` yet and merges soon. When one changes code the design touches, the plan stacks on that PR instead of writing a second copy of its code.
    - **Post-bind work, or work that straddles the line, is Eli's call to do or hand off.**
    - **A question goes to Eli only when the ticket's words support two readings that produce different code, or the ticket conflicts with the code or a rule.**
@@ -227,7 +228,7 @@ Only two skips:
 
 ### AC coverage map
 
-- **A table mapping every AC to the subsection that covers it.**
+- **A table mapping every AC to the test that proves it.** Each row names a test, or a theory row, that fails when the AC isn't met, for every carrier, config or product line the AC covers. One test can cover several rows. A code step or manual QA alone is not coverage.
 
 ### Checklist
 
