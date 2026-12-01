@@ -1,6 +1,6 @@
 ---
 name: eli--review-prs-parallel
-description: Review multiple GitHub PRs in parallel using one subagent per PR. Use when the user wants you to review a batch of PRs (e.g., "review all these", "review the open PRs", a pasted list of PR titles/numbers). Enforces the hard caps from `~/.claude/rules/pre-pr-review.md` (5 min, 15 files, 1-level trace, 600 words, stop-early) so subagents don't burn unbounded tokens.
+description: Review multiple GitHub PRs in parallel using one subagent per PR. Use when the user wants you to review a batch of PRs (e.g., "review all these", "review the open PRs", a pasted list of PR titles/numbers). Enforces the hard caps from `~/.claude/rules/pre-pr-review.md` (time and file caps sized to each PR, 1-level trace, 600 words, stop-early) so subagents don't burn unbounded tokens.
 ---
 
 # Parallel PR Review
@@ -75,7 +75,7 @@ gh pr view <NUM> --repo swyfft-insurance/swyfft_web --json files --jq '.files[] 
 
 ### 2. Fan out
 
-Send a single message with one `Agent` (`general-purpose`) tool call per PR, in parallel. Use this prompt template — fill in `{NUM}`, `{TITLE}`, `{AUTHOR}`, `{TICKETS}`, and any `{DRAFT_NOTE}` flag:
+Send a single message with one `Agent` (`general-purpose`) tool call per PR, in parallel. Use this prompt template — fill in `{NUM}`, `{TITLE}`, `{AUTHOR}`, `{TICKETS}`, `{MINUTES}`, `{FILE_COUNT}` and `{OTHER_FILES}` (the last three sized to each PR), and any `{DRAFT_NOTE}` flag:
 
 ```
 Review PR #{NUM} on swyfft-insurance/swyfft_web for fundamental bugs and red flags only.
@@ -89,8 +89,8 @@ Ticket(s): {TICKETS or "No ticket — cleanup work"}
 Apply full review rigor regardless of any existing approvals or change-requests on the PR — Eli asked for your independent assessment.
 
 HARD CAPS:
-- 5-minute time budget. Stop and report what you have if approaching limit.
-- Read at most 15 files.
+- {MINUTES}-minute time budget. Stop and report what you have if approaching limit.
+- Read the {FILE_COUNT} files in the PR's diff and at most {OTHER_FILES} other files.
 - Trace callers/callees at most 1 level deep.
 - Output under 600 words.
 - Stop early if you find a Critical issue.

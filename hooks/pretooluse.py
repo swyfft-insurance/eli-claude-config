@@ -41,7 +41,8 @@ def missing_review_caps(prompt):
     if not section:
         return []
     caps = re.findall(r'^- \*\*[^*]+\*\*: "([^"]+)"', section.group(1), re.M)
-    return [cap for cap in caps if cap not in prompt]
+    return [cap for cap in caps
+            if not re.search(re.sub(r"\b[NM]\b", r"\\d+", re.escape(cap)), prompt)]
 
 
 AGENT_TIME_BUDGET = re.compile(r"Spend no more than \d+ minutes")
@@ -609,7 +610,7 @@ def main():
             if missing:
                 print(
                     "BLOCKED: this /review-pr agent prompt is missing the hard caps from "
-                    "pre-pr-review.md. Append each sentence below verbatim and retry:\n"
+                    "pre-pr-review.md. Append each sentence below, with N and M filled in for this PR, and retry:\n"
                     + "\n".join(f"- {cap}" for cap in missing),
                     file=sys.stderr,
                 )

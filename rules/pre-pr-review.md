@@ -6,10 +6,10 @@ audited-by: []
 
 ## Every Agent prompt MUST include hard caps
 
-The project's `/review-pr` prompt template has no time, file or output caps. Subagents are fine; their prompts carry the caps below.
+The project's `/review-pr` prompt template has no caps. Before spawning each reviewer or claim-verifier, size its caps to the PR and write them into its prompt, so the agent is told exactly what to review and how long to spend:
 
-- **Time budget**: "Spend no more than 5 minutes. If approaching the limit, stop and report what you have."
-- **File-read cap**: "Read at most 15 files."
+- **Time budget**: "Spend no more than N minutes. If approaching the limit, stop and report what you have." N fits the PR: its file count and how much of the diff is production code.
+- **File-read cap**: "Read the N files in the diff and at most M other files." N is the diff's file count, or for a claim-verifier the files its candidates name. M covers the rule files, docs and callers the review needs.
 - **Trace depth cap**: "Don't trace callers/callees more than 1 level deep unless the diff explicitly shows a cross-file integration."
 - **Output cap**: "Report under 600 words."
 - **Stop-early instruction**: "If you find a Critical issue early, stop and report it. Don't keep tracing."
@@ -18,11 +18,11 @@ This overrides `/review-pr`'s "Fill in the values and change nothing else": its 
 
 Never use these phrases in an Agent prompt: "Be thorough", "Trace 2-3 levels up and down", "Look hard for them", "Read enough surrounding context", or "Question your assumptions" without a scope limit.
 
-`~/.claude/hooks/pretooluse.py` blocks a `/review-pr` agent whose prompt lacks any of these sentences. It reads them from this section, so keep each cap a bullet with its sentence in double quotes.
+`~/.claude/hooks/pretooluse.py` blocks a `/review-pr` agent whose prompt lacks any of these sentences. It reads them from this section, with each N or M matching any number, so keep each cap a bullet with its sentence in double quotes.
 
 ## If a delegated review runs over
 
-A capped `/review-pr` run takes at most 10 minutes: 5 for the reviewer, then 5 for the claim-verifiers, which run in parallel. That is the estimate given before the run starts, and 15 minutes is where it is abandoned.
+A `/review-pr` run's estimate is the reviewer's time budget plus the claim-verifiers' (they run in parallel), stated before the run starts along with the caps chosen.
 
 Past 1.5x your estimated upper bound, abandon it with TaskStop immediately, without asking. Never stretch the estimate after the fact: if you said "3–8 minutes" and it's at 12, the estimate was wrong; say so and act on the real elapsed time. A runaway subagent burns tokens against Eli's session budget while producing nothing. Offer to abandon as soon as time slips.
 
