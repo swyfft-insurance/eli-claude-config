@@ -67,7 +67,7 @@ The flow:
    ```
 
    Never remark on the name mismatch. Run `RaterFileContents_ShouldMatchCaptured` alone, by method, on one leaf per distinct rater file. The baseline diff must be the planned edits and the `version_history` row, nothing else. The diff doesn't see formatting, so read the highlights back through Excel. Any mismatch: HARD STOP.
-5. **Upload after the PR is up.** Once the PR carrying the edited rater exists, open the SharePoint folder page. Eli drags the file in, and SharePoint saves it as a new version.
+5. **Upload after the PR is up.** Once the PR carrying the edited rater exists, open the SharePoint folder page, and open File Explorer with the edited file selected (`explorer.exe /select,"<path>"`). Eli drags the file in, and SharePoint saves it as a new version.
 6. **Tell the actuaries, last.** The channel message goes out only after that PR exists, links it, and covers every rater edit in one message. Nothing follows it.
 
 ### Rater-edit pitfalls (MANDATORY)
