@@ -170,15 +170,16 @@
   "enabledPlugins": {},
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
     }
   },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "preferredNotifChannel": "iterm2_with_bell",
-  "fileCheckpointingEnabled": false,
   "idleCompaction": false,
+  "fileCheckpointingEnabled": false,
   "autoMode": {
     "allow": [
       "$defaults",
