@@ -112,9 +112,6 @@ verdict. This is where the draft fails, and the exclusions fail hardest:
   answered.
 - **a story appearing twice, or under the wrong day.** The day is the one the rules assign, not the
   one the most visible activity landed on.
-- **the comment-traffic bullet.** Eli's own comments, Copilot review bodies and empty approvals are
-  excluded by name. A bullet built from any of them is a violation, and so is a placeholder standing
-  in for traffic that does not exist.
 - **the bullet cap, and the ticket-ID placement.**
 
 Two traps. A rule that excludes something is satisfied only by the thing being absent, never by the
