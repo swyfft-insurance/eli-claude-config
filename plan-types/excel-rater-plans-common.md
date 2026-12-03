@@ -84,6 +84,7 @@ The flow:
 Recorded:
 
 - **Address every cell through `Range("B42")`.** In PowerShell 7 COM, assigning text to `.Value2` through `Cells.Item(row, column)` throws `Unable to cast object of type 'System.String' to type 'System.Int32'`.
+- **Open the folder the size check listed, at the same path.** The size check lists `file:///<driveId>/<folder path>`. Open `https://swyfft2.sharepoint.com/sites/swyfft-developmentsite/Shared%20Documents/<folder path>`, URL-encoded. Never build a folder link any other way.
 
 ## What a message to the channel is for
 
