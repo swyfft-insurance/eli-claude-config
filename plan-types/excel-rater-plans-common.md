@@ -57,6 +57,12 @@ The flow:
    - **Eli approves the edit list before Excel opens:** every cell and its new content, every structural change (named range, sheet, tab name), and the `version_history` row word for word (date, analyst, text). Write only what was approved.
    - **Fill every changed cell orange (`#FFC000`) and turn every touched sheet's tab orange.** Add the `version_history` row, highlighted the same way.
    - **One `version_history` row per rater per ticket.** A later edit rewrites that row to cover every edit, with the latest edit's date.
+   - **The `version_history` row is written for the actuaries, the way they write theirs.** One or two plain sentences on what changed in how the rater rates, led by the ticket number (`SW-XXXXX: ...`). No cell addresses, formulas, named ranges or other mechanics: the edit list and the baseline diff carry those.
+   - **The edit list opens with a TLDR in rating terms, not cell addresses:** what the rater did before, what it does as delivered, what we propose, and how the change is versioned. Each changed cell then shows its current content beside its proposed content.
+   - **A formula an actuary may edit by hand stays short.** Split a long one, such as one wrapping two versions' formulas, across helper cells.
+   - **A helper goes where there's real room for it and where it makes sense for what it holds.** An empty cell isn't free when the area is reserved for the rater's structure, such as the empty columns beside the `Rating_Algorithm` waterfall. Never insert or move cells to make room, so the baseline diff stays the planned edits only.
+   - **Label each helper in the cell immediately to its left, fit that column to the label, and outline the pair.**
+   - **The label says exactly what the helper holds, in the rater's words.** It never reads as a different factor, row or table of the rater than the one the value comes from.
    - **Adding a row to a lookup table.** Excel expands a referencing formula's range only when the insert lands strictly inside it: with `$6:$9`, inserting at 7, 8 or 9 gives `$6:$10`, while inserting at 6 or 10 leaves the new row outside the lookup, where it silently never matches. Insert cells shifted down, scoped to the table's own columns (name the range, e.g. `A7:L7`), never a whole row: rater sheets park second tables beside the first, so check the baseline for one. For an interior position, insert there and paste the one row. For a first or last position, insert one row in from that edge and paste two rows, the new value and the one it displaced. In the baseline diff, a referencing formula still carrying the old range means the insert was at an edge.
 4. **Verify before anything else runs.** Place the edited file in the repo `Data` folder. The delivered filename never matches the repo path (`Data/` paths carry a carrier and no date), and a carrier in the delivered name doesn't scope the delivery. The hashes under `Data/` decide which carrier files are one rater, and so which files the delivery covers:
 
@@ -150,6 +156,8 @@ Every message, for an edit made on SharePoint or one handed to them, carries:
 ## Implement the seeder first
 
 - **Implementation starts after discovery, never before the diff.** Within it the order is seeder, then a green full reseed, then premium, rater service, elements and validation. The seeder is the first layer that reads the actual sheets, so layout and opt-in breakage surface there.
+- **Plan for one seed.** Everything the seed reads goes in before it: seeder changes, new configs, their `QuoteDefinitions.txt` rows and their NONPROD overrides. Reseed again only when later work changes something seeded.
+- **Planning checks every seeded sheet the diff touches against the seeder that reads it.** A table that moved needs a seeder change. A table that became formulas stops being seeded, and the premium generator computes those values instead.
 
 ## Deprecated and run-off carriers are out of scope (MANDATORY step)
 
