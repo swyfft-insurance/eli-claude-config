@@ -12,9 +12,25 @@ Authoritative rules — read these first if you haven't already:
 - `~/.claude/rules/pr-theirs-review.md` — process, comment types, Review actions table.
 - `~/.claude/rules/pre-pr-review.md` — hard caps and banned phrases for subagent prompts.
 
+## Default search query
+
+```
+is:pr is:open user-review-requested:@me -author:chrisharrington
+```
+
 ## Arguments
 
-The user provides PR numbers (e.g., `/eli--review-prs-parallel 20570 20572 20576`) OR pastes a list of PR titles/numbers from the GitHub UI. If unclear, parse the user message for `#NNNNN` patterns. If none found, ask which PRs.
+The user gives one of:
+
+- **PR numbers**, e.g. `/eli--review-prs-parallel 20570 20572 20576`.
+- **A pasted list** of PR titles and numbers from the GitHub UI. Parse the message for `#NNNNN` patterns.
+- **A GitHub search query**, e.g. `/eli--review-prs-parallel is:pr is:open review-requested:@me`. Run it verbatim, adding and dropping no qualifiers. The PRs it returns are the batch:
+
+  ```bash
+  gh pr list --repo swyfft-insurance/swyfft_web --search "<query>" --json number,title,author,baseRefName,headRefName,isDraft,headRefOid
+  ```
+
+With no argument, run the query in § "Default search query".
 
 If the user says "review all the open ones that need review", resolve via:
 
