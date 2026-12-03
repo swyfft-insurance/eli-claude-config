@@ -31,6 +31,9 @@ Declaration order is functional: `GetAllValuesWithSortOrder()` reads it by refle
 ## What identifies a config/IStateConfig
 State, carrier, calculation method and version identify a config. State, carrier and version alone are exact in practice: no Commercial configs collide, and the only Homeowner collision is ClearBlue under the deprecated Iso method, whose colliding versions were never live together.
 
+## A live IStateConfig never changes
+Before changing any property of an `IStateConfig`, its `ByPerilVersionLookup` included, read `Swyfft.Services/Common/AGENTS.md` § "A live IStateConfig never changes".
+
 ## Generator and Lookup vs Config Versions
 Config, element generator and `ByPerilVersionLookup` versions are independent numbering schemes in Homeowner and Commercial. A new element generator takes the next number after the newest generator for its state, carrier and rating type (in `HomeownerDefaultElementGeneratorFactory.cs` or `UnityHelper_CommercialDefaultElements.cs`), never the version of the config it serves. The config appears only in that factory mapping. A new `ByPerilVersionLookup` carrier class starts at V1 (`Swyfft.Services/Common/CLAUDE.md`).
 
