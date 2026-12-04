@@ -77,9 +77,10 @@ For each pass, in order:
    section against every object in the diff it governs.
 3. Write one row per section, labeled `<file name> :: <heading>` (`csharp-patterns.md ::
    ClosedSets`). Several files share headings, so the file name is what tells their rows apart. The
-   row names each object the section governs and that object's verdict: **Satisfied**, or
-   **Violated** with the fix applied. A row that names no object ("nothing in the diff violates
-   it") is not a verdict, and neither is "the rest are fine". No sampling.
+   row names each object the section governs and that object's verdict: **Satisfied** with the
+   reason the object meets the section, or **Violated** with the fix applied. One verdict shared by
+   several objects is not a verdict, and neither is a row that names no object ("nothing in the
+   diff violates it") or "the rest are fine". No sampling.
 4. Fix every violation in this pass before starting the next, so later passes see the corrected
    code. A fix that would change an approved design, or that the rule leaves to Eli, is a hard
    stop, not a silent edit. So is a conflict between a repo rule and a personal rule: quote both,

@@ -110,6 +110,7 @@ First, before the pre-reads and the branch, for every ticket the plan covers, re
 Every type ends with these:
 
 1. **HARD STOP: code complete.** Tell Eli the diff is ready for his review in GitHub Desktop, without printing it, and ask him nothing else in that message. Wait for him to say his review is done. Only then ask to run the tests.
+   - **No build while his review is open.** Make the changes he asks for during the review without building. The build runs once he says the review is done.
 2. **HARD STOP: tests complete.** Report results and end the message with "Verification done? (y/n)".
 3. **HARD STOP: before irreversible actions** (push, PR, seeding, external posts). Wait for approval.
 

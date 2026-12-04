@@ -30,7 +30,7 @@ Site `swyfft-developmentsite`, library `Shared Documents`:
 
 - **The listing gives each file's name, size and `file:///` URI.** `sharepoint_search` gives a `webUrl` but not who modified the file; the delivering actuary comes from the channel post. Never ask Eli where a rater is.
 
-- **The agent downloads a rater itself; Eli uploads.** Opening a file's direct path with `Start-Process` makes Eli's default browser, which is signed in to SharePoint, save the file to `~/Downloads`. No other route reaches a rater's bytes: the connector won't open `.xlsm`, Graph file access needs tenant admin approval, and Playwright can't reach SharePoint (`Scripts/AgentHooks/validate-browser-url.ps1`). Uploading still goes through Eli (step 5).
+- **The agent downloads and uploads a rater itself.** To download, open the file's direct path with `Start-Process`. Eli's default browser, signed in to SharePoint, saves it to `~/Downloads`. To upload, follow flow step 5.
 
 ### Who to tag in the channel
 
@@ -51,7 +51,7 @@ The flow:
    - **Different size:** SharePoint changed after the rater was placed. Download it (step 2), place it in `Data/`, and read its baseline diff before editing.
    - **Not in `Data/` (a new state, carrier or product):** download it (step 2).
 2. **Download it yourself.**
-   - **Open the file's direct path with `Start-Process`, so the browser downloads it:** `https://swyfft2.sharepoint.com/sites/swyfft-developmentsite/Shared%20Documents/<folder path>/<file name>`. Never open a sharing link (`/:x:/r/…?…&web=1`), such as one in a Slack delivery post: it opens the file in Excel for the web instead. A folder page is only for the step 5 upload.
+   - **Open the file's direct path with `Start-Process`, so the browser downloads it:** `https://swyfft2.sharepoint.com/sites/swyfft-developmentsite/Shared%20Documents/<folder path>/<file name>`. Never open a sharing link (`/:x:/r/…?…&web=1`), such as one in a Slack delivery post: it opens the file in Excel for the web instead.
    - **Take it from `~/Downloads` right after,** and confirm its size matches the listing. Never ask Eli to download it, or whether it has downloaded. A repeat download is saved as `name (1).xlsm`.
 3. **Edit in desktop Excel through COM** (`New-Object -ComObject Excel.Application`). No other library writes a rater.
    - **Eli approves the edit list before Excel opens:** every cell and its new content, every structural change (named range, sheet, tab name), and the `version_history` row word for word (date, analyst, text). Write only what was approved.
@@ -73,8 +73,23 @@ The flow:
    ```
 
    Never remark on the name mismatch. Run `RaterFileContents_ShouldMatchCaptured` alone, by method, on one leaf per distinct rater file. The baseline diff must be the planned edits and the `version_history` row, nothing else. The diff doesn't see formatting, so read the highlights back through Excel. Any mismatch: HARD STOP.
-5. **Upload after the PR is up.** Once the PR carrying the edited rater exists, open the SharePoint folder page, and open File Explorer with the edited file selected (`explorer.exe /select,"<path>"`). Eli drags the file in, and SharePoint saves it as a new version.
-6. **Tell the actuaries, last.** The channel message goes out only after that PR exists, links it, and covers every rater edit in one message. Nothing follows it.
+5. **Upload after the PR is up, as its own step.** Once the PR carrying the edited rater exists, ask Eli to approve the upload. Then:
+   - **Stage the edited copy.** `~/Documents/RaterUploads/<ticket-folder>/` is the staging folder, a designed exception to `plan-mode.md` § "Ticket folder, plan, & artifacts". Through the PowerShell tool:
+     ```powershell
+     $edits = "$HOME\.claude\tickets\<ticket-folder>\artifacts\rater-edits"
+     $stage = "$HOME\Documents\RaterUploads\<ticket-folder>"
+     New-Item -ItemType Directory -Force $stage | Out-Null
+     Copy-Item "$edits\<rater file>" $stage -Force
+     $f = Get-Item "$stage\<rater file>"
+     "{0} | {1} | {2} | {3}" -f ($f.FullName -replace '\\','/'), $f.Length, (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower(), ((Get-FileHash $f.FullName).Hash -eq (Get-FileHash "$edits\<rater file>").Hash)
+     ```
+     The line prints the path, size and hash to upload, and `True` when the staged copy matches the edited copy.
+   - **Find the item id.** `read_resource` on `file:///<driveId>/<folder path>`, the size-check listing, gives the rater's item id.
+   - **Overwrite the SharePoint file.** Call `sharepoint_update_file` with `driveId`, `itemId`, `contentBase64` set to `sha256:<hash>:<path>`, and `expectedBytes` set to the size.
+   - **Confirm it landed.** Call `read_resource` on the same folder, and check that the rater's size equals the staged copy's. Reading the uploaded rater through the connector to confirm it landed is allowed. The HARD RULE covers reading a rater for rating work.
+
+   Nothing else happens in this step.
+6. **Tell the actuaries, last.** Draft the channel message after step 5 confirms the upload. The message goes out only after that PR exists, links it, and covers every rater edit in one message. Nothing follows it.
 
 ### Rater-edit pitfalls (MANDATORY)
 
@@ -84,8 +99,6 @@ The flow:
 Recorded:
 
 - **Address every cell through `Range("B42")`.** In PowerShell 7 COM, assigning text to `.Value2` through `Cells.Item(row, column)` throws `Unable to cast object of type 'System.String' to type 'System.Int32'`.
-- **Open the folder the size check listed, at the same path.** The size check lists `file:///<driveId>/<folder path>`. Open `https://swyfft2.sharepoint.com/sites/swyfft-developmentsite/Shared%20Documents/<folder path>`, URL-encoded. Never build a folder link any other way.
-
 ## What a message to the channel is for
 
 - **The actuaries build their next delivery from their SharePoint copy.** A message keeps their picture of their rater accurate and gives Blake and Ehren what they need to judge rate impact and versioning.

@@ -38,6 +38,12 @@ Personal behavioral rules live at the user level, project coding standards at th
 
 Never write a "What happened" note, an account of the incident that prompted a rule, in a rules file, CLAUDE.md, a skill or memory. State the rule.
 
+## An example in a rule explains itself
+
+An example in a rules file, skill or CLAUDE.md may cite real code, but it says what that code is, so the rule still makes sense once the code is renamed or deleted.
+- Wrong: "Related values share a nested class (`StampingFeeNY`, `VavePolicyFee`)." This means nothing to a reader who can't open those classes.
+- Right: "`StampingFeeNY` holds the NY stamping fee's rate through 2026, its rate from 2027, and the date the rate changes."
+
 ## Memory vs Rules
 
 Memory (`~/.claude/projects/*/memory/`) holds only project-specific facts that can't be derived from code. Behavioral rules never go there. Memory constraints:
