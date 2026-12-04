@@ -33,7 +33,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
    - **Same requirement, same behavior.** When the ticket gives several carriers, configs or product lines the same requirement, the design gives all of them the same behavior. A difference in how those carriers or configs are built today, such as an element one has and another lacks, is code to change, never a reason for their behavior to diverge. A design where their behavior diverges is unacceptable.
    - **Design against `development` plus Eli's open PRs.** Their code isn't on `development` yet and merges soon. When one changes code the design touches, the plan stacks on that PR instead of writing a second copy of its code.
    - **Post-bind work, or work that straddles the line, is Eli's call to do or hand off.**
-   - **A question goes to Eli only when the ticket's words support two readings that produce different code, or the ticket conflicts with the code or a rule.**
+   - **A question goes to Eli only when the ticket's words support two readings that produce different code, or the ticket conflicts with the code or a rule.** Questions that affect the outline are asked before the outline, one at a time. The outline goes for approval only once all of them are answered.
 5. **One message to Eli:** what the ticket asks for, what discovery found, the outline, and the tests, one line each (new, changed or run only; the behavior in plain words; unit, integration or acceptance; the test class). Not grouped by AC; build, audits and review left out. It ends with a go-ahead.
 6. **Write the plan from the outline Eli approved in step 5, run `/eli--plan-audit`, and ask "Execute now?"**
 
@@ -58,7 +58,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
 - **`plan.md`**: opens with a header listing every `SW-XXXXX` with its YouTrack link, and the title(s). Tracked in git.
 - **`artifacts/`**: every dump the work produces. Bulky dumps are gitignored. `artifacts/db-queries/` (query SQL and results) and `artifacts/pr/` (PR body files) are tracked in git.
 
-- **Nothing goes loose or in sibling folders.** The dump scripts (`read-ticket`, `Run-DotnetTest`, `Run-Seed`, `Search-SolarWinds`, etc.) take the ticket folder name and write into its `artifacts/`.
+- **Nothing goes loose or in sibling folders.** The dump scripts (`read-ticket`, `Run-DotnetTest`, `Run-Seed`, `Search-SolarWinds`, etc.) take the ticket folder name and write into its `artifacts/`. The one designed exception is `~/Documents/RaterUploads/<ticket-folder>/`, which holds copies of edited raters staged for upload to SharePoint (`~/.claude/plan-types/excel-rater-plans-common.md` flow step 5).
 
 ## Plan File Preamble
 

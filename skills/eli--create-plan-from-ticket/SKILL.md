@@ -11,7 +11,7 @@ No ticket ID: ask for it.
 
 1. `Read` every file in `~/.claude/rules/*.md`, `plan-mode.md` included.
 2. Follow `plan-mode.md` Part A. As soon as `/eli--read-ticket` returns, rename the chat: `python ~/.claude/scripts/rename-chat.py "SW-XXXXX <YouTrack title>"`.
-3. Before the outline message, Eli gets only two messages: the Develop-move y/n when the ticket isn't in Develop yet, and the plan-type message. Never present a discovery finding before the outline message. A question from Eli gets its answer at any point.
+3. Before the outline message, Eli gets only the Develop-move y/n when the ticket isn't in Develop yet, the plan-type message, and the questions that affect the outline, one per message. A question carries the finding it depends on. No other discovery finding comes before the outline message. A question from Eli gets its answer at any point.
 
 ## Plan-type message
 
@@ -41,9 +41,8 @@ Write it to `~/.claude/tickets/<ticket-folder>/artifacts/plan-messages/outline.m
     **Change:**
     - <one sentence per thing the plan adds to Asks: how the code meets it, or work beyond it; never a restatement of Asks>
     **Tests:**
-    - <one sentence per test: new, changed or run only, the behavior it proves, its level, and `<TestClass>`>
+    - <New, Changed or Run only>, <unit, integration or acceptance>: <the behavior it proves>, `<TestClass>`
 
-    <only a question `plan-mode.md` Part A step 4 allows, as its own numbered question with lettered options>
     <N>. Is the outline above approved?
        <N>a. Approved: I write the plan (Recommended)
        <N>b. Not approved: you say what changes

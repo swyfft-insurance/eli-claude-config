@@ -6,17 +6,13 @@ files. The skill has exactly two jobs.
 ## Job 1: Re-present the last message with its questions formatted
 
 Re-read the last message you sent before this skill was invoked. Output it again with its
-information intact. The only change: every question or decision you put to Eli, including ones
-buried in prose, multi-part asks and implicit "which way?" forks, moves into one list at the end,
-formatted like this:
+information intact. The only change: the question you put to Eli moves to the end, formatted like
+this. A message carries at most one complex question (`talking-to-eli.md` § "Be concise"). Any
+other complex question waits for a later message.
 
     1. <question>?
        1a. <option> (Recommended)
        1b. <option>
-
-    2. <question>?
-       2a. <option>
-       2b. <option>
 
 - Number each question. Letter each option, and prefix every option with its question number
   (`1a`, `1b`, `2a`), so Eli answers `1a, 2b` and nothing is ambiguous.
