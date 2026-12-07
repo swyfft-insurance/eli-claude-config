@@ -20,6 +20,8 @@ audited-by: []
 
 A ticket Eli files for his own refactor, test-infrastructure or tooling work gets the `technical debt` tag at creation, listed in the create draft with the custom fields. His work views split on it (`tag: {technical debt}` and `tag: -{technical debt}`). A ticket filed for the business, such as one with a Business Owner, never gets it.
 
-## Eli's own tickets start assigned to him, at Ready for Dev
+## A ticket Eli files never starts at Backlog by default
 
 A ticket Eli files for himself is created with Assignee `eli.koslofsky` and Stage Ready for Dev, both shown in the create draft. `youtrack_batch.py` sets that Stage on every create assigned to him.
+
+A ticket assigned to anyone else gets the Stage Eli picks. Ask him before drafting, with Ready for Dev as the first, recommended option: he files tickets only for work needed now, not for a backlog. Never leave the Stage to YouTrack's default, Backlog. The create draft shows the Stage he picked, and the batch sets it with a `setStage` action on the create's `@ref`.
