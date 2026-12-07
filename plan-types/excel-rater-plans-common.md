@@ -59,6 +59,7 @@ The flow:
    - **One `version_history` row per rater per ticket.** A later edit rewrites that row to cover every edit, with the latest edit's date.
    - **The `version_history` row is written for the actuaries, the way they write theirs.** One or two plain sentences on what changed in how the rater rates, led by the ticket number (`SW-XXXXX: ...`). No cell addresses, formulas, named ranges or other mechanics: the edit list and the baseline diff carry those.
    - **The edit list opens with a TLDR in rating terms, not cell addresses:** what the rater did before, what it does as delivered, what we propose, and how the change is versioned. Each changed cell then shows its current content beside its proposed content.
+   - **When a `Rating_Algorithm` row reads its factor from a tab, a change to that factor goes in the tab.** `Rating_Algorithm` applies factors, and the tabs hold them. Don't add a condition in `Rating_Algorithm` that overrides what the tab gives for some versions or inputs. Change or add the tab's rows for those cases instead.
    - **A formula an actuary may edit by hand stays short.** Split a long one, such as one wrapping two versions' formulas, across helper cells.
    - **A helper goes where there's real room for it and where it makes sense for what it holds.** An empty cell isn't free when the area is reserved for the rater's structure, such as the empty columns beside the `Rating_Algorithm` waterfall. Never insert or move cells to make room, so the baseline diff stays the planned edits only.
    - **Label each helper in the cell immediately to its left, fit that column to the label, and outline the pair.**
@@ -248,6 +249,10 @@ Every rater plan:
 ## The sentinel checks prove every cell is written
 
 - **`InputSheet_AllInputCellsShouldBeWrittenByCSharp` fails on any labeled Input cell C# never writes.** `VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp` fails on an unwritten non-V1 version cell and on an Excel default that disagrees with the config's lookup. Neither proves a cell is ever varied.
+
+## Diagnosing a validation failure
+
+- **A validation failure is diagnosed from what the run already produced:** the failure message, the TRX log, the leaf's baselines and the saved failure workbook. A new test is a last resort, only for a question those can't answer, and Eli hears why before it is written.
 
 ## Versioning is mandatory, even with no live policies
 

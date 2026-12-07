@@ -7,6 +7,10 @@ audited-by: [code-complete]
 ## Test Scope
 Match test scope to change scope: a changed test file runs that test, and changed production code runs the tests that cover it. Never default to the full suite.
 
+## Select tests by namespace
+
+Tests are organized by folder, and so by namespace, for a reason: each namespace groups the classes that cover one area. Use that. Select a group with one `-FilterNamespace`, never one run per class. For example, `Swyfft.Services.Excel.IntegrationTests.Homeowner.FL.EAndS` holds the rater validation class of every FL E&S Homeowner carrier.
+
 ## xUnit v3 MTP
 - Run by trait with `-- --filter-trait "TestGroup=GroupName"` (not `--filter-class`).
 - ByPeril Excel tests always run with `-- --filter-trait "TestGroup=ByPerilTests"`. Unfiltered is 900+ tests (45 min).

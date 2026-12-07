@@ -169,6 +169,8 @@ Only two skips:
 
 - **Use the fewest scenarios that prove the change.** One scenario covers every input that should produce the same result.
 
+- **Suggested instructions guide QA to what the PR changes. They are not a full test plan.** Each scenario exercises code the PR adds or changes. Regression testing of behavior the PR leaves alone is QA's call, and the instructions leave it out.
+
 - **Alternatives go in the Setup as sub-bullets.** They sit under an opener that says the subject is in any one of them ("A quote with any one of these roofs:"). Each alternative is a distinct state the subject can start in. A span of values, such as an age or a dollar amount, is one condition, written as its span.
 
 - **The Act is the action the scenario checks, and the Assert is its result.** The Act takes numbered steps when the action takes more than one.
@@ -222,6 +224,10 @@ Only two skips:
 ### Code-complete audit (REQUIRED in EVERY plan)
 
 - **A written step before the code-complete HARD STOP runs `/eli--code-complete-audit <ticket-folder>` (Part C § "Code-complete audit").** A plan without it is incomplete.
+
+### Affected integration tests (REQUIRED in EVERY plan)
+
+- **A written step after the code-complete HARD STOP, before the verification build, runs `/eli--affected-integration-tests <ticket-folder>`.** The classes it finds join the execution sequence's parallel run. A plan without it is incomplete.
 
 ### PR-description audit (REQUIRED in EVERY plan)
 

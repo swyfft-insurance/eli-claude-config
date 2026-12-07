@@ -23,3 +23,7 @@ When the auto-mode classifier blocks a step of the work, never hand Eli the comm
 ## A skill that did not do its job is broken, and the skill gets fixed where it lives
 
 When a skill, script or hook under `~/.claude/` gives a wrong result, misses what it exists to catch, lets a step be skipped unnoticed, or has to be worked around, say so, naming the skill and what it got wrong. Find the cause in that skill, and draft the fix to it alongside the corrected output. Never fix only the output, or patch the defect inside a skill that calls it.
+
+## A blocked action is never worked around
+
+When a hook blocks an action, or a skill can't do what the task needs, never reach the same result another way: no different command, raw call or reconstructed view. Stop, say what is blocked, and propose expanding the skill. The work then goes through the expanded skill.
