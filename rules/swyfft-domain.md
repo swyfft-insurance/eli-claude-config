@@ -34,6 +34,9 @@ State, carrier, calculation method and version identify a config. State, carrier
 ## A live IStateConfig never changes
 Before changing any property of an `IStateConfig`, its `ByPerilVersionLookup` included, read `Swyfft.Services/Common/AGENTS.md` § "A live IStateConfig never changes".
 
+## The Excel audit is validation code, run over production data
+The Excel audit (`ByPerilHomeownerExcelQuoteAuditService`, `CommercialExcelQuoteAuditService`, and the Excel rater service they share with the Excel validation tests) is validation code, not production code. It re-rates purchased quotes from production data and never changes the premium on any quote or policy. "No re-rating live business" and "A live IStateConfig never changes" govern pricing code only. A fix to the audit's own code changes only what the audit workbook computes and whether it logs a mismatch, and is never described as a production change.
+
 ## Generator and Lookup vs Config Versions
 Config, element generator and `ByPerilVersionLookup` versions are independent numbering schemes in Homeowner and Commercial. A new element generator takes the next number after the newest generator for its state, carrier and rating type (in `HomeownerDefaultElementGeneratorFactory.cs` or `UnityHelper_CommercialDefaultElements.cs`), never the version of the config it serves. The config appears only in that factory mapping. A new `ByPerilVersionLookup` carrier class starts at V1 (`Swyfft.Services/Common/CLAUDE.md`).
 

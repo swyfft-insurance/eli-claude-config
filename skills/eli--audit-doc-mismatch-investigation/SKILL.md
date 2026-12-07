@@ -95,6 +95,7 @@ keep their values by design.**
   until the diagnostic test reproduces it.
 
 ## Step 4 — Fix per immutability
+Immutability governs pricing code, not the audit's own code (`swyfft-domain.md` § "The Excel audit is validation code, run over production data").
 A shipped/in-force version keeps its values. Restore the bind-era value for the shipped version; new
 values go only in a NEW version for new business. For category E, the fix is usually forward-only (or
 no code at all — UW/data correction). Never bring C# "up to" a changed value on an in-force config.
