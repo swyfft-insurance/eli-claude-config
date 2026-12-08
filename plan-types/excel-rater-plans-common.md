@@ -57,7 +57,7 @@ The flow:
    - **Eli approves the edit list before Excel opens:** every cell and its new content, every structural change (named range, sheet, tab name), and the `version_history` row word for word (date, analyst, text). Write only what was approved.
    - **Fill every changed cell orange (`#FFC000`) and turn every touched sheet's tab orange.** Add the `version_history` row, highlighted the same way.
    - **One `version_history` row per rater per ticket.** A later edit rewrites that row to cover every edit, with the latest edit's date.
-   - **The `version_history` row is written for the actuaries, the way they write theirs.** One or two plain sentences on what changed in how the rater rates, led by the ticket number (`SW-XXXXX: ...`). No cell addresses, formulas, named ranges or other mechanics: the edit list and the baseline diff carry those.
+   - **The `version_history` row is written for the actuaries, the way they write theirs.** One or two plain sentences on what changed in how the rater rates, led by the ticket number (`SW-XXXXX: ...`). No bare cell references or raw formulas: the edit list and the baseline diff carry those. Referring to a named range by its name is fine.
    - **The edit list opens with a TLDR in rating terms, not cell addresses:** what the rater did before, what it does as delivered, what we propose, and how the change is versioned. Each changed cell then shows its current content beside its proposed content.
    - **When a `Rating_Algorithm` row reads its factor from a tab, a change to that factor goes in the tab.** `Rating_Algorithm` applies factors, and the tabs hold them. Don't add a condition in `Rating_Algorithm` that overrides what the tab gives for some versions or inputs. Change or add the tab's rows for those cases instead.
    - **A formula an actuary may edit by hand stays short.** Split a long one, such as one wrapping two versions' formulas, across helper cells.
@@ -114,7 +114,8 @@ Every message, for an edit made on SharePoint or one handed to them, carries:
 - **what the rater did and why that was wrong or had to change,** in rating terms, with the sheet and cell. When the rater moved to match live C#, say so: it is not a defect in their formula.
 - **what changed, or what is being asked,** precisely enough to find
 - **the premium impact either way,** with the reason. An edit that only moves the rater to match live C# moves no premium: the C# charges, and it did not change. The config's live status matters only when what the C# charges changes. A fix to a newly delivered rater, before anything rates on it, says what the delivered rater would have done to existing quotes, what the fix makes them do, and when the new configs go live.
-- **the `version_history` entry and the ticket link**
+- **the ticket link**
+- **where the edit is, as it happened:** flow step 5 overwrites the rater's SharePoint file in place, so the message says so ("The SharePoint copy linked above now has this edit."). It says the rater was uploaded as a new version only when the edit went into a new file with a new date in its name, and it links that file.
 
 - **One numbered item per fix.** A message with more than one fix gives each fix its own numbered item: what was broken, then what was fixed.
 - **It is not a template.** The message is as long as the reasoning needs.
