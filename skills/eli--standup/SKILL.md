@@ -5,15 +5,24 @@ description: Generate a standup update based on my YouTrack and GitHub activity 
 
 # Standup
 
-## Step 0: Ask standup type
+## Schedule
 
-Use AskUserQuestion:
+The format for each weekday. Edit this table when the schedule changes.
 
-> Which type of standup?
-> 1. **Slack** — written update for #standup
-> 2. **Spoken** — speech notes for on-camera standup
+| Day | Format |
+|---|---|
+| Monday | Spoken |
+| Tuesday | Slack |
+| Wednesday | Spoken |
+| Thursday | Spoken |
+| Friday | Slack |
 
-Do NOT proceed until the user answers.
+- **Slack**: written update for #standup.
+- **Spoken**: speech notes for the on-camera standup on Teams.
+
+## Step 0: Pick the format from the schedule
+
+Read today's weekday with `date +%A` and take its format from § "Schedule". Don't ask.
 
 ## Step 1: Run the data script
 
@@ -140,7 +149,7 @@ The draft contains only the format chosen in Step 0 — never both.
 
 ## Step 4: Audit the draft
 
-Invoke `/eli--audit-standup-draft <path-to-draft-file>`, stating the format Eli chose in Step 0 and
+Invoke `/eli--audit-standup-draft <path-to-draft-file>`, stating the format Step 0 picked and
 the path of the JSON from Step 1. Mandatory, every time, and never skipped because the draft looks
 right.
 

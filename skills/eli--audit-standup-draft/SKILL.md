@@ -52,14 +52,14 @@ rulesets contradict each other on purpose: the Slack format reports a merge, the
 excludes it. A wrong or assumed format collapses that part of the audit. So resolve the format and
 the data before auditing anything.
 
-1. **The format**, as Eli chose it, Slack or Spoken. Never inferred from what the draft looks like.
+1. **The format**, as the standup skill's Step 0 picked it from its § "Schedule". Never inferred from what the draft looks like.
 2. **The data**, the JSON `standup.py` wrote in this turn, as a file, by path. A recollection of what
    the JSON said is not the data.
 
 **HARD STOP, no verdict pass, when any of these holds:**
 
 - the draft file does not exist on disk
-- the format was not stated by Eli
+- the standup run did not state the format
 - the JSON is not in hand as a file
 
 A hard stop is the one thing that does reach Eli, because it asks him for something. Say what is
