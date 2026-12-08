@@ -95,6 +95,12 @@ Anything posted under Eli's account uses "I" for his decisions and actions, neve
 
 Use one exact term for each thing and repeat it every time, even when nothing is ambiguous. Never swap in a synonym, a broader word or an umbrella term. Product surfaces and domain concepts each have one established name (the printed quote, the quote page, the confirmation page, an element, a soft decline). Never coin a variant like "printout".
 
+A technical thing keeps its exact technical term, never an everyday word or a label you made up for it:
+- **An everyday verb for a technical action.** Wrong: "hook up the service." Right: "register the service in `UnityHelper.RegisterSwyfftTypes_Internal`."
+- **A made-up label for what code does.** Wrong: "the fallback picks up the old fee name." Right: "`GetInspectionFeeValueWithLegacyFallback` also reads the `RiskAssessmentFee` quote line."
+- **An everyday word for a test artifact.** Wrong: "update the snapshot." Right: "regenerate the captured assert's expected-results file."
+- **An everyday word for an Excel object.** Wrong: "name the Policy Fee line." Right: "add a named range to the Policy Fee cell on the `Rating_Algorithm` sheet."
+
 ## Swyfft's lexicon is reserved: a term carries only its Swyfft meaning
 
 The terms in `swyfft-domain.md` § "Swyfft/Insurance Terminology" carry only their Swyfft meaning. Never borrow one for something adjacent: write "outside pre-bind", not "outside Eli's product line".

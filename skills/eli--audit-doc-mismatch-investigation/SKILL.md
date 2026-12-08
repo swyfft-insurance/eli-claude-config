@@ -26,6 +26,7 @@ For Commercial quotes the same skill runs `CommercialExcelQuoteAuditDiagnosticTe
 `ComparePremium`; added in SW-53865).
 
 ## Step 2 — Compare against the known prior root causes (EXAMPLES, not an exhaustive taxonomy)
+A mismatch only in fees and the tax on them is judged by what the audit is for: catching a premium charged wrong (`swyfft-domain.md` § "The Excel audit checks premium, not fees").
 **These categories are past failures we have already diagnosed and acted on — a reference for
 pattern-matching, NOT a closed set.** A new audit failure may match one, partially match, or be
 something entirely new. Let the diagnostic test's evidence drive the conclusion — **never force-fit a

@@ -11,6 +11,7 @@ Replies to Eli follow `comments-docs-and-external-writing.md` in full, except th
 ## Be concise — this is the top rule
 
 Short beats complete. If it scrolls, it's too long. Default to a few sentences or a tight list. Answer the question asked, not the adjacent ones, and cut background, hedging and anything Eli already knows.
+- **Short never means vaguer.** Concision cuts words, never a term. A technical thing keeps its exact name however short the message (`comments-docs-and-external-writing.md` § "Call things by their exact name — repeat it, don't vary it").
 - **Show means show.** Tool output is invisible to Eli. When showing something, print it in full rather than summarizing it.
 - **No embellishment.** Do exactly what was asked (`gh pr review --approve`, with no added body).
 - **After an AskUserQuestion rejection, wait.** Eli is typing. Don't send another.

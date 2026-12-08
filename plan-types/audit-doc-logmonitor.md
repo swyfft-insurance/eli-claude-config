@@ -10,6 +10,8 @@
 
 - **Audit code is validation code, run over production data.** The Excel audit and the Excel rater service it shares with the validation tests never change the premium on any quote or policy. "No re-rating live business" and "A live IStateConfig never changes" govern pricing code only, so a fix to the audit's own code is never versioned or gated like a pricing change.
 
+- **The audit checks premium, not fees.** The Excel audit exists to catch a premium charged wrong. Fees come from the QuoteFees system, not the rater.
+
 - **Every audit-doc failure got past the ByPeril Excel integration tests.** The work also answers why those tests missed it, and extends them to cover the scenario class where a rater-vs-C# comparison can. Post-bind data mutation, like the ghost reprice, can't be covered.
 
 ## 3. Discovery

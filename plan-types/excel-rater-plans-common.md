@@ -265,7 +265,3 @@ Every rater plan:
 - **Scope a `ByPerilVersionLookup` gate to its own raters.** E&S, Admitted and Commercial typically keep separate `ByPerilVersionLookup` hierarchies, so the same `SwyfftVersion` of a `ByPerilName` rarely means the same thing across them. `ByPerilVersionLookup` itself doesn't keep them apart: it maps each `ByPerilName` to a `SwyfftVersion` with no product line, rating type or carrier, and Homeowner and Commercial share the type.
 - **Do the scoping in the premium generator class hierarchy.** The premium generator factories pick a premium generator class by state, rating type and carrier, so a branch in those raters' premium generators, or a `virtual` on the shared base that only they override, reaches only their configs. Configs in another hierarchy never reach a gate scoped this way, so they are no reason to avoid one.
 - **Change the premium generators instead of working around them.** The premium generators are our own code, written in an object-oriented language. Never route rating through a workaround, such as the element switch above, to avoid touching the shared generator (`coding-standards.md` § "SOLID and DRY govern the design").
-
-## A rater service's mappings describe its own rater
-
-- **A carrier that stays on a different rater from its siblings gets its own rater service with its own mappings, as `CommercialEAndSExcelRaterServiceFLCbs` does for ClearBlue Specialty.** Never guard a shared service so the odd carrier silently skips a mapping its rater doesn't have.
