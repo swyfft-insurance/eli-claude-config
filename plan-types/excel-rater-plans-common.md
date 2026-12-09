@@ -10,6 +10,8 @@
 
 - **The actuaries' SharePoint copy is the source of truth, not the repo `Data\` copy.** An edit made only in the repo is lost at their next delivery.
 
+- **A rater edit moves the rater toward its own live C#, never toward another rater.** Raters have always computed some things in different ways, and a difference between two raters is never a defect on its own. An edit changes only the cells the defect needs. A cell the validation tests already prove matches its own C# stays as it is, even where another rater computes it in a different way.
+
 ### Where the raters live
 
 Site `swyfft-developmentsite`, library `Shared Documents`:
@@ -100,6 +102,7 @@ The flow:
 Recorded:
 
 - **Address every cell through `Range("B42")`.** In PowerShell 7 COM, assigning text to `.Value2` through `Cells.Item(row, column)` throws `Unable to cast object of type 'System.String' to type 'System.Int32'`.
+- **Write every cell through `.Formula` with a string, and a date as its serial number.** In PowerShell 7 COM, `.Value2` writes on a rater workbook can throw `InvalidCastException` when the value's type differs from an earlier write's: "Unable to cast object of type 'System.Double' to type 'System.String'" for a date serial written after text, and the reverse for text after a date serial. `Range("A17").Formula = "46365"` stores the number, and the row's date format shows it as a date.
 ## What a message to the channel is for
 
 - **The actuaries build their next delivery from their SharePoint copy.** A message keeps their picture of their rater accurate and gives Blake and Ehren what they need to judge rate impact and versioning.
@@ -177,7 +180,8 @@ Every message, for an edit made on SharePoint or one handed to them, carries:
 
 ## Deprecated and run-off carriers are out of scope (MANDATORY step)
 
-- **A carrier that no longer writes new business is out of scope unless the ticket names it.** In Homeowner that is ClearBlue and ClearBlue Specialty (CBS). Their tests (same scenarios, same assertions), premium (same factors, same result) and seeders (same rows read and written) stay exactly as before, and their configs are never a test subject. Structure around them may change: a shared class can be refactored, or gain members only in-scope classes call. When an in-scope change would alter what a deprecated carrier runs, refactor so it doesn't reach them, such as a new subclass for the in-scope carriers. That refactor is part of the ticket.
+- **A deprecated carrier (`swyfft-domain.md` § "Swyfft/Insurance Terminology") is out of scope unless the ticket names it.** In Homeowner that is ClearBlue and ClearBlue Specialty (CBS). Their tests (same scenarios, same assertions), premium (same factors, same result) and seeders (same rows read and written) stay exactly as before, and their configs are never a test subject. Structure around them may change: a shared class can be refactored, or gain members only in-scope classes call. When an in-scope change would alter what a deprecated carrier runs, refactor so it doesn't reach them, such as a new subclass for the in-scope carriers. That refactor is part of the ticket.
+- **Code that keeps a deprecated carrier's behavior goes in the deprecated carrier's own leaf class, and needn't be DRY.** `swyfft-domain.md` § "Swyfft/Insurance Terminology" defines a deprecated carrier. Each deprecated carrier's leaf class declares its own override, even when another deprecated carrier's leaf class declares the same override. A base class that a deprecated carrier's leaf class shares with the leaf classes of carriers that still write new business never changes to keep a deprecated carrier's behavior.
 
 Every rater plan:
 
@@ -242,6 +246,12 @@ Every rater plan:
 - **`ElementTestValuesSkipVersions`**: values a given factor version cannot rate
 
 - **An option the rater has no factor row for is a production defect, and catching it is the sweep's job.** Fix the element or get the rows into the rater; never narrow the sweep first. If neither fits the ticket, exclude it with a TODO naming the story that will. An existing narrowing may be suppressing exactly this.
+
+## A validation test goes on the shared base, and skips where it doesn't apply
+
+- **A test of behavior several leaves share goes on their common base class, never on one leaf.** Where the behavior doesn't apply, the test skips with `Assert.SkipUnless` or `Assert.SkipWhen`. Its skip condition calls the production code that decides whether the behavior applies, so a config added later gets the test automatically. Never copy the test into only the leaves it applies to today.
+  - **Example:** `MinimumPremiumSheet_SarHurricaneDeductibleCellsShouldBeWrittenByCSharp` sits on `HomeownerByPerilValidationTestBase`, the base of every Homeowner ByPeril rater test. It skips when `QuoteConstants.IsDedScaledMinPremConfig` is false for the group's newest config. That is the production check for whether a config rates the deductible-scaled minimum premium.
+- **A test of behavior that belongs to one leaf alone stays on that leaf.** When no other state, carrier or config has the behavior, a base test that every other leaf skips adds nothing but skips.
 
 ## Rater logic that singles out counties must be swept
 

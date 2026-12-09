@@ -257,7 +257,6 @@ Only two skips:
 | Seed local DB (`/eli--seed`) | Touches Excel raters, quote definitions, seeder code, EF migrations |
 | Solution file consistency (all 5 `.slnx`) | New module or kernel project |
 | DB query review (validate on localhost first) | New or modified SQL |
-| Revert `appsettings.json` to local | Plan involved pointing at remote DB |
 
 ## `/eli--prebind-validation` is the default for most plans
 

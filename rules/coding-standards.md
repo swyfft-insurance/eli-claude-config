@@ -20,6 +20,7 @@ Once the change works, take a separate pass over every class it touched, ask wha
 - **A helper's name says what its body does.** A specific body gets a specific name, and a general body gets a general one. Neither is named for its first caller's purpose.
   - Wrong: a helper returns whatever charge it's passed when the order is under the limit it's passed, but it's named `GetShippingChargeOrDefault` because shipping was its first caller.
   - Right: `GetChargeIfTotalBelowOrDefault(order, charge, limit)`, a name for what the body does with any charge.
+- **Code that keeps a deprecated carrier's behavior goes in the deprecated carrier's own leaf class, and needn't be DRY.** `swyfft-domain.md` § "Swyfft/Insurance Terminology" defines a deprecated carrier. Each deprecated carrier's leaf class declares its own override, even when another deprecated carrier's leaf class declares the same override. A base class that a deprecated carrier's leaf class shares with the leaf classes of carriers that still write new business never changes to keep a deprecated carrier's behavior.
 
 ## Keep the diff minimal
 

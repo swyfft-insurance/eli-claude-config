@@ -63,8 +63,7 @@ the ticket's own environment context so the choice is informed:
 
 Rewrite all four connection strings — `SwyfftCore`, `SwyfftCoreSecondary`, `SwyfftRating`,
 `SwyfftRatingSecondary` — using the template in `~/.claude/rules/beta-prod-db.md` Scenario 2
-(only `Data Source`, `Initial Catalog`, and the
-`Authentication=Active Directory Default;User ID=placeholder;` auth pair change):
+(only `Data Source` and `Initial Catalog` change):
 
 | Env | Deployment branch | Server | Core / Rating catalogs |
 |---|---|---|---|
@@ -72,8 +71,7 @@ Rewrite all four connection strings — `SwyfftCore`, `SwyfftCoreSecondary`, `Sw
 | Prod-copy | `master` | `swyfftsqleastus2.database.windows.net` | `SwyfftCoreProd` / `SwyfftRatingProd` |
 | Dev | `development` | `yde2xj08jm.database.windows.net,1433` | `SwyfftCoreDev` / `SwyfftRatingDev` |
 
-Prereqs for the connection to authenticate: **VPN connected** and **Azure AD signed in**
-(Visual Studio or `az login`). If the run fails with a login/connection error, that's the
+Prereqs for the connection to authenticate: **VPN connected** and **`az login` current**. If the run fails with a login/connection error, that's the
 likely cause — surface it, don't silently retry.
 
 A run that fails while loading the quote (before any diagnostic comparison) with a

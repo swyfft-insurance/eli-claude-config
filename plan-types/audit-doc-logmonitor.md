@@ -12,7 +12,7 @@
 
 - **The audit checks premium, not fees.** The Excel audit exists to catch a premium charged wrong. Fees come from the QuoteFees system, not the rater.
 
-- **Every audit-doc failure got past the ByPeril Excel integration tests.** The work also answers why those tests missed it, and extends them to cover the scenario class where a rater-vs-C# comparison can. Post-bind data mutation, like the ghost reprice, can't be covered.
+- **Every audit-doc failure got past the ByPeril Excel integration tests.** The work also answers why those tests missed it, and extends them to cover the scenario class where a rater-vs-C# comparison can. A failure only in fees is fixed by injecting the fee C# charged into the rater. Its test is the audit re-run on the failing record (`HomeownerExcelQuoteAuditDiagnosticTests` or `CommercialExcelQuoteAuditDiagnosticTests`), and the Excel validation tests get no new test for it: see **The audit checks premium, not fees** above. Post-bind data mutation, like the ghost reprice, can't be covered.
 
 ## 3. Discovery
 

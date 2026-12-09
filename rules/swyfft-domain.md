@@ -19,6 +19,7 @@ Every term below is reserved (`comments-docs-and-external-writing.md` § "Swyfft
 - **Rating type**: E&S or Admitted (`RatingType`).
 - **Calculation method**: ByPeril or Iso (`CalculationMethod`), a different axis from rating type.
 - **Carrier**: the insurer the risk is written with (`CarrierCode`).
+- **Deprecated carrier**: a carrier that writes no new business in a product line and state, whether it was discontinued, is in run-off or never launched. Discontinued, run-off and never-launched carriers are one category, and every rule about deprecated carriers covers all three.
 - **Hard decline**, **soft decline**, **time-sensitive soft decline**, **referral**: the four decline types, collectively "declines", defined in `Swyfft.Services/RiskSelection/AGENTS.md` § "Decline Type Hierarchy".
 - **ClosedSet**: a strongly-typed enum-like class under `Swyfft.Common/SetDefinitions/` (`StateCode`, `CarrierCode`, `ConstraintCode`), with usage rules in `Swyfft.Common/SetDefinitions/AGENTS.md`. Never the ordinary phrase "closed set" for an exhaustive list.
 - **Release**: the Friday deploy of `beta` to production. Never the Tuesday beta merge, when `beta` is cut from `development`.
