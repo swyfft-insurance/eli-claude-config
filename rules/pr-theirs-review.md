@@ -13,6 +13,10 @@ audited-by: []
 ## Reviewing the diff
 
 - Comment only on fundamental bugs or red flags. No nits, no style.
+- **Settle what you can, ask what you can't.** The review checks every open question about a finding as far as the code, tests and data allow. A part it can't settle goes in the comment as a question, never as a hedge. Proving the change works is still the PR author's job.
+  - Wrong: "This breaks unless the vendor's response includes `X`, which I couldn't confirm."
+  - Right: "When the vendor's response leaves out `X`, `Y` keeps the old value. Can it leave out `X`?"
+- **The comment carries what the author needs to act on it**: what triggers the problem, the conditions it needs, and what goes wrong. Whatever Eli is told about a finding's reach or impact goes in the comment too.
 - A finding about a specific file/line is an inline comment (`pr-review.py comment --inline`). Top-level comments are for feedback with no location.
 - A subagent doing any part of the review gets the hard caps in `pre-pr-review.md`.
 

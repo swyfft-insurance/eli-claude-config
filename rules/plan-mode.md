@@ -32,7 +32,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
    - **The smallest change that meets the AC.** A repo convention or another ticket's precedent never justifies more, and a mechanism the ticket names is the design.
    - **Same requirement, same behavior.** When the ticket gives several carriers, configs or product lines the same requirement, the design gives all of them the same behavior. A difference in how those carriers or configs are built today, such as an element one has and another lacks, is code to change, never a reason for their behavior to diverge. A design where their behavior diverges is unacceptable.
    - **Design against `development` plus Eli's open PRs.** Their code isn't on `development` yet and merges soon. When one changes code the design touches, the plan stacks on that PR instead of writing a second copy of its code.
-   - **Post-bind work, or work that straddles the line, is Eli's call to do or hand off.**
+   - **Frontend and post-bind work is Eli's call, and he hears it the moment the design shows it.** When the design changes frontend code (`Swyfft.Web/Client/`) or post-bind code (`code-ownership.md` § "Which team owns code"), stop and tell Eli in its own message, before any other question and before the outline. The message names those files and their owning group (`frontend`, or Wayne's `postbind`). When all or most of the design's changes are in that code, the message recommends handing the ticket to that group. When the piece is small, such as a one-line change or a configuration change, the message asks whether it stays in the plan. Planning goes on only once Eli rules.
    - **A question goes to Eli only when the ticket's words support two readings that produce different code, or the ticket conflicts with the code or a rule.** Questions that affect the outline are asked before the outline, one at a time. The outline goes for approval only once all of them are answered.
 5. **One message to Eli:** what the ticket asks for, what discovery found, the outline, and the tests, one line each (new, changed or run only; the behavior in plain words; unit, integration or acceptance; the test class). Not grouped by AC; build, audits and review left out. It ends with a go-ahead.
 6. **Write the plan from the outline Eli approved in step 5, run `/eli--plan-audit`, and ask "Execute now?"**
@@ -100,6 +100,10 @@ First, before the pre-reads and the branch, for every ticket the plan covers, re
 ## IMPORTANT: Step 0b: Create a Branch
 
 - **Every plan, before any step that writes code:** if the current branch is `development`, `beta`, `master` or another ticket's branch, create one with `/create-branch` and push it.
+
+## Code ownership: every plan says who owns the code it changes (MANDATORY)
+
+- **Every plan lists each file it changes with its owning group, from `code-ownership.md` § "Which team owns code".** Every file in frontend code (`Swyfft.Web/Client/`) or post-bind code also carries Eli's ruling to keep it, quoted in his words. Without that ruling, HARD STOP: the work goes back to Eli to hand off (Part A § "End, every type").
 
 ## The type's steps and stops
 

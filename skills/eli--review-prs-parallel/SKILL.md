@@ -234,8 +234,8 @@ Each PR's message contains, and contains only:
 
 Then stop. Do not preview the next PR, do not say how many remain, do not carry findings forward.
 
-Never hand Eli a finding with a caveat that you did not verify part of it. Verifying it is step 4b's
-job, and an unverified claim shipped behind a hedge is the thing this whole step exists to stop.
+Never hand Eli a finding with a hedge. Step 4b settles every part it can, and a part it can't settle
+becomes a question to the author (`pr-theirs-review.md` § "Reviewing the diff").
 
 When every PR has been presented and decided, you may post a single short closing line listing
 what was executed. That closing line and the step 3c batch are the only places more than one PR may appear together.
