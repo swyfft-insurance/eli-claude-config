@@ -5,6 +5,7 @@ Subcommands:
     fetch <PR#>                       Fetch all review threads for a PR
     reply <PR#> <comment-id> <body>   Reply to a review comment
     resolve <thread-id>               Resolve a review thread
+    edit <comment-id> <body>          Replace the body of a review comment you posted
 
 Uses `gh` CLI for GitHub API calls. Must be on PATH.
 """
@@ -175,6 +176,22 @@ def reply(pr_number, comment_id, body):
     }))
 
 
+def edit(comment_id, body):
+    """Replace the body of a review comment. GitHub lets only the comment's author edit it."""
+    block_copilot_mentions(body)
+    result = gh(
+        "api",
+        "-X", "PATCH",
+        f"repos/{OWNER}/{REPO}/pulls/comments/{comment_id}",
+        "-f", f"body={body}",
+    )
+    posted = (result.get("body") or "").replace("\r\n", "\n")
+    print(json.dumps({
+        "success": posted == body.replace("\r\n", "\n"),
+        "commentId": result.get("id"),
+    }))
+
+
 def resolve(thread_id):
     """Resolve a review thread."""
     mutation = f'mutation {{ resolveReviewThread(input:{{threadId:"{thread_id}"}}) {{ thread {{ isResolved }} }} }}'
@@ -203,7 +220,7 @@ def review_reply(pr_number, body):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: pr-feedback.py <fetch|reply|resolve|review-reply> [args...]", file=sys.stderr)
+        print("Usage: pr-feedback.py <fetch|reply|resolve|review-reply|edit> [args...]", file=sys.stderr)
         sys.exit(1)
 
     cmd = sys.argv[1]
@@ -231,6 +248,12 @@ def main():
             print("Usage: pr-feedback.py review-reply <PR#> <body>", file=sys.stderr)
             sys.exit(1)
         review_reply(int(sys.argv[2]), sys.argv[3])
+
+    elif cmd == "edit":
+        if len(sys.argv) != 4:
+            print("Usage: pr-feedback.py edit <comment-id> <body>", file=sys.stderr)
+            sys.exit(1)
+        edit(sys.argv[2], sys.argv[3])
 
     else:
         print(f"Unknown command: {cmd}", file=sys.stderr)
