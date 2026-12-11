@@ -219,6 +219,9 @@ Every rater plan:
 4. **Versioning check.** Run § "The versioning check" on the scoping diff and record every sheet's verdict for the message that ends discovery. The plan waits until every sheet is versioned or inert.
 5. **Implement** what the diff dictates (§ "Implement the seeder first"). **Verify**: run the full validation suite, review the regenerated diff, and confirm C# premium equals Excel premium across every index of every affected leaf, plus the extra suites each playbook lists.
 
+- **Nothing between the versioning check and Implement does the build's or the validation run's job.** Neither the plan nor its audit verifies by hand sheet layouts, seeder offsets, element or constraint-code names, the details of a formula the C# replicates, repository queries, or test-class sweep settings. The build and the step 5 validation run check them.
+- **The versioning check on the baseline diff is the only proof that existing configs don't move.** The validation run proves only that existing configs still rate as the rater does. A rater plan adds no other check for it, such as a SQL comparison of seeded rows.
+
 ## Researching rater structure — read the pre-dumped baselines
 
 - **Answer questions about a rater's current shape from `Swyfft.Services.Excel.IntegrationTests/ExpectedResults/{TestClass}/`, never from the `.xlsm`.** `_NamedRanges.txt` holds every named cell and its target, and the per-sheet dumps hold the rest. One grep across the `_NamedRanges.txt` files answers which raters have a given cell.

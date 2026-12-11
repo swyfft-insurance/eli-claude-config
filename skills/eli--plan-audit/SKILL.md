@@ -69,6 +69,8 @@ Not from memory, not from the rules loaded at session start.
 
 Then read the plan file, start to finish.
 
+A file already read with a Read call in this session, since the last compaction, is not read again.
+
 ## 2. Verdict pass
 
 Every rule gets its own row and its own verdict. A rule with no recorded verdict has not been audited,
@@ -149,8 +151,9 @@ greps here.
 Add to the same pass:
 
 - the plan's type file and every `~/.claude/plan-types/` file it names
-- the repo docs the plan's own subsystem pre-reads name, which carry mandatory conventions of their own
 - every rules file the plan's own steps name
+
+**Repo docs are never audited.** The repo's `AGENTS.md`, `CLAUDE.md` and `.claude/rules/` files are not read for the audit and get no rows.
 
 A file marked N/A without a reason counts as unaudited, the same as a rule with no verdict.
 
@@ -194,6 +197,8 @@ without anyone having opened what it cites. This is the pass that opens it.
 Every factual claim in the plan is **verified**, **flagged provisional**, or **deleted**. There is no
 fourth disposition, and "the ticket said so" is not one of the three. A verified claim carries its
 evidence in the plan: the `file:line`, the command run, the query, the block read.
+
+**On a Rater update or Rater bug plan, the claim audit skips every claim the build or the validation run checks** (`excel-rater-plans-common.md` § "Plan shape"). It covers only quote-def and override dates, and every premise put to Eli.
 
 Claims a plan gets wrong most often, each verified individually and never on trust:
 
