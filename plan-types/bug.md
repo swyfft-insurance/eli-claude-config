@@ -33,6 +33,11 @@
 - **It recreates the failing record as the data holds it,** even when today's code couldn't create it that way, and never from made-up values.
 - **It asserts its setup before it acts:** the subject exists and matches the failing record in every value the scenario depends on (`testing.md` § "Setup asserts: verify the arrange before testing behavior"). A result from a test without them is not evidence.
 - **It becomes the regression guard** (§ 5).
+- **A beta record the weekly refresh deleted is recreated by quoting the ticket's address locally.** Starting there matters most when the bug has never shown up in prod, where prod-copy has no record of it. A throwaway acceptance test calls the adapter methods that the quote page's API controller calls:
+  - Homeowner: `HomeownerQuoteApiController` creates quotes through `IHomeownerQuoteAdapter.CreateQuote` and patches them through `IHomeownerQuoteAdapter.PatchQuote`.
+  - Commercial: `CommercialQuoteApiController` creates quotes through `ICommercialQuoteAdapter.GetOrCreateComparisonQuotes` and patches them through `ICommercialQuoteAdapter.PatchComparisonQuotes`.
+
+  The test sets every value the ticket gives, keeps the test helper's defaults for every other value, and repeats each of the ticket's steps through those methods.
 
 ### When discovery ends
 
@@ -43,9 +48,10 @@ Every part of the reported defect gets one disposition:
 - **Fix**: a test reproduces it on current code.
 - **Already fixed**: the data shows where it failed, and a test shows current code doesn't fail there.
 - **Not a defect**: the data shows the code doing what it was written to do.
+- **Cannot reproduce**: the failing records are gone, and the test that quotes the ticket's address passes on current code. The bug may have been fixed since the ticket was filed.
 - **Spin off**: the reported defect is fixed or isn't a defect, and the evidence gathered for it already proves a different one. A defect is different only when it has its own cause and the reported scenario is fully fixed without touching it. Otherwise it's part of this bug. Never investigate to build a spin off: anything that evidence doesn't already prove is a "noticed" line. The different defect gets its own ticket, filed only after Eli approves it.
 
-- **"Already fixed" and "not a defect" end the work on that part.** When a test can't be built, say what blocks it and stop.
+- **"Already fixed", "not a defect" and "cannot reproduce" end the work on that part.** When a test can't be built, say what blocks it and stop.
 
 ### The report
 

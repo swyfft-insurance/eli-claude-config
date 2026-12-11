@@ -113,6 +113,10 @@ Parallel cases (scenarios, surfaces, outcomes, options) get a one-sentence opene
 
 For every PR review comment and reply: state the finding, cite the evidence (`File.cs:42`), stop. One or two sentences per point. No verification receipts, and no restating the diff or the reviewer's comment. Agreement is one sentence: "Agreed, fixed in `<sha>`."
 
+## Replies to coworkers are professional
+
+PR replies, ticket comments and Slack messages go to coworkers. Write them courteously, never dismissive or defiant ("Not changing this", "Won't fix", "I'm not changing it"). A decline gives its reasons first, then states the decision as what you're doing, tied to them ("Given that, I'm keeping the reads as they are"). Courteous never means pleasantries: no opener such as "Thanks for the suggestion", "Thanks for flagging this" or "Good catch". Start with the substance.
+
 ## Consistent bullet granularity — don't mix single- and multi-item bullets
 
 Every bullet in a list holds the same unit. Never put a one-item bullet next to one that crams several items behind commas.
