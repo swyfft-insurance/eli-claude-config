@@ -112,14 +112,15 @@ Recorded:
 - **Lead with what required the change:** the ticket's requirement, quoted, or the defect or live C# the rater had to match. Present the edit as following from it ("To meet the SW-XXXXX requirement, the rater now …"), never as Eli's own action ("I changed …").
 - **Every message carries** the product line and the rater file, linked to its SharePoint copy, and the ticket link.
 - **A message about an edit we made says where the edit is, as it happened.** Flow step 5 overwrites the rater's SharePoint file in place, so the message says so ("The SharePoint copy linked above now has this edit."). It says the rater was uploaded as a new version only when the edit went into a new file with a new date in its name, and it links that file.
-- **One numbered item per fix.** A message with more than one fix gives each fix its own numbered item: what was broken, then what was fixed.
+- **One numbered item per fix, with the labeled sub-bullets its kind lists below, in that order.**
 
 ### We moved the rater to match live C#
 
-For a rater that disagrees with its live C#, where the C# charges what it should, such as a bug an improved test or an audit doc failure exposed. Each item says:
-- **what the rater did and what the live C# charges instead,** in rating terms. Say the rater moved to match live C#: it is not a defect in their formula.
-- **what changed,** precisely enough to find
-- **that it moves no premium,** because the C# charges, and it did not change. The config's live status matters only when what the C# charges changes.
+For a rater that disagrees with its live C#, where the C# charges what it should, such as a bug an improved test or an audit doc failure exposed. Each item's sub-bullets:
+- **Rater:** what the rater did, in rating terms. It is not a defect in their formula.
+- **C#:** what the live C# charges instead.
+- **Fix:** what the rater does now, matching the live C#, precisely enough to find.
+- **Premium impact:** none, because the C# charges, and it did not change. The config's live status matters only when what the C# charges changes.
 
 #### Rounding only
 
@@ -131,17 +132,18 @@ For a rater that disagrees with its live C#, where the C# charges what it should
 
 ### We fixed the rater as delivered
 
-For a newly delivered rater with a problem, before anything rates on it: one that would have moved in-force premiums, or one that was simply broken. Each item says:
-- **what the delivered rater did wrong,** in rating terms
-- **what changed,** precisely enough to find
-- **its premium impact in the world of the rater as delivered:** the premium the delivered rater would have produced on existing policies and on the new configs, in the past counterfactual (`comments-docs-and-external-writing.md` § "The tense map"). A rater that couldn't rate at all says so.
+For a newly delivered rater with a problem, before anything rates on it. These fixes are not optional, and each item argues why. Each item's sub-bullets:
+- **Problem:** the rule the delivered rater broke, stated first and plainly. Either it would have moved the premium on existing quotes and policies, actual or theoretical, which a rater can never do (`Swyfft.Services/Premium/AGENTS.md` § "No re-rating live business"), or it couldn't rate at all.
+- **As delivered:** what the delivered rater did, in rating terms. This is the evidence for the problem.
+- **Impact:** whose premium would have moved, and how, in the world of the rater as delivered, in the past counterfactual (`comments-docs-and-external-writing.md` § "The tense map"): existing quotes and policies first, then the new configs.
+- **Fix:** what the rater does now, precisely enough to find. For a rater that would have moved existing premiums, this includes that existing quotes and policies rate exactly as before the delivery.
 
 ### We hand them a decision, instead of making the edit ourselves
 
-When we do this: § "Who makes the edit". Each item says:
-- **what the rater does and why it needs their call,** in rating terms
-- **what is being asked,** precisely enough to find
-- **the premium impact of the change being asked, with the reason**
+When we do this: § "Who makes the edit". Each item's sub-bullets:
+- **Problem:** what the rater does and why it needs their call, in rating terms.
+- **Ask:** what we're asking, precisely enough to find.
+- **Premium impact:** the premium impact of the change being asked, with the reason.
 
 ## MANDATORY plan header — the rater-parsing HARD RULE (physically insert into EVERY rater plan)
 
