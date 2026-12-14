@@ -103,7 +103,7 @@ Recorded:
 
 - **Address every cell through `Range("B42")`.** In PowerShell 7 COM, assigning text to `.Value2` through `Cells.Item(row, column)` throws `Unable to cast object of type 'System.String' to type 'System.Int32'`.
 - **Write every cell through `.Formula` with a string, and a date as its serial number.** In PowerShell 7 COM, `.Value2` writes on a rater workbook can throw `InvalidCastException` when the value's type differs from an earlier write's: "Unable to cast object of type 'System.Double' to type 'System.String'" for a date serial written after text, and the reverse for text after a date serial. `Range("A17").Formula = "46365"` stores the number, and the row's date format shows it as a date.
-- **A size change alone isn't a functional change.** For example, saving with a different active cell changes the size. When step 5's listing shows a different size than step 1's, download the SharePoint copy and diff its baselines against the copy the edit started from. An empty diff: upload. Any other diff: HARD STOP, and show Eli the diff.
+- **A size change alone isn't a functional change.** For example, saving with a different active cell changes the size. When step 5's listing shows a different size than step 1's, download the SharePoint copy, dump it and the copy the edit started from with `DumpRater` and `ReadNamedRanges`, and diff the dumps. An empty diff: upload. Any other diff: HARD STOP, and show Eli the diff.
 ## What a message to the channel is for
 
 - **The actuaries build their next delivery from their SharePoint copy.** A message keeps their picture of their rater accurate and gives Blake and Ehren what they need to judge rate impact and versioning.
@@ -159,6 +159,7 @@ Every message, for an edit made on SharePoint or one handed to them, carries:
 ## Running the Excel dump tasks — pointer
 
 - **The tasks live in `Swyfft.Console/Tasks/Excel/` and use NPOI:** `DumpRaterTask.cs` (sheets to JSON, every sheet by default, `-sheet` narrows to one, formula cells emit only formula text unless `-IncludeFormulaValues:true`), `ReadExcelTask.cs` and `ReadNamedRangesTask.cs`. Each file's `/// Usage:` header carries its exact `-t:...` invocation; read it. Build once with `pwsh ~/.claude/scripts/Build-Solution.ps1` (in `~/.claude/scripts/`, not the repo root) and run `Swyfft.Console/bin/<Debug|Release>/net10.0/Swyfft.Console.exe`.
+- **Comparing two rater files is a `DumpRater` job.** Dump both and diff the dumps. The validation tests and their baselines are for implementing a rater, not for comparing two files.
 
 ## A rater plan's AC
 
