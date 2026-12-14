@@ -112,15 +112,15 @@ Recorded:
 - **Lead with what required the change:** the ticket's requirement, quoted, or the defect or live C# the rater had to match. Present the edit as following from it ("To meet the SW-XXXXX requirement, the rater now …"), never as Eli's own action ("I changed …").
 - **Every message carries** the product line and the rater file, linked to its SharePoint copy, and the ticket link.
 - **A message about an edit we made says where the edit is, as it happened.** Flow step 5 overwrites the rater's SharePoint file in place, so the message says so ("The SharePoint copy linked above now has this edit."). It says the rater was uploaded as a new version only when the edit went into a new file with a new date in its name, and it links that file.
-- **One numbered item per fix, with the labeled sub-bullets its kind lists below, in that order.**
+- **One numbered item per fix or ask, with the labeled sub-bullets its kind lists below, in that order.**
 
 ### We moved the rater to match live C#
 
 For a rater that disagrees with its live C#, where the C# charges what it should, such as a bug an improved test or an audit doc failure exposed. Each item's sub-bullets:
-- **Rater:** what the rater did, in rating terms. It is not a defect in their formula.
+- **Rater:** what the rater did, in rating terms. Never present it as a defect in their formula.
 - **C#:** what the live C# charges instead.
 - **Fix:** what the rater does now, matching the live C#, precisely enough to find.
-- **Premium impact:** none, because the C# charges, and it did not change. The config's live status matters only when what the C# charges changes.
+- **Premium impact:** none, because the C# charges, and it did not change.
 
 #### Rounding only
 
@@ -132,10 +132,9 @@ For a rater that disagrees with its live C#, where the C# charges what it should
 
 ### We fixed the rater as delivered
 
-For a newly delivered rater with a problem, before anything rates on it. These fixes are not optional, and each item argues why. Each item's sub-bullets:
-- **Problem:** the rule the delivered rater broke, stated first and plainly. Either it would have moved the premium on existing quotes and policies, actual or theoretical, which a rater can never do (`Swyfft.Services/Premium/AGENTS.md` § "No re-rating live business"), or it couldn't rate at all.
-- **As delivered:** what the delivered rater did, in rating terms. This is the evidence for the problem.
-- **Impact:** whose premium would have moved, and how, in the world of the rater as delivered, in the past counterfactual (`comments-docs-and-external-writing.md` § "The tense map"): existing quotes and policies first, then the new configs.
+For a newly delivered rater with a problem. These fixes are not optional, and each item argues why. Each item's sub-bullets:
+- **As delivered:** what the delivered rater did, in rating terms. Only the behavior.
+- **Why it had to change:** what that behavior would have done, and the rule it breaks: whose existing premium would have moved, and how, which a rater can never do (`Swyfft.Services/Premium/AGENTS.md` § "No re-rating live business"), or what it couldn't rate. In the past counterfactual (`comments-docs-and-external-writing.md` § "The tense map").
 - **Fix:** what the rater does now, precisely enough to find. For a rater that would have moved existing premiums, this includes that existing quotes and policies rate exactly as before the delivery.
 
 ### We hand them a decision, instead of making the edit ourselves
