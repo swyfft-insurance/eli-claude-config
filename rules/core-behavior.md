@@ -12,7 +12,7 @@ When execution hits an obstacle (build errors, test failures, API changes), stop
 
 ## Gate 2: Draft before posting
 Before any external action (Slack, YouTrack, GitHub, commits, memory or rules edits), show the exact text and wait for a clear yes. Clarifications and side comments are not approval.
-- Re-present the whole draft every time, never a delta.
+- Re-present the whole draft every time, never a delta. That includes every change Eli asks for: the reply shows the whole draft with the change made, never just the changed part or a question about it.
 - When a correction shows the draft's premise was wrong, rewrite it from scratch instead of patching.
 - A publish that fails on a technical error is retried with the same payload once the error is read and fixed. Never drop content to get it through, and state any difference from the approved draft.
 
