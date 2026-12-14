@@ -107,32 +107,41 @@ Recorded:
 ## What a message to the channel is for
 
 - **The actuaries build their next delivery from their SharePoint copy.** A message keeps their picture of their rater accurate and gives Blake and Ehren what they need to judge rate impact and versioning.
-
 - **The actuaries own the rating algorithm.** Tell them what changed in how it behaves, and why, in rating terms. Sheet and cell addresses are locators, not the substance.
 - **Write "the rater" or "our raters",** never "your rater" or "your formulas".
 - **Lead with what required the change:** the ticket's requirement, quoted, or the defect or live C# the rater had to match. Present the edit as following from it ("To meet the SW-XXXXX requirement, the rater now …"), never as Eli's own action ("I changed …").
-
-Every message, for an edit made on SharePoint or one handed to them, carries:
-
-- **the product line and the rater file,** linked to its SharePoint copy
-- **what the rater did and why that was wrong or had to change,** in rating terms, with the sheet and cell. When the rater moved to match live C#, say so: it is not a defect in their formula.
-- **what changed, or what is being asked,** precisely enough to find
-- **the premium impact either way,** with the reason. An edit that only moves the rater to match live C# moves no premium: the C# charges, and it did not change. The config's live status matters only when what the C# charges changes. A fix to a newly delivered rater, before anything rates on it, says what the delivered rater would have done to existing quotes, what the fix makes them do, and when the new configs go live.
-- **the ticket link**
-- **where the edit is, as it happened:** flow step 5 overwrites the rater's SharePoint file in place, so the message says so ("The SharePoint copy linked above now has this edit."). It says the rater was uploaded as a new version only when the edit went into a new file with a new date in its name, and it links that file.
-
+- **Every message carries** the product line and the rater file, linked to its SharePoint copy, and the ticket link.
+- **A message about an edit we made says where the edit is, as it happened.** Flow step 5 overwrites the rater's SharePoint file in place, so the message says so ("The SharePoint copy linked above now has this edit."). It says the rater was uploaded as a new version only when the edit went into a new file with a new date in its name, and it links that file.
 - **One numbered item per fix.** A message with more than one fix gives each fix its own numbered item: what was broken, then what was fixed.
-- **It is not a template.** The message is as long as the reasoning needs.
 
-### Rounding changes
+### We moved the rater to match live C#
+
+For a rater that disagrees with its live C#, where the C# charges what it should, such as a bug an improved test or an audit doc failure exposed. Each item says:
+- **what the rater did and what the live C# charges instead,** in rating terms. Say the rater moved to match live C#: it is not a defect in their formula.
+- **what changed,** precisely enough to find
+- **that it moves no premium,** because the C# charges, and it did not change. The config's live status matters only when what the C# charges changes.
+
+#### Rounding only
 
 - **Rounding consistency is between a rater and its own live C#, never between raters, which have always rounded differently.** The fix only ever moves the rater. Moving the C# would re-rate in-force quotes and policies, which needs versioning. Every rounding message states, on its own:
-
-- **where the rater rounds this value and where the C# rounds it,** with the step and precision on each side
-- **that the rater now rounds it the way its own C# does,** which is the whole reason for the edit
-- **that other raters rounding it differently is expected and stays**
-
+  - **where the rater rounds this value and where the C# rounds it,** with the step and precision on each side
+  - **that the rater now rounds it the way its own C# does,** which is the whole reason for the edit
+  - **that other raters rounding it differently is expected and stays**
 - **Never call the old rounding an error in their formula, and never suggest uniform rounding across raters.**
+
+### We fixed the rater as delivered
+
+For a newly delivered rater with a problem, before anything rates on it: one that would have moved in-force premiums, or one that was simply broken. Each item says:
+- **what the delivered rater did wrong,** in rating terms
+- **what changed,** precisely enough to find
+- **its premium impact in the world of the rater as delivered:** the premium the delivered rater would have produced on existing policies and on the new configs, in the past counterfactual (`comments-docs-and-external-writing.md` § "The tense map"). A rater that couldn't rate at all says so.
+
+### We hand them a decision, instead of making the edit ourselves
+
+When we do this: § "Who makes the edit". Each item says:
+- **what the rater does and why it needs their call,** in rating terms
+- **what is being asked,** precisely enough to find
+- **the premium impact of the change being asked, with the reason**
 
 ## MANDATORY plan header — the rater-parsing HARD RULE (physically insert into EVERY rater plan)
 
