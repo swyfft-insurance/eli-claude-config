@@ -279,6 +279,12 @@ Only two skips:
 
 - **The step is its own gated write, asked as one bare-yes question, and ends by confirming the requests with the `reviewRequests` GraphQL query.**
 
+## A PR with a migration takes the #devcorgonch schema lock (MANDATORY)
+
+- **A plan whose diff adds a migration (a new file in a project's `Migrations` folder, such as `Swyfft.Data.Core/Migrations`) adds a step right after `gh pr create`: one message reminding Eli of both #devcorgonch (`C7RMBE5DE`) posts.** The channel tracks the global schema lock, which "helps in avoiding more than 1 person changing the database schema at once" (the channel's topic).
+  - **Before the PR goes into the merge queue, the lock is taken** on the migration's database, in the channel's wording: "Taking the lock on Core". When the channel's last lock post for that database has no release after it, someone else holds the lock, and the PR waits for the release.
+  - **After the PR merges, the lock is released**: "Merged and released".
+
 ## No Deferred Decisions
 
 - **A plan resolves every open question before execution.** "TBD", "decide when we get there", "figure out later", "we'll see what makes sense" and "leave as an exercise" mark a punted decision: settle it now. When a decision truly depends on something found during execution, either resolve the dependency now or add a HARD STOP at the discovery point naming the deferred decision.
