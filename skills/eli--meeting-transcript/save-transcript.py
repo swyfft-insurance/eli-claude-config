@@ -32,7 +32,7 @@ READ_RESOURCE_TOOL_SUFFIX = "Microsoft_365__read_resource"
 SESSION_LOGS_TO_SEARCH = 20
 CUE_TIMING = re.compile(r"^(\d{2}:\d{2}:\d{2})\.\d{3}\s+-->\s+")
 VOICE_TAG = re.compile(r"<v\s+([^>]*)>(.*?)(?:</v>)?$", re.DOTALL)
-SPILLED_RESULT_POINTER = re.compile(r"Output has been saved to (.+?\.txt)\.?$", re.MULTILINE)
+SPILLED_RESULT_POINTER = re.compile(r"(?:Output has been saved to|Full output saved to:) (.+?\.txt)\.?$", re.MULTILINE)
 
 
 def fail(message):
