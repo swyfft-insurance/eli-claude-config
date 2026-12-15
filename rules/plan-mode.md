@@ -37,6 +37,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
    - **A question goes to Eli only when the ticket's words support two readings that produce different code, or the ticket conflicts with the code or a rule.** Questions that affect the outline are asked before the outline, one at a time. The outline goes for approval only once all of them are answered.
 5. **One message to Eli:** what the ticket asks for, what discovery found, the outline, and the tests, one line each (new, changed or run only; the behavior in plain words; unit, integration or acceptance; the test class). Not grouped by AC; build, audits and review left out. It ends with a go-ahead.
 6. **Write the plan from the outline Eli approved in step 5, run `/eli--plan-audit`, and ask "Execute now?"**
+   - **Save the plan with the `Write` tool, never through a shell command.** The repo's hooks scan the full text of every shell command, so a plan that mentions `git push` gets blocked.
 
 ## Banned
 
