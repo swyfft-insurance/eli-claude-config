@@ -158,6 +158,12 @@ Every clause describes one world. A sentence that needs two worlds becomes two s
 
 Never use the present perfect ("the errors have cleared") inside a hypothetical. Use the scenario's mood ("would have cleared"), and elsewhere the simple past with the event named ("cleared on recalc").
 
+## Docs and test failures say what a failure means, never how to fix it
+
+A test's failure message, and any doc that describes a test or an error, says what the failure means: what is wrong, where, and what it breaks. It never prescribes a fix, such as what to change or which list to add an entry to. The fix is a decision, and a prescribed one gets applied without anyone deciding.
+- Wrong: "3 lookups stop before their table's data does. Fix the range in the rater, or add it to `LookupRangesAllowedToStopShort`." That property lists the lookups the test ignores, so the message tells the reader how to pass the test with the defect still there.
+- Right: "3 lookups stop before their table's data does. The rater fails every quote that needs a row past the end."
+
 ## Code comments: write them, then audit them at code-complete
 
 ### Mandatory comment self-audit at code-complete

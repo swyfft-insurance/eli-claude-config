@@ -198,6 +198,8 @@ Every factual claim in the plan is **verified**, **flagged provisional**, or **d
 fourth disposition, and "the ticket said so" is not one of the three. A verified claim carries its
 evidence in the plan: the `file:line`, the command run, the query, the block read.
 
+**The claim audit skips every claim the build or the plan's own tests check.**
+
 **On a Rater update or Rater bug plan, the claim audit skips every claim the build or the validation run checks** (`excel-rater-plans-common.md` § "Plan shape"). It covers only quote-def and override dates, and every premise put to Eli.
 
 Claims a plan gets wrong most often, each verified individually and never on trust:
@@ -216,9 +218,7 @@ Claims a plan gets wrong most often, each verified individually and never on tru
   step that traces to neither is deleted.
 - **Every step's premise.** A step that adds a column, a class, or an edit to shared code rests on a
   claim that it is needed, even when no sentence states it. Verify that claim and record the evidence
-  beside the step. Reading code shows where things are and what they say. What code does when it runs
-  is shown by a test, a query or a log line, never by reading it (`bug.md` § 4, "Treating code
-  reading as proof").
+  beside the step.
 
 Flagging provisional is permitted only where the declared type's own rules permit it, and never for a
 fact readable while authoring. Labeling a verified item provisional drains the flag of meaning at the

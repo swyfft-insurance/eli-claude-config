@@ -25,6 +25,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
 ## Discovery: bugs, the LogMonitor types, the rater types
 
 - **Before any plan exists, done the way the type's file says:** queries (prod-copy ones go to Eli), throwaway tests, log searches, or dropping in new raters and reading the diff. No plan file, no Q&A about method; `resume.md` carries it across compactions. A finding that ends the work ends it there.
+- **A type whose file has no Discovery section has no discovery.** Planning reads the ticket, the docs and the existing code, then writes the plan. It never writes or runs code, in any language, to try the change out or to see what it would find. Execution answers that.
 
 ## End, every type
 
@@ -287,7 +288,7 @@ Only two skips:
 
 ## No Deferred Decisions
 
-- **A plan resolves every open question before execution.** "TBD", "decide when we get there", "figure out later", "we'll see what makes sense" and "leave as an exercise" mark a punted decision: settle it now. When a decision truly depends on something found during execution, either resolve the dependency now or add a HARD STOP at the discovery point naming the deferred decision.
+- **A plan resolves every open question before execution.** "TBD", "decide when we get there", "figure out later", "we'll see what makes sense" and "leave as an exercise" mark a punted decision: settle it now. When a decision depends on a result only execution produces, the plan adds a HARD STOP at that step, naming the decision.
 
 ## Never guess a script flag
 
