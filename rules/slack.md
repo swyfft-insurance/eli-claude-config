@@ -19,6 +19,7 @@ audited-by: []
 ## Where to post
 
 - A message in `#dev-analytics-rater-handoff` (`C06V258BWHJ`) also follows `~/.claude/plan-types/excel-rater-plans-common.md` § "Rater edits — when warranted, and the SharePoint flow" (who to tag, the product line in the first sentence) and § "What a message to the channel is for".
+- A request for a full TeamCity test run goes in `#devteamcityrequests` (`C01088AQ3UJ`), top level. It tags Laurel Nichols (`<@U7NQMHMU5>`), links the PR, and asks politely in full sentences.
 - Before replying, read the channel's or DM's recent history, not just the linked message, and reply where the discussion is live: top level when it runs at top level, in the thread when it's in a thread. In a DM that is almost always top level.
 - Every draft states its destination: top level, or the thread under a named message. Eli approves the destination with the text.
 - Messages can't be deleted. If one is wrong, ask Eli what to do. Never send a duplicate.
