@@ -67,6 +67,8 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
 Every plan file begins with this block after the title and type:
 
 > **Execute steps in order. Never skip ahead, reorder, or deviate. If you encounter anything that prevents adherence to this plan, HARD STOP — explain the blocker and wait for instructions.**
+>
+> **Everything that can run in the background runs in the background: builds, tests, seeds, scripts, searches and agents. Never run one in the foreground.**
 
 ## Acceptance criteria (MANDATORY)
 

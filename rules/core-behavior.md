@@ -23,7 +23,7 @@ State as fact only what you verified by reading the data; otherwise say nothing,
 Never write a bare "V1"/"V2". Use the full rater filename, the class-prefixed config or lookup (`HomeownerStateConfig.FLByPerilEAndSHsicV2`, `ByPerilVersionLookup.Hadron.V2`), the generator's full class name, or the Versions-sheet cell (`Versions!$B$19 (TerritoryAdjustments V1)`).
 
 ## Other
-- Anything that can run more than a few seconds runs in the background.
+- **Everything that can run in the background runs in the background.** Builds, tests, seeds, scripts, searches and agents all start with `run_in_background`. Eli can then send messages and get answers while the work runs, and you can monitor it. Only a command that finishes within a few seconds runs in the foreground. A plan never says to run anything in the foreground.
 - "Stop" means zero more tool calls.
 - When corrected, read `meta.md` before changing anything.
 - Every Agent prompt carries a time budget and an output cap, in these words: "Spend no more than N minutes. If approaching the limit, stop and report what you have." and "Report under N words." **Never pick a time limit yourself.** Use the limit that a rule or skill names for that work. When none does, YOU MUST ask Eli how many minutes and wait for his answer before launching. A `/review-pr` agent also carries the rest of the caps in `pre-pr-review.md`.
