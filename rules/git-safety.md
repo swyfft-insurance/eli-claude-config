@@ -21,6 +21,10 @@ Everything below governs `swyfft_web`. `~/.claude` is Eli's own config repo, mai
 - "Commit minus X" means don't stage X. Never `git checkout --` those files.
 - No `/logical-commits` unless asked.
 
+## Diff a branch as one piece
+
+- Once a branch's code is committed and pushed, its diff is the whole branch against the `development` commit it is based on, in one diff: `/eli--diff branch`. Never diff a branch commit by commit, whatever the diff is for.
+
 ## Stashes, worktrees and stacks
 
 - `git stash` holds only uncommitted changes. Run `git stash show --stat` before filtering or cherry-picking from one.
