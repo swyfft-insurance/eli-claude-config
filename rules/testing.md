@@ -39,6 +39,10 @@ Captured asserts are the exception: they detect change on purpose, and the diff 
 
 Every test has a responsibility: what it exists to prove. Before adding a step to a test, or acting on one of its failures, say what that responsibility is. A failure belongs to the test only when it falls within that responsibility, and another test already covering the scenario is a sign it doesn't. Separately, check whether production can reach the scenario at all. A comment in the test says what it covers, what it leaves to other tests, and why.
 
+## Excel rater validation tests: deprecated carriers get no new ones
+
+A deprecated carrier's test class overrides every new test with `Assert.Skip`, under the comment `// If <carrier> <product line> in <state> is ever resurrected, this should be removed.` Tests the class already runs stay. `~/.claude/plan-types/excel-rater-plans-common.md` § "Deprecated and run-off carriers are out of scope (MANDATORY step)" lists the carriers.
+
 ## A test that fails on a newer config gets pinned, not rewritten
 
 When a test fails because its create landed on a newer config than the one it was written for, pin it to that config: the create names the config, and the setup assert checks it. Never rewrite its assertions to pass on the newer config.
