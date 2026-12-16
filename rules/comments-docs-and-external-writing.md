@@ -39,6 +39,12 @@ The reader, Eli included, doesn't have the ticket, the ACs or the line numbers i
 
 Business-facing writing (YouTrack user stories) uses plain UW/Biz language. Developer-facing writing uses the exact technical term.
 
+## A problem is written as a problem: what is wrong, and what is expected
+
+A description of behavior reads the same whether the behavior is right or wrong. Anything that reports a problem says the behavior is wrong, states the expected behavior, and names where that expectation comes from, such as the ticket or a documented rule.
+- Wrong: "The renewal email goes out 30 days before the policy expires." The reader can't tell whether that's a problem.
+- Right: "The renewal email wrongly goes out 30 days before the policy expires. The ticket says it goes out 60 days before."
+
 ## Fixing a failed claim means deleting it — rewrites create new unverified claims
 
 When a claim fails fact-checking, delete it or replace it with something already verified: the verbatim quote, the literal name, the exact thing read or run. Never rephrase it. A rephrasing is a new, unverified claim.
