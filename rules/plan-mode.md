@@ -237,7 +237,7 @@ Only two skips:
 
 ### Affected integration tests (REQUIRED in EVERY plan)
 
-- **A written step after the code-complete HARD STOP, before the verification build, runs `/eli--affected-integration-tests <ticket-folder>`.** The classes it finds join the execution sequence's parallel run. A plan without it is incomplete.
+- **A written step after the code-complete HARD STOP starts `/eli--affected-integration-tests <ticket-folder>` and the verification build simultaneously, in one message.** The build never waits for the skill, whose result only adds test classes to the run. The classes it finds join the execution sequence's parallel run, which starts once both have finished. A plan without this step is incomplete.
 
 ### PR-description audit (REQUIRED in EVERY plan)
 

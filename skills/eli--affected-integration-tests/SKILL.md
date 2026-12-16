@@ -1,13 +1,13 @@
 ---
 name: eli--affected-integration-tests
-description: Find every integration test whose run reaches the code a change touches, so the verification run includes them. A fresh agent traces the changed code to those tests by reading it. Run after Eli's code-complete review, right before the verification build.
+description: Find every integration test whose run reaches the code a change touches, so the verification run includes them. A fresh agent traces the changed code to those tests by reading it. Run after Eli's code-complete review, simultaneously with the verification build.
 ---
 
 # Affected Integration Tests
 
     /eli--affected-integration-tests <ticket-folder> [minutes]
 
-The ticket folder is required. With no ticket folder, stop and ask. `minutes` is the agent's time budget, 3 when omitted. Run it after Eli says his code-complete review is done, before the verification build.
+The ticket folder is required. With no ticket folder, stop and ask. `minutes` is the agent's time budget, 3 when omitted. Run it after Eli says his code-complete review is done, simultaneously with the verification build.
 
 ## 1. Spawn one fresh agent
 

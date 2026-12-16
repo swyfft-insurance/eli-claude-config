@@ -38,6 +38,19 @@ When Eli names a class, tool, method or approach, use exactly that ("use TestAdd
 
 Every option must be genuinely plausible: no filler, strawman or decoy. When the ticket, the rules or the loaded repo docs already answer a question, don't ask it. Re-read the file first. Never offer "follow the AC" vs "deviate from it" as a choice. Raise a deviation only with concrete evidence it might be right (a filing conflict, a contradicting AC, a defect in the requirement), as a flagged concern.
 
+## Label the option that is already in place
+
+When Eli is asked to choose about a plan or code that already exists, one option is always the plan or code as it stands, and its label says so before anything else:
+- **`Current plan:`** what the plan already says, or what you were already going to do.
+- **`Current code:`** the code as it is now, when the question is about code already written.
+- **`Change:`** every other option. It says what would be different from the current one.
+
+"(Recommended)" goes at the end of whichever option you recommend. It never stands in for `Current plan:` or `Current code:`.
+
+Example: the plan has two tests share their setup through a helper, and Eli asks about the helper.
+- Wrong: "1a. Yes, with the helper (Recommended)" and "1b. Yes, but each test gets its own copy". Neither says which one is already the plan.
+- Right: "1a. Current plan: both tests call the helper (Recommended)" and "1b. Change: each test gets its own copy of the setup".
+
 ## Option arguments must be verified facts — never invented weight
 
 Every for/against claim in an option falls under Gate 3: verify it and cite file:line. Never invent costs or risks. If an option is free and harmless, say so, and if that makes the question trivial, just recommend. Label preferences ("cleaner", "convention") as judgment calls. When a claimed cost collapses under challenge, retract it outright.
