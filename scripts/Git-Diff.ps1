@@ -10,7 +10,7 @@
       all    - everything the branch carries vs development: committed, uncommitted and untracked.
 
 .PARAMETER Path
-    Optional file or directory path to scope the diff.
+    Optional file or directory path to scope the diff. A moved file shows only what changed in it.
 
 .PARAMETER StatOnly
     Show only --stat summary, not full diff.
@@ -66,12 +66,43 @@ function Show-UntrackedFiles {
     }
 }
 
+# git pairs a moved file with its old path only when the pathspec covers both. Given just one of them, it
+# shows the file as entirely new, or entirely deleted. This returns the other path of every moved file that
+# has one path inside the scope and one outside it.
+function Get-MovedPathsOutsideScope {
+    param([string]$Range, [string]$ScopePath)
+
+    # -z separates paths with NUL and leaves them unquoted. Paths are UTF-8, whatever the console uses.
+    $consoleEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    try {
+        $inScope = [System.Collections.Generic.HashSet[string]]::new(
+            [string[]]@("$(git diff --name-only --no-renames -z $Range -- $ScopePath)" -split "`0"))
+        $renames = @("$(git diff --name-status --diff-filter=R -M -z $Range)" -split "`0")
+    }
+    finally {
+        [Console]::OutputEncoding = $consoleEncoding
+    }
+
+    # Each rename is three fields: the status, the old path, the new path.
+    for ($i = 0; $i + 2 -lt $renames.Count; $i += 3) {
+        $oldPath, $newPath = $renames[$i + 1], $renames[$i + 2]
+        $oldInScope, $newInScope = $inScope.Contains($oldPath), $inScope.Contains($newPath)
+        if ($newInScope -and -not $oldInScope) { $oldPath }
+        if ($oldInScope -and -not $newInScope) { $newPath }
+    }
+}
+
 function Show-TrackedDiff {
     param([string]$Range, [string]$ScopePath, [switch]$Stat)
 
-    $gitArgs = @('diff', $Range)
+    $gitArgs = @('diff', '-M', $Range)
     if ($Stat) { $gitArgs += '--stat' }
-    if ($ScopePath) { $gitArgs += '--'; $gitArgs += $ScopePath }
+    if ($ScopePath) {
+        $gitArgs += '--'
+        $gitArgs += $ScopePath
+        $gitArgs += @(Get-MovedPathsOutsideScope -Range $Range -ScopePath $ScopePath | ForEach-Object { ":(literal)$_" })
+    }
     & git @gitArgs
 }
 
