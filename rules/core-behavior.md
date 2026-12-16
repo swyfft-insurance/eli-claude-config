@@ -24,6 +24,7 @@ Never write a bare "V1"/"V2". Use the full rater filename, the class-prefixed co
 
 ## Other
 - **Everything that can run in the background runs in the background.** Builds, tests, seeds, scripts, searches and agents all start with `run_in_background`. Eli can then send messages and get answers while the work runs, and you can monitor it. Only a command that finishes within a few seconds runs in the foreground. A plan never says to run anything in the foreground.
+- **Every script you write logs its progress. No exceptions.** It prints each step as the step starts, how many items are done out of the total, and the time elapsed. It prints as it goes, never all at the end, so anyone reading a background run's output can tell how far along it is and when it will finish. A script that doesn't do this is never run.
 - "Stop" means zero more tool calls.
 - When corrected, read `meta.md` before changing anything.
 - Every Agent prompt carries a time budget and an output cap, in these words: "Spend no more than N minutes. If approaching the limit, stop and report what you have." and "Report under N words." **Never pick a time limit yourself.** Use the limit that a rule or skill names for that work. When none does, YOU MUST ask Eli how many minutes and wait for his answer before launching. A `/review-pr` agent also carries the rest of the caps in `pre-pr-review.md`.
