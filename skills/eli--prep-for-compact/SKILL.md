@@ -8,6 +8,16 @@ description: Get ready for /compact. Brings the plan (or resume.md when no plan 
 The rules and the plan are in context now and won't be after the compaction. The plan is what brings
 them back, so it has to be current.
 
+## Write down what is already in context, and do nothing else
+
+Eli runs this skill right before he compacts. All of the remaining work happens after the compaction.
+
+- **The plan gets only what this conversation already holds.** Never check for anything newer: no PR state, reviews, CI or test results, merge conflicts, Slack, YouTrack or diffs. Anything whose current state isn't known goes in the plan as outstanding, to check after the compaction.
+- **The only tool calls are the ones that read and edit the plan or `resume.md`, and the one that adds the Progress entry.**
+- **Never start the next step,** and never do part of it so the plan can describe it better.
+
+## Steps
+
 1. **Bring the plan up to date.**
    - Its Progress section records every step done so far and what is outstanding, with entries made
      through `eli--generate-progress-entry`.
