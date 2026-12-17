@@ -4,6 +4,13 @@ audited-by: []
 
 # Merge Conflict Resolution
 
+## Finish the merge before any other work
+
+From the moment a merge starts until it is pushed, the merge is the only work.
+
+- **Edit nothing the merge doesn't need.** While `MERGE_HEAD` exists, the only edits resolve conflicts or make the incoming code fit and build. A fix found along the way is written down, then made after the merge is pushed, in its own commit (`git-safety.md` § "Commits").
+- **Ask to commit and push as soon as the build passes.** The next message to Eli asks that one question. No other check, investigation or task comes before it.
+
 ## Never bulk-resolve
 
 Never bulk-resolve conflicts: no `git checkout --ours` or `--theirs` across files, no batch operations.
