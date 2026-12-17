@@ -30,4 +30,13 @@ Everything below governs `swyfft_web`. `~/.claude` is Eli's own config repo, mai
 
 - `git stash` holds only uncommitted changes. Run `git stash show --stat` before filtering or cherry-picking from one.
 - Create a git worktree only after Eli approves it. The request says why stashing and checking out the ref in the existing checkout won't do.
+- **A worktree lane is a second checkout of the repo in its own folder,** made with the repo's `swy` command (`Scripts/Worktrees/README.md`). It's an option for working on two branches at once.
+  - **Good for:**
+    - addressing PR feedback on another branch
+    - resolving merge conflicts on another branch
+    - reading or building someone else's branch for a review
+  - **Not for:**
+    - editing raters or running the Excel tests. The raters and zips in a lane's `Data/` folder are the main checkout's files, from whatever branch it's on.
+    - seeding. Every checkout uses the same local database.
+    - running the site in two checkouts at once. Both use port 5001.
 - Before any `gh stack` command, read the stacked-PR docs linked in `pr-creation.md`.
