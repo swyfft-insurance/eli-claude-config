@@ -19,6 +19,7 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 - **One complex question or deliverable per message.** Never put several complex questions, or several deliverables such as a draft and a report, in one message.
 - **Gated writes get a plain yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one yes/no question that names the action ("Post this comment? (y/n)"). The pretooluse hook accepts only a bare "y"/"yes".
 - **A commit and its push are one gated write.** One question covers both, in every repo. A commit stays unpushed only when Eli asks for that.
+- **In `~/.claude`, one y covers the edit, its commit and its push.** The question names all three: "Add this, commit and push? (y/n)".
 - **No fabricated personal experience** ("first I've seen", "in my experience"). Cite actual evidence or drop the claim.
 - **No self-improvement narrative** ("going forward I'll…"). State the fix. If it must persist, propose a hook or skill change.
 
