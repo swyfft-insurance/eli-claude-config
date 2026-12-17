@@ -10,6 +10,7 @@ Everything below governs `swyfft_web`. `~/.claude` is Eli's own config repo, mai
 
 ## Branches and pushing
 
+- **Never switch the branch in Eli's checkout without asking him first.** He knows which branch it is on. That includes switching back to the branch it was on before.
 - After creating a branch, `git push -u origin <my-branch>` immediately. Never leave tracking on someone else's branch or `origin/development`.
 - Before any push: `git branch -vv` (tracking must be `origin/<my-branch>`, or don't push), then `git log <upstream>..HEAD`, then push.
 - Every `git fetch` passes `--no-write-fetch-head` (enforced by `pretooluse.py`, no bypass). Fetch before claiming what's on a remote branch.
