@@ -98,7 +98,7 @@ First, before the pre-reads and the branch, for every ticket the plan covers, re
 
 - **Each kind of test subject (quote, policy, claim) has one sanctioned creation path, never recalled from memory.** Before writing any arrange, and again before executing that step, read:
 
-1. **The test-setup docs in full:** `Swyfft.TestUtilities/CLAUDE.md` (test types, base classes, § "Homeowner Quote Setup"), `Swyfft.TestUtilities/ConstantsAndExpects/CLAUDE.md` (test addresses), the target test project's `CLAUDE.md` (its test-data section names the creation helper), and `.claude/rules/dotnet-testing.md`. Listing them as pre-reads doesn't count.
+1. **The test-setup docs in full:** `Swyfft.TestUtilities/CLAUDE.md` (test types, base classes), `Swyfft.TestUtilities/TestHelpers/QuoteBuilders/AGENTS.md` § "Homeowner Quote Setup", `Swyfft.TestUtilities/ConstantsAndExpects/CLAUDE.md` (test addresses), the target test project's `CLAUDE.md` (its test-data section names the creation helper), and `.claude/rules/dotnet-testing.md`. Listing them as pre-reads doesn't count.
 2. **Existing tests for the same subject, matched on product line, carrier and config family.** Copy an arrange from those, never from a test of a different subject.
 
 - **The plan carries the exact creation call and the doc sentence that prescribes it.** Without both, HARD STOP. The HARD STOP is the failure path, not an option: find the call while planning, from the docs or an existing test of the same subject on `development`, and never defer it to a stop during execution.
@@ -135,7 +135,7 @@ Every type ends with these:
 - **A plan making a version-gated change (a new version, a fold into a parked version, or an in-place edit to a not-yet-live V1) to any `IStateConfig` implementer covers both points below, or it is incomplete:** HARD STOP.
 
 1. **Prefer folding over stacking**, only when the ticket is silent. When the ticket or epic dictates fold or stack, follow it without justifying it or calling it a deviation. Detail: `Swyfft.Services/Common/Homeowner/CLAUDE.md`.
-2. **Tag every touched config with its ticket**, new or not (a re-pointed lookup or an in-place V1 edit counts), with the one-line `///` breadcrumb per `Swyfft.Services/Common/CLAUDE.md` § "Tag Each Config Version With Its Ticket", and fix any stale "Based on Vn" pointer the change invalidates.
+2. **Tag every touched config with its ticket**, new or not (a re-pointed lookup or an in-place V1 edit counts), with the one-line `///` breadcrumb per `Swyfft.Services/Common/StateConfigs/AGENTS.md` § "Tag Each Config Version With Its Ticket", and fix any stale "Based on Vn" pointer the change invalidates.
    - **Editing a config:** add your line; don't replace.
    - **Creating a config:** put your line in its comment.
    - **A config's ticket lines name the stories that go live with its quote def.** A shipped story's line stays even when a later story on the same quote def changes or reverts it; the later story adds its own line, and the "delete a false claim" rule in `comments-docs-and-external-writing.md` doesn't apply. A story that moved to another config before this quote def went live has its line moved to that config.
@@ -225,7 +225,7 @@ Only two skips:
 
 - **List the expected diffs by file, including the files that must show zero diff.** The `/eli--prebind-validation` run lives in the execution sequence (`~/.claude/rules/captured-asserts.md`). For go-live dates, seeder overrides or new `QuoteDefinitions.txt` rows, use `~/.claude/rules/quote-def-dates-and-ordering.md`; don't re-derive.
 
-- **An element change reaches every carrier's capture in its state and rating type.** Each `GetDefaultElementsForState` capture includes a Comparison Quote Element Ordering section that merges, by display name, the elements of every carrier in the same state and rating type (`Swyfft.Services/Elements/AGENTS.md` § "Element OrderBy and Display Ordering"). A change that adds, removes, reorders or renames an element therefore changes that section in the capture of every carrier in each state and rating type the change touches, and the plan's expected diffs list those captures too. A change to constraint codes alone doesn't reach that section, which shows display names only.
+- **An element change reaches every carrier's capture in its state and rating type.** Each `GetDefaultElementsForState` capture includes a Comparison Quote Element Ordering section that merges, by display name, the elements of every carrier in the same state and rating type (`Swyfft.Services/Helpers/QuoteElements/AGENTS.md` § "Element OrderBy and Display Ordering"). A change that adds, removes, reorders or renames an element therefore changes that section in the capture of every carrier in each state and rating type the change touches, and the plan's expected diffs list those captures too. A change to constraint codes alone doesn't reach that section, which shows display names only.
 
 ### Existing tests as regression checks
 

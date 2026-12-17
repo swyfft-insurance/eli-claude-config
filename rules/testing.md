@@ -20,7 +20,7 @@ audited-by: [code-complete]
 
 A test that breaks one of these gets fixed before it lands.
 
-- **Fast**: use the lowest test class that proves the behavior, so most coverage is unit tests. A unit test that touches a DB, the network or the filesystem is a violation. The class table and pyramid rule are in the repo's `.claude/rules/dotnet-testing.md` § "Cover new features across the testing pyramid".
+- **Fast**: use the lowest test class that proves the behavior, so most coverage is unit tests. A unit test that touches a DB, the network or the filesystem is a violation. The pyramid rule is in the repo's `.claude/rules/dotnet-testing.md` § "Choosing tests for a change".
 - **Isolated**: no ordering dependency and no reliance on another test's state. Each test arranges the data it asserts on.
 - **Repeatable**: the same result on any machine, timezone or date. Pin the clock with `Time.SetDateTime(...)` and write dates as literals, not offsets from now. Never `DateTime.UtcNow`, unseeded randomness, or a dependence on today's date.
 - **Self-validating**: the test asserts its own pass or fail. Nothing to read off the console.
@@ -52,7 +52,7 @@ When a test fails because its create landed on a newer config than the one it wa
 - Before planning a test, research the infrastructure: the base classes the target project declares (`grep "public abstract class .*Base"` over it, not a default to `UnitTestBase`/`IntegrationTestBase`), its setup patterns, and the available test data and addresses.
 - Build the scenario from the failing environment's real data (DB queries, logs), not synthetic values.
 - Prefer `[Theory]` with `[MemberData]` over `[Fact]` for several scenarios of one behavior.
-- Theory parameters follow `Swyfft.Common/SetDefinitions/CLAUDE.md` § "Type method parameters as ClosedSets, not strings". Theory data over every member of a ClosedSet comes from `GetAllValues().ToTheoryData()`.
+- Theory parameters follow `Swyfft.Common/SetDefinitions/AGENTS.md` § "Type method parameters as ClosedSets, not strings". Theory data over every member of a ClosedSet comes from `GetAllValues().ToTheoryData()`.
 
 ## Failure Aggregation: catch and aggregate
 

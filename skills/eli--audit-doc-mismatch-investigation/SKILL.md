@@ -102,10 +102,10 @@ values go only in a NEW version for new business. For category E, the fix is usu
 no code at all — UW/data correction). Never bring C# "up to" a changed value on an in-force config.
 
 ## Key files
-- `Swyfft.Services.Excel/ExcelQuoteAuditServiceBase.cs` — GenerateAuditDoc flow.
-- `Swyfft.Services.Excel/Homeowner/ByPeril/Audit/ByPerilHomeownerExcelQuoteAuditService.cs` — HO ComparePremium (tolerance).
-- `Swyfft.Services.Excel/Commercial/CommercialExcelQuoteAuditService.cs` — Commercial ComparePremium (tolerance).
+- `Swyfft.Services.Excel/QuoteAudits/ExcelQuoteAuditServiceBase.cs` — GenerateAuditDoc flow.
+- `Swyfft.Services.Excel/QuoteAudits/ByPerilHomeownerExcelQuoteAuditService.cs` — HO ComparePremium (tolerance).
+- `Swyfft.Services.Excel/QuoteAudits/CommercialExcelQuoteAuditService.cs` — Commercial ComparePremium (tolerance).
 - `Swyfft.Services.Excel.IntegrationTests/ExcelQuoteAuditDiagnosticTestBase.cs` — the shared three-way diagnostic base (asserts via the audit service's own ComparePremium).
 - `Swyfft.Services.Excel.IntegrationTests/Homeowner/HomeownerExcelQuoteAuditDiagnosticTests.cs` — HO diagnostic subclass.
 - `Swyfft.Services.Excel.IntegrationTests/Commercial/CommercialExcelQuoteAuditDiagnosticTests.cs` — Commercial diagnostic subclass.
-- `Swyfft.Services/Premium/AGENTS.md` § "Reading rater files": DumpRater (recovering a bind-era rater: `git show <sha>:<path> | git lfs smudge > old.xlsm`).
+- `Swyfft.Console/Tasks/Excel/RaterReading/AGENTS.md` § "Reading rater files": DumpRater (recovering a bind-era rater: `git show <sha>:<path> | git lfs smudge > old.xlsm`).

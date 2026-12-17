@@ -20,7 +20,7 @@ Every quote def has two independent date pairs (`NewQuotesOn`, `RenewalOn`):
 - A seeded DB (local/dev/beta) gets the override when one exists, else the `QuoteDefinitions.txt` date. Prod has no overrides.
 - Activating a config (swapping its parked far-future placeholder for the real date) changes only `QuoteDefinitions.txt`. The override stays and still governs the seeded date, so a config's effective date is its override.
 - A test that reads the seeded DB sees the override. One that reads `QuoteDefinitions.txt` or in-memory configs sees the real date.
-- Ordering tests: `Swyfft.Services/Common/Homeowner/CLAUDE.md` §§ "QuoteDefinitions.txt Ordering" and "Seeder Override RenewalOn Must Be Monotonically Increasing".
+- Ordering tests: `Swyfft.Services/Common/Homeowner/QuoteDefinitions/AGENTS.md` §§ "QuoteDefinitions.txt Ordering" and "Seeder Override RenewalOn Must Be Monotonically Increasing".
 
 ## Computing a new override's dates
 

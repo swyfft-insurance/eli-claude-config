@@ -176,4 +176,4 @@ public static ImmutableHashSet<RoofType> DurableRoofs { get; } =
 - Two or three values checked once can stay an inline `IsOneOf(...)`. Once they mean something or are checked in more than one place, name the set.
 - Tests iterate the set rather than keeping their own copy.
 
-Example: `QuoteConstants.DurableRoofs` (`Swyfft.Services/Common/QuoteConstants.cs`).
+Example: `QuoteConstants.DurableRoofs` (`Swyfft.Services/Common/Constants/QuoteConstants.cs`).

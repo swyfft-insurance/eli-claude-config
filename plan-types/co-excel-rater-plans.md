@@ -27,7 +27,7 @@
 
 ## Rated agent inputs ride quote columns — default them on create
 
-- **A rated Commercial agent input's value rides a column on `EFCommercialQuote`, not the element model.** The chain is in `Swyfft.Services/Premium/AGENTS.md` § "Inputs: quote to rater".
+- **A rated Commercial agent input's value rides a column on `EFCommercialQuote`, not the element model.** The chain is in `Swyfft.Services/Premium/QuoteInputs/AGENTS.md` § "Inputs: quote to rater".
 
 - **Wire the whole chain.** The element-to-patch-request hop matches by name with no compile or runtime check, so an `EFDefaultElement` with no same-named patch-request property is silently dropped and never affects premium.
 - **Default the column on create, scoped by state.** If the premium generator `ThrowIfNull`s the column, every quote through it throws until the column is defaulted on create, renewals and non-opt-in carriers included. Create-actor carrier bases are shared across states (`CreateDefaultEAndSQbeQuoteOptionActorBase` serves FL, LA, NC, NJ, NY, SC and TX), so opt-in is per state: use a `StateCode.Switch` on the E&S create-actor base, not a carrier-base override.
@@ -57,12 +57,12 @@ Read the actual chain of the class you edit. The layers aren't parallel:
 | Rater signal in the diff | C# component to change | Key file(s) |
 |---|---|---|
 | A factor's version bumped on the `Versions` sheet | Bump that factor in the carrier `ByPerilVersionLookup` node (clone latest → `.SetVersion`) | `Swyfft.Services/Common/ByPerilVersionLookup/Commercial/ByPerilVersionLookupCommercial.cs` |
-| Any new factor version now in use | New `CommercialStateConfig` version (`sourceConfig:` + new lookup versions) + `Data/Commercial/QuoteDefinitions.txt` row + a NONPROD override | `Swyfft.Services/Common/Commercial/CommercialStateConfig.cs`; `Data/Commercial/QuoteDefinitions.txt`; `Swyfft.Services/Helpers/EnvironmentFilters.cs` (`CommercialOverrides`, **not** `Seeder.cs`) |
+| Any new factor version now in use | New `CommercialStateConfig` version (`sourceConfig:` + new lookup versions) + `Data/Commercial/QuoteDefinitions.txt` row + a NONPROD override | `Swyfft.Services/Common/Commercial/StateConfigs/CommercialStateConfig.cs`; `Data/Commercial/QuoteDefinitions.txt`; `Swyfft.Services/Helpers/EnvironmentFilters.cs` (`CommercialOverrides`, **not** `Seeder.cs`) |
 | Factor sheet: new static rows / shifted layout | Commercial seeder reader params | `Swyfft.Seeding/ExcelLoaders/ByPeril/ByPerilSeederCommercialEAndS{ST}.cs` |
-| `Input` sheet: new rated input/option | The full quote-column chain — `EFCommercialQuote` column (Core migration) → patch request → create-actor default → `EFDefaultElement`/constraint → premium generator → rater service `SetInputs` | see `Swyfft.Services/Premium/CLAUDE.md` § "Checklist — adding a NEW rated Commercial agent input" |
-| Factor sheet: a new version is **formula-only** | Replicate the formula in the premium generator, version-branched, on the base shared only by the opt-in carriers | `Swyfft.Services/Premium/Commercial/CommercialEAndSByPerilPremiumGenerator{...}.cs` |
-| A **newly versioned** factor appears on `Versions` | Add the `(ByPerilName, cellName)` mapping + version-cell write on the rater service that serves that rater | `Swyfft.Services.Excel/Commercial/CommercialEAndSExcelRaterService.cs` |
-| `Rating_Algorithm`: new fee/tax row | `FeeNames` on the rater service + the Commercial fees | rater service; `Swyfft.Services/Premium/Commercial/CommercialQuoteFees{ST}.cs` |
+| `Input` sheet: new rated input/option | The full quote-column chain — `EFCommercialQuote` column (Core migration) → patch request → create-actor default → `EFDefaultElement`/constraint → premium generator → rater service `SetInputs` | see `Swyfft.Services/Premium/QuoteInputs/AGENTS.md` § "Inputs: quote to rater" |
+| Factor sheet: a new version is **formula-only** | Replicate the formula in the premium generator, version-branched, on the base shared only by the opt-in carriers | `Swyfft.Services/Premium/Generators/Commercial/CommercialEAndSByPerilPremiumGenerator{...}.cs` |
+| A **newly versioned** factor appears on `Versions` | Add the `(ByPerilName, cellName)` mapping + version-cell write on the rater service that serves that rater | `Swyfft.Services.Excel/RaterServices/Commercial/CommercialEAndSExcelRaterService.cs` |
+| `Rating_Algorithm`: new fee/tax row | `FeeNames` on the rater service + the Commercial fees | rater service; `Swyfft.Services/QuoteFees/Commercial/CommercialQuoteFees{ST}.cs` |
 | New config version needs different premium logic | Generator + the Commercial premium-generator factory mapping | `Swyfft.Services/Premium/Commercial/` |
 
 - **The audit job and the tests reach `CommercialEAndSExcelRaterService` and its state and carrier subclasses through `CommercialExcelRaterServiceDispatcher`.**
