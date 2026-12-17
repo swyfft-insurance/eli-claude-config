@@ -10,6 +10,8 @@
 
 - **The actuaries' SharePoint copy is the source of truth, not the repo `Data\` copy.** An edit made only in the repo is lost at their next delivery.
 
+- **An edit also goes into the actuaries' undelivered raters for the same product and state.** The rater's SharePoint folder can hold raters the actuaries are still working on and haven't delivered, with `WIP` in the name. Once the edits to the delivered rater pass verification, and before the upload (flow step 5), make the same edits in each undelivered rater. They have no baseline, so dump each with `DumpRater` to find the cells, and Eli approves their edit list before Excel opens.
+
 - **A rater edit moves the rater toward its own live C#, never toward another rater.** Raters have always computed some things in different ways, and a difference between two raters is never a defect on its own. An edit changes only the cells the defect needs. A cell the validation tests already prove matches its own C# stays as it is, even where another rater computes it in a different way.
 
 ### Where the raters live
@@ -48,7 +50,7 @@ Site `swyfft-developmentsite`, library `Shared Documents`:
 
 The flow:
 
-1. **Start from the newest copy already on disk.** List the rater's SharePoint folder with `read_resource` (§ "Find the file yourself") and compare its newest file with the rater in `Data/`.
+1. **Start from the newest copy already on disk.** List the rater's SharePoint folder with `read_resource` (§ "Find the file yourself") and compare its newest delivered file with the rater in `Data/`.
    - **Same size:** copy the `Data/` file into the ticket's `artifacts/`, named as the SharePoint file, and edit that copy. Don't download it.
    - **Different size:** SharePoint changed after the rater was placed. Download it (step 2), place it in `Data/`, and read its baseline diff before editing.
    - **Not in `Data/` (a new state, carrier or product):** download it (step 2).
