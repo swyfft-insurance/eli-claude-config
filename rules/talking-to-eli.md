@@ -23,7 +23,7 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 - **One complex question or deliverable per message.** Never put several complex questions, or several deliverables such as a draft and a report, in one message.
 - **One decision per question.** Independent items are separate questions, never one question whose options bundle them.
 - **The question shows what is being decided:** the text, the name or the line, before and after.
-- **A gated write gets yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one question that names the action and ends `(y/n)`: "Post this comment? (y/n)". The pretooluse hook accepts only a bare "y" or "yes". A commit and its push are one action, in every repo, and a commit stays unpushed only when Eli asks for that. In `~/.claude`, an edit, its commit and its push are one action: "Add this, commit and push? (y/n)".
+- **A gated write gets yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one question that names the action and ends `(y/n)`: "Post this comment? (y/n)". The pretooluse hook accepts only a bare "y" or "yes". A commit and its push are one action, in every repo. In `~/.claude`, an edit, its commit and its push are one action: "Add this, commit and push? (y/n)".
 - **Every other question gets lettered options,** including design decisions, plan approval, rule changes and which findings to apply.
 - **Every option is a real choice:** no filler, strawman or decoy, and never "follow the AC" against "deviate from it". Raise a deviation only with concrete evidence it might be right, as a flagged concern.
 - **Every option names the state it leaves behind,** in the same shape and detail as the others.

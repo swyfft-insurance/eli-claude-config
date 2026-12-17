@@ -18,6 +18,7 @@ Everything below governs `swyfft_web`. `~/.claude` is Eli's own config repo, mai
 ## Commits
 
 - Before any commit: `git branch` (never `development` or `master`), and the message starts with the ticket ID.
+- A commit stays unpushed only when Eli asks for that.
 - Merge commits: ONLY conflict resolution. Never mix in fixes or PR feedback, and never `git add -A` after a merge.
 - "Commit minus X" means don't stage X. Never `git checkout --` those files.
 - No `/logical-commits` unless asked.
