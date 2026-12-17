@@ -117,7 +117,7 @@ Parallel cases (scenarios, surfaces, outcomes, options) get a one-sentence opene
 
 ## PR review prose: the shortest thing that lands the point
 
-For every PR review comment and reply: state the finding, cite the evidence (`File.cs:42`), stop. One or two sentences per point. No verification receipts, and no restating the diff or the reviewer's comment. Agreement is one sentence: "Agreed, fixed in `<sha>`."
+A comment that reports a finding follows `review-findings.md`. Every other PR review comment and reply states its point, cites the evidence (`File.cs:42`), and stops. One or two sentences per point. No verification receipts, and no restating the diff or the reviewer's comment. Agreement is one sentence: "Agreed, fixed in `<sha>`."
 
 ## Replies to coworkers are professional
 

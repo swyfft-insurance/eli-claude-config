@@ -47,15 +47,8 @@ Per comment:
 Sort each comment first:
 - **Asks for nothing** (`pr-mine-address-feedback.md` § "A review comment is not automatically a request"): an inline thread gets a reply and is resolved. A top-level review gets no reply (step 4).
 - **A question**: answered in its reply from the research. A question that proposes a change ("should this also handle Y?") is a requested change and gets a verdict.
-- **A claim about wording, docs, naming, tests or style**: actionable when it is true, the diff adds or changes what it's about, and something goes wrong (question 4 below).
-- **A claim that the code does the wrong thing**: the four questions below.
-
-For a wrong-behavior claim, step 2 must have verified the mechanism first. A verified mechanism is necessary, not sufficient. The comment is actionable only when all four hold, each answered with its evidence:
-
-1. **Reachable.** The scenario can happen in production once this PR ships, on a path a user, job or caller actually takes. Name the path.
-2. **Not contrived.** It doesn't need an implausible combination of conditions. Name the conditions it needs.
-3. **This PR's.** The diff causes it, or the ticket's AC is unmet without the fix. Behavior the diff doesn't touch is not this PR's.
-4. **Something goes wrong.** Name what a person or downstream system gets wrong: an amount charged, a document, a transaction, a screen. If nothing does, the comment fails.
+- **A claim about wording, docs, naming, tests or style**: actionable when it is true, the diff adds or changes what it's about, and it has an Impact (`~/.claude/rules/review-findings.md`).
+- **A claim that the code does the wrong thing**: judge it by `~/.claude/rules/review-findings.md`. It is actionable only when all five answers hold, each with its evidence.
 
 A comment that fails is not actionable. On an inline thread, its reply says what failed and why, and the thread is resolved.
 
@@ -72,7 +65,7 @@ Each message contains, and contains only:
 2. **The commented lines** (inline threads only), verbatim, in a code block.
 3. **The comment:** the reviewer's exact text in a blockquote, plus any other replies on the thread.
 4. **Strongest case for the comment** (actionable only): one sentence stating the concern at full strength, as if you agreed with it.
-5. **Verdict:** the step 3 answer in one or two sentences, with evidence. A not-actionable verdict names the step 3 question that failed. When the reviewer's mechanism holds, the same sentence concedes that it holds in theory and turns on "but": "Not actionable: the mechanism holds in theory, but it fails <question>." Never write a bare "the mechanism holds", which reads as conceding the finding.
+5. **Verdict:** the step 3 answer in one or two sentences, with evidence. A not-actionable verdict names the answer that failed. When the reviewer's mechanism holds, the same sentence concedes that it holds in theory and turns on "but": "Not actionable: the mechanism holds in theory, but it fails <answer>." Never write a bare "the mechanism holds", which reads as conceding the finding.
 6. **Options** (actionable only): a lettered list of genuinely plausible choices, each saying what it changes.
 7. **Recommendation** (actionable only): your pick and a one-sentence reason.
 8. **The reply:** the exact text to post, for the recommended option, or otherwise the only reply (step 5).
@@ -116,8 +109,7 @@ Apply `pr-mine-address-feedback.md` § "The PR description is a snapshot of the 
 
 ## Claims
 
-- **A verified mechanism is not a verdict.** The comment is actionable only when step 3 passes.
-- **Disagreement rests on verified facts.** A structural absolute ("can't happen", "impossible", "only ever", "by construction", "guaranteed") needs the mechanism that enforces it: a compile error, a type constraint, an exhaustive switch, a guard clause, a DB constraint. A not-reachable verdict names what makes it so: the code, config or data as it will stand once this PR ships.
+- **Disagreement rests on verified facts.** A structural absolute ("can't happen", "impossible", "only ever", "by construction", "guaranteed") needs the mechanism that enforces it: a compile error, a type constraint, an exhaustive switch, a guard clause, a DB constraint. A verdict that fails Likelihood names what makes it so: the code, config or data as it will stand once this PR ships.
 
 ## Reviewer shorthand
 

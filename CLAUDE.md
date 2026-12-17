@@ -28,6 +28,7 @@ Behavioral rules and detailed guidance live in `~/.claude/rules/`. Re-read the r
 | Pre-PR Review | `pre-pr-review.md` | invoking `/review-pr` or launching any adversarial-review subagent |
 | PR Review (theirs) | `pr-theirs-review.md` | reviewing someone else's PR |
 | PR Feedback (mine) | `pr-mine-address-feedback.md` | replying to or resolving PR comments on my PR |
+| Review Findings | `review-findings.md` | judging a review finding, or writing a comment that reports one |
 | Plan Mode | `plan-mode.md` | planning a ticket, or executing a plan |
 | Compaction | `compaction.md` | preparing for a compaction, or resuming after one |
 | Plan types | `~/.claude/plan-types/<type>.md` | planning a ticket: the type's file, and for the rater types the playbooks in the same folder |

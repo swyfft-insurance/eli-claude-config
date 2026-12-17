@@ -132,7 +132,7 @@ PROCESS:
 
 4. For touched files, read base-branch versions via `git show origin/development:...` and form a mental model of the change.
 
-5. Assess only Critical (logic bugs, data loss, security) and Major (broken contracts, missed edges, regression risk) **in the CODE**. NO nits, NO style.
+5. Assess only Critical (logic bugs, data loss, security) and Major (broken contracts, missed edges, regression risk) **in the CODE**. NO nits, NO style. Read ~/.claude/rules/review-findings.md, judge every candidate finding by it, and drop any that fails an answer.
 
 **Ask of every candidate finding: does the code fail to do what the author was trying to do?**
 
@@ -171,8 +171,8 @@ Ticket understanding: {one sentence per ticket}
 Scope match: {yes / explain mismatch — compare the DIFF to the TICKET, not to the PR body}
 Existing review state: {one sentence — bot findings, unresolved threads, prior approvals}
 Findings:
-- [Critical] {desc with file:line}
-- [Major] {desc with file:line}
+- [Critical] {file:line, then the five answers from review-findings.md}
+- [Major] {file:line, then the five answers from review-findings.md}
 (or "No critical/major findings — recommend approve")
 
 DO NOT POST ANYTHING (no gh pr review, no gh pr comment, no gh api ...replies). Return findings only.
@@ -228,7 +228,8 @@ Each PR's message contains, and contains only:
 2. **Two or three sentences of context**: scope match against the ticket, and the existing review
    state (bot findings, prior approvals, unresolved threads).
 3. **The findings for that PR that survived step 4b**, each drafted as the exact inline comment
-   text you would post, with its `file:line` anchor verified against the PR head ref.
+   text you would post, written per `~/.claude/rules/review-findings.md`, with its `file:line`
+   anchor verified against the PR head ref.
 4. **Your recommendation** for that PR: plain approve, approve with inlines, comment-only with inlines, or hold. Pick it by step 4c.
 5. **One closing question** asking what to do with this PR.
 
@@ -255,6 +256,9 @@ This runs first because it is the cheapest filter in the whole skill: one read a
 that routinely answers the finding outright, and no amount of code verification afterwards
 substitutes for it. A finding that survives code verification but re-asks a question the body
 answered is still a wasted turn, and it reads to the author as a reviewer who did not read the PR.
+
+**Step two: judge every remaining finding by `~/.claude/rules/review-findings.md`.** Answer all five
+yourself, and never carry a subagent's answer through unchecked.
 
 **Then invoke `/eli--fact-check-writing` on that PR's drafted findings.** One invocation per PR, run
 at the moment you are about to present that PR, never a single batched invocation covering all of
@@ -292,7 +296,7 @@ Present only what survives. If nothing survives for a PR, present that plainly.
 
 ### 4c. Pick the disposition from the surviving findings
 
-A PR with no surviving findings gets a **plain approve**. When another reviewer's unresolved thread raises something verified and agreed with, the approve comes with a `reply` in that thread: one sentence saying I'm approving, but agree it should be addressed. The reply posts before the bodyless `approve`.
+A PR with no surviving findings gets a **plain approve**. When another reviewer's unresolved thread raises something verified and agreed with, the approve comes with a `reply` in that thread. It says I'm approving but agree it should be addressed, then gives all five answers from `~/.claude/rules/review-findings.md`. The reply posts before the bodyless `approve`.
 
 A PR that meets its goal, whose surviving findings each happen only under rare conditions and do limited harm, gets **approve with inlines**.
 
