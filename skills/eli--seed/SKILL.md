@@ -50,6 +50,8 @@ pwsh -NoProfile -File "$HOME/.claude/scripts/Run-Seed.ps1" -Mode database -Ticke
 ```
 Timeout: 600000ms (~10 min).
 
+Agents are left out by default. Add `-SyncAgents` to a database seed when an error comes from a test agent not being present (`seeding.md` § "Seeds leave out the agents by default").
+
 ## Step 4: Verify
 
 The wrapper exits with the seed script's exit code. That's the authoritative signal:
