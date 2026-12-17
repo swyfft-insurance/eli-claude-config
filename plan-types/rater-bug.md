@@ -4,7 +4,7 @@
 
 - **The existing Excel tests are the ones in `Swyfft.Services.Excel.IntegrationTests`.** The validation tests compare the C# to the rater. The audit diagnostic tests re-run the audit on a purchased quote.
 - **Take these in order, and stop at the first one that catches the bug:**
-  1. **Run an existing test unchanged.**
+  1. **Run an existing test unchanged, when its result isn't already known.** When the ticket or the code already shows that the test passes with the bug there, go to 2.
   2. **Expand an existing test.** Sweep the missing value, add the address, name the config in `AlwaysIncludedConfigs`, remove the exclusion, or tighten the tolerance.
   3. **Write a new test,** only when no existing test covers the bug and none can easily be expanded to cover it. It goes inside the existing Excel test infrastructure, where `excel-rater-plans-common.md` § "A validation test goes on the shared base, and skips where it doesn't apply" puts it.
 - **A new test is never written before Eli approves the outline.** The outline names each existing test that was checked and says why it can't easily be expanded.
@@ -31,11 +31,11 @@
 
 1. **Start from the ticket's evidence:** quote IDs, attachments, log queries, and the cells or factors it names. Someone else's diagnosis, the ticket's included, is a starting point: verify each of its claims.
 2. **Read both sides.** Read the rater from its baselines (`excel-rater-plans-common.md` § "Researching rater structure — read the pre-dumped baselines"). In the C#, read the full inheritance chain, base to leaf, before saying what a class does or doesn't override.
-3. **Run the existing test that covers the bug, unchanged:**
+3. **Run the existing test that covers the bug, unchanged, when its result isn't already known:**
    - **The ticket is a failing test:** that test.
    - **The ticket names a purchased quote:** `/eli--byperil-audit-diagnostic` on that quote.
    - **Anything else:** `EachElementOption_ShouldBeExpected` on the affected leaf. It compares every factor, coverage, minimum premium, fee and total.
-4. **When that test passes with the bug there, find what hides the bug.** Check whether the sweep ever rates the value, the address and the config, whether the leaf excludes the element, and whether a tolerance absorbs the difference.
+4. **When that test passes with the bug there, find what hides the bug, unless the ticket or the code already shows it.** Check whether the sweep ever rates the value, the address and the config, whether the leaf excludes the element, and whether a tolerance absorbs the difference.
 5. **Try the expansion, on the ticket's own branch** (`plan-mode.md` § "IMPORTANT: Step 0b: Create a Branch"). An expansion that catches the bug stays as the regression guard. One that doesn't is never committed.
 
 ### When discovery ends
@@ -51,7 +51,7 @@ Every part of the reported defect gets one disposition:
 
 ## 4. Banned at every stage: discovery, design, the plan, execution
 
-- **Naming a cause from code reading alone.** The proof is an existing test that fails, or the factor the audit diagnostic names.
+- **Naming a cause from code reading alone.** The proof is an existing test that fails, the factor the audit diagnostic names, or the ticket's own explanation confirmed in the code.
 - **Suspecting established infrastructure:** ClosedSets, `SwyfftVersion`, `GetTableVersion`, equality operators, DI, EF. Unless the ticket is changing it, treat it like framework code.
 - **Searching git history across the whole repo.** A history search names a file or a method.
 - **Investigating a finding outside the defect to decide whether it belongs.** It gets one line under "noticed", and never rides along on another finding as a caveat.
