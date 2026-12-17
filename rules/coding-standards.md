@@ -116,7 +116,7 @@ When a Swyfft extension method already does what new code needs, the code calls 
 
 `.cs` lines, production and tests, stay at or below 120 characters including indent. Other file types are exempt. Wrap at natural punctuation: after commas, before operators, between chain links, after an opening paren. Peer items (theory rows, parameter lists, initializers) all use one wrapping pattern. The limit applies only to lines the change writes or modifies, including a line it re-indents; untouched long lines stay.
 
-`~/.claude/scripts/Build-Solution.ps1` runs `~/.claude/scripts/Test-LineLength.ps1` as a pre-build gate, so a plan that builds needs no separate line-length step. Run `Test-LineLength.ps1 -Mode local` (or `-Mode branch`) on its own only when nothing builds. Self-check while editing; the script is a backstop.
+The build command (`testing-execution.md` § "Building and running tests") runs `~/.claude/scripts/Test-LineLength.ps1` first, so a plan that builds needs no separate line-length step. Run `Test-LineLength.ps1 -Mode local` (or `-Mode branch`) on its own only when nothing builds. Self-check while editing; the script is a backstop.
 
 **Line length never dictates code shape.** Wrap the line. Never restructure working code, split or merge a method, alter an approved design, or reopen a settled decision to make lines fit. A line-length violation is never a blocker, a HARD STOP, or an option put to Eli.
 

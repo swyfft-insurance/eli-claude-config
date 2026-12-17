@@ -18,22 +18,20 @@ Some captured assert tests compare against DB state. If you changed data that's 
 
 If seeding is needed, use the `/eli--seed` skill first.
 
-## Step 2: Run the script
+## Step 2: Run the tests
 
-The script builds, then runs all 3 projects concurrently with output saved to the ticket's
-`artifacts/tests/` area (`~/.claude/tickets/<TicketFolder>/artifacts/tests/`).
-
-```bash
-pwsh -NoProfile -File "$HOME/.claude/skills/eli--prebind-validation/Run-PreBindValidation.ps1" -TicketFolder "<SW-XXXXX-title>"
-```
-
-Pass `-NoBuild` to skip the build step (the slnx is already built):
+One background Bash command builds, then runs all 3 projects at once. The hook blocks it when a project is missing.
 
 ```bash
-pwsh -NoProfile -File "$HOME/.claude/skills/eli--prebind-validation/Run-PreBindValidation.ps1" -TicketFolder "<SW-XXXXX-title>" -NoBuild
+export UPDATE_TEST_EXPECTED_RESULTS=true
+pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun || exit 1
+dotnet eng/ci.cs --no-build --suite=Services.Unit --filter="/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-services-unit.txt" 2>&1 &
+dotnet eng/ci.cs --no-build --suite=Services.Integration --filter="/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-services-integration.txt" 2>&1 &
+dotnet eng/ci.cs --no-build --suite=Integration --shard=false --filter="/*/Swyfft.Seeding.IntegrationTests*/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-seeding.txt" 2>&1 &
+for run in $(jobs -p); do wait "$run" || failed=1; done; exit ${failed:-0}
 ```
 
-Timeout: 600000ms.
+Other suites the plan runs join the same command, each on its own line.
 
 ## Step 3: Review the diffs
 

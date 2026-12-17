@@ -18,7 +18,7 @@ Read these before authoring, and list them as the plan's required pre-reads, wha
 - **Config guards:** `/eli--prebind-validation` (config ordering, quote-def index guards).
 - **Renewal migrations:** `MigrationCoverageTests`, on every rater ticket that changes production code.
 
-- **Run the validation tests through `Run-DotnetTest.ps1` with `-FilterTrait "TestGroup=ByPerilTests"`.** Without the trait the run also pulls in the Commercial validation tests, which the pre-tool hook blocks. `-FilterNamespace "*{ST}.EAndS"` scopes to one state but drops its Admitted leaves.
+- **Run the validation tests with `--suite=Excel.Integration --filter="/[TestGroup=ByPerilTests]"`** (`testing-execution.md` § "Building and running tests"). Without the trait the run also pulls in the Commercial validation tests. `--filter="/*/*{ST}.EAndS/[TestGroup=ByPerilTests]"` scopes to one state but drops its Admitted leaves.
 
 ## Renewal migrations — always run the tests; cover changed option sets
 

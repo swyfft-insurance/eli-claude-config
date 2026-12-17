@@ -13,11 +13,11 @@
 
 - **Premium parity and baselines:** the `CommercialEAndSValidationTests{Carrier}{State}` and `CommercialAdmittedValidationTests{Carrier}{State}` classes in `Swyfft.Services.Excel.IntegrationTests`.
 - **Seeded quote-def captured assert:** `SeedingCoreBruteForceTest`'s `EFCommercialQuoteDefinition` case in `Swyfft.Seeding.IntegrationTests`.
-- **Export captured asserts:** every `Export…_ShouldBeConsistent` test on `CommercialAllRisksTests` in `Swyfft.Console.IntegrationTests`, on every Commercial rater ticket.
+- **Export captured asserts:** every `Export…_ShouldBeConsistent` test on `CommercialAllRisksTests` in `Swyfft.Console.UnitTests`, on every Commercial rater ticket.
 - **Renewal boundary test:** whenever the change touches a rated input (next section).
 - **Element golden files:** `DefaultElementGeneratorTests.GetDefaultElementsForState` (`Swyfft.Services.UnitTests`, in the `PreBindResidentialValidationTests` set, covers Commercial), whenever the change touches an element loader.
 
-- **Run the validation tests through `Run-DotnetTest.ps1` with `-FilterTrait "TestGroup=Commercial"` and `-IsCommercial`.** The pre-tool hook blocks the run without the trait, and the guard blocks it without `-IsCommercial`.
+- **Run the validation tests with `--suite=Excel.Integration --filter="/[TestGroup=Commercial]"`** (`testing-execution.md` § "Building and running tests"). Without the trait the run also pulls in the Homeowner validation tests.
 
 ## Renewals need a hand-written guard — Commercial has no migration system
 

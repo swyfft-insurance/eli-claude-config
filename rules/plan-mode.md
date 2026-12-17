@@ -60,7 +60,7 @@ Part A covers planning a ticket, Part B what every plan file contains, Part C ex
 - **`plan.md`**: opens with a header listing every `SW-XXXXX` with its YouTrack link, and the title(s). Tracked in git.
 - **`artifacts/`**: every dump the work produces. Bulky dumps are gitignored. `artifacts/db-queries/` (query SQL and results) and `artifacts/pr/` (PR body files) are tracked in git.
 
-- **Nothing goes loose or in sibling folders.** The dump scripts (`read-ticket`, `Run-DotnetTest`, `Run-Seed`, `Search-SolarWinds`, etc.) take the ticket folder name and write into its `artifacts/`. The one designed exception is `~/Documents/RaterUploads/<ticket-folder>/`, which holds copies of edited raters staged for upload to SharePoint (`~/.claude/plan-types/excel-rater-plans-common.md` flow step 5).
+- **Nothing goes loose or in sibling folders.** The dump scripts (`read-ticket`, `Run-Seed`, `Search-SolarWinds`, etc.) take the ticket folder name and write into its `artifacts/`. The one designed exception is `~/Documents/RaterUploads/<ticket-folder>/`, which holds copies of edited raters staged for upload to SharePoint (`~/.claude/plan-types/excel-rater-plans-common.md` flow step 5).
 
 ## Plan File Preamble
 
@@ -213,7 +213,7 @@ Only two skips:
 
 ### Execution sequence (before pushing)
 
-- **Numbered steps in order, from the AC and the checklist.** Each `Run-DotnetTest.ps1` line names the test artifact it exercises.
+- **Numbered steps in order, from the AC and the checklist.** Each test run names the test artifact it exercises.
 
 ### Tests to add or modify
 
@@ -253,8 +253,8 @@ Only two skips:
 
 | Item | Trigger to mark "yes" |
 |---|---|
-| Build solution (`pwsh ~/.claude/scripts/Build-Solution.ps1` — runs `Test-LineLength.ps1 -Mode local` internally as a pre-build gate; do NOT list line-length as a separate step) | Any `.cs` change |
-| Targeted tests on touched project via `Run-DotnetTest.ps1` | Any production code change |
+| Build the solution (`testing-execution.md` § "Building and running tests", whose command checks line length first; do NOT list line-length as a separate step) | Any `.cs` change |
+| Targeted tests on touched project (`testing-execution.md` § "Building and running tests") | Any production code change |
 | Code-complete audit (`/eli--code-complete-audit`, before the code-complete HARD STOP) | Always |
 | Adversarial review (`/review-pr`) | Always |
 | YouTrack stage → Review after PR creation | Always |
@@ -274,7 +274,7 @@ Only two skips:
 
 ### Never list a test a verification skill already runs
 
-- **Before naming a test or adding a standalone `Run-DotnetTest.ps1` line, list the plan's skills' tests with `-ListTests` (`testing-execution.md` § "Listing tests") and confirm none already runs it.** `/eli--prebind-validation` runs everything tagged `TestGroup=PreBindResidentialValidationTests` across `Swyfft.Services.UnitTests`, `Swyfft.Services.IntegrationTests` and `Swyfft.Seeding.IntegrationTests`, including `QuoteDefinitionsUnitTests`. A separate line is only for a test outside every skill in the plan, e.g. the ByPeril Excel validation tests in `Swyfft.Services.Excel.IntegrationTests`.
+- **Before naming a test or adding a standalone test run, list the plan's skills' tests (`testing-execution.md` § "Listing tests") and confirm none already runs it.** `/eli--prebind-validation` runs everything tagged `TestGroup=PreBindResidentialValidationTests` across `Swyfft.Services.UnitTests`, `Swyfft.Services.IntegrationTests` and `Swyfft.Seeding.IntegrationTests`, including `QuoteDefinitionsUnitTests`. A separate line is only for a test outside every skill in the plan, e.g. the ByPeril Excel validation tests in `Swyfft.Services.Excel.IntegrationTests`.
 
 ## A PR whose base isn't `development` gets its reviewers requested by hand (MANDATORY)
 
@@ -297,7 +297,7 @@ Only two skips:
 
 ## Never guess a script flag
 
-- **Never guess a script flag or console-task parameter.** Before writing one into a plan, read its definition (a script's `param(...)` block, e.g. `~/.claude/scripts/Build-Solution.ps1`, `Run-Seed.ps1`, `~/.claude/scripts/Run-DotnetTest.ps1`), never a sibling's. When explaining where a stale arg came from, research before answering.
+- **Never guess a script flag or console-task parameter.** Before writing one into a plan, read its definition (a script's `param(...)` block, e.g. `~/.claude/scripts/Run-Seed.ps1`, or the header of the repo's `eng/ci.cs`), never a sibling's. When explaining where a stale arg came from, research before answering.
 
 ## FULL-COVERAGE MANDATE
 
@@ -325,7 +325,7 @@ Only two skips:
 
 ## Build Once, Run Tests in Parallel
 
-- **When a verification step runs several suites, build once with `pwsh ~/.claude/scripts/Build-Solution.ps1`, wait for it to finish, then launch every suite in one message with `-NoBuild`.** The build and every suite run in the background with no `| tail` (`core-behavior.md` § "Other", `windows-tooling.md`). Before adding a runner (`Run-DotnetTest.ps1`, `/eli--prebind-validation`, any wrapper) to the parallel block, read its `param(...)` block or SKILL.md, and pass its skip-build flag if it builds by default. Never run independent suites sequentially.
+- **When a verification step runs several suites, they go in one command: one build, then every suite at once** (`testing-execution.md` § "Building and running tests"). A skill's runs, such as `/eli--prebind-validation`'s, join the same command. It runs in the background with no `| tail` (`core-behavior.md` § "Other", `windows-tooling.md`). Never run independent suites sequentially.
 
 ## Captured Asserts: Read Every Changed File
 

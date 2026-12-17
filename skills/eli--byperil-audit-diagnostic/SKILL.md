@@ -6,8 +6,7 @@ description: Run the Excel audit diagnostic test against one or more quote IDs t
 # ByPeril Audit Diagnostic
 
 Runs `HomeownerExcelQuoteAuditDiagnosticTests.ValidateQuoteAudit` (Homeowner) or
-`CommercialExcelQuoteAuditDiagnosticTests.ValidateQuoteAudit` (Commercial — pass `-Commercial` to the
-script) against a list of quote GUIDs.
+`CommercialExcelQuoteAuditDiagnosticTests.ValidateQuoteAudit` (Commercial) against a list of quote GUIDs.
 For each quote the test does a **three-way comparison** and prints per-factor diffs:
 
 - **DB(bind)** — stored `AnnualPremium + AnnualFeesTotal`, what the customer was charged.
@@ -86,28 +85,21 @@ offer to repoint to prod-copy and re-run.
 
 ## Run
 
-After preflight passes:
+After preflight passes, run this in the background:
 
+```bash
+export GITHUB_ACTIONS=true EXCEL_AUDIT_DIAGNOSTIC_TEST_QUOTE_IDS="<id>,<id>"
+pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --suite=Excel.Integration --filter="/*/*/HomeownerExcelQuoteAuditDiagnosticTests" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/audit-diagnostic.txt" 2>&1
 ```
-pwsh -NoProfile -File "$HOME/.claude/scripts/Run-ByPerilAuditDiagnostic.ps1" -TicketFolder "<SW-XXXXX-title>" -QuoteIds "<ids>"
-```
 
-Add `-Commercial` for Commercial quotes (runs `CommercialExcelQuoteAuditDiagnosticTests` and passes
-the `-IsCommercial` opt-in through to `Run-DotnetTest.ps1`).
+For Commercial quotes the class is `CommercialExcelQuoteAuditDiagnosticTests`.
 
-Set the Bash timeout to at least 300000ms. Cold build + 34 quotes took ~75s; single
-quote runs take ~5-10s after warmup.
-
-The script:
-- Normalizes the ID list (splits on comma/semicolon/whitespace, dedupes, validates GUID format)
-- Sets `EXCEL_AUDIT_DIAGNOSTIC_TEST_QUOTE_IDS` and `GITHUB_ACTIONS=true` (bypasses the
-  `GlobalPersistentCounter` write to `dbo.TestGlobalIds` so read-only DBs work)
-- Calls `Run-DotnetTest.ps1` with `-FilterClass '*HomeownerExcelQuoteAuditDiagnosticTests'`
-- Output uses deterministic naming: `{branch}_{project}_{filters}_{suffix}_{timestamp}.txt`
+- The IDs are full GUIDs separated by commas. The hook blocks the run when one isn't, or when either variable is missing.
+- `GITHUB_ACTIONS=true` skips the `GlobalPersistentCounter` write to `dbo.TestGlobalIds`, so a read-only DB works.
 
 ## After the Run
 
-1. Read the output file (path printed at script end).
+1. Read the output file.
 2. Report:
    - Pass / fail counts
    - Per failure: quote ID, config (e.g., `TX.QBE.ByPeril.EAndS.V5`), the three totals

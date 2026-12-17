@@ -30,16 +30,17 @@ None — it audits the whole override set.
 
 ## Run
 
-```
-pwsh -NoProfile -File "$HOME/.claude/scripts/Run-QuoteDefOverrideAudit.ps1" -TicketFolder "<SW-XXXXX-title>"
+```bash
+export QUOTE_DEF_OVERRIDE_AUDIT=true
+pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --suite=Services.Unit --shard=false --filter="/*/*/*/ReportStaleOverridesForLiveConfigs" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/quote-def-override-audit.txt" 2>&1
 ```
 
-Pass `-NoBuild` if the solution is already built. No DB, no appsettings changes — pure unit test
-over static files.
+Without the variable the test skips itself, and the hook blocks the run. No DB, no appsettings changes — pure unit
+test over static files.
 
 ## After the Run
 
-1. The audit result is in the run's stdout — no need to open the TEMP log. If any overrides are stale
+1. The audit result is in the output file. If any overrides are stale
    the test fails, listing each one (config + the prod date it went live). A clean pass means none —
    nothing to remove.
 2. Present the list to the user — it's the authoritative, deterministic set of removal candidates.

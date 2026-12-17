@@ -20,4 +20,4 @@ One file at a time:
 
 ## Building during a merge
 
-Building mid-merge is safe. `~/.claude/scripts/Build-Solution.ps1` still compiles, and its line-length gate skips itself while `MERGE_HEAD` exists.
+Building mid-merge is safe. `Test-LineLength.ps1` skips itself while `MERGE_HEAD` exists.

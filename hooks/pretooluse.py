@@ -12,10 +12,8 @@ spent tokens for nothing. Guidance belongs in a block that stops the call.
 import json
 import os
 import re
-import subprocess
 import sys
 import time
-from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
@@ -57,36 +55,79 @@ def agent_cap_rule():
     except FileNotFoundError:
         return ""
 
-# Branches never force-pushed, whatever the gh stack catalog says.
-PROTECTED_PUSH_BRANCHES = {"development", "beta", "master", "main"}
 
-
-def gh_stack_branches(repo_dir):
-    """Every branch of every gh stack in this clone's catalog (<git common dir>/gh-stack)."""
+def rules_section(file_name, heading):
+    """One ## section of a rules file up to its first ### heading, or "" when the file or the section is missing."""
     try:
-        common_dir = subprocess.run(
-            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            cwd=repo_dir, capture_output=True, text=True, check=True,
-        ).stdout.strip()
-        catalog = json.loads(Path(common_dir, "gh-stack").read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError, subprocess.CalledProcessError):
-        return set()
-    return {b["branch"] for stack in catalog.get("stacks", []) for b in stack.get("branches", [])}
+        with open(os.path.join(RULES_DIR, file_name), encoding="utf-8-sig") as f:
+            rules = f.read()
+    except FileNotFoundError:
+        return ""
+    section = re.search(rf"^## {re.escape(heading)}\n.*?(?=^###? |\Z)", rules, re.S | re.M)
+    return section.group(0).strip() if section else ""
 
 
-def is_stacked_lease_push(cmd, repo_dir):
-    """True only for `git push --force-with-lease <remote> <branch>...` where every branch is in a
-    gh stack. A fix to a lower layer is rebased into every layer above it, and those layers can only
-    be updated by a force-push. The lease refuses the push if the remote branch moved since the last
-    fetch."""
-    match = re.fullmatch(
-        r"\s*git\s+push\s+--force-with-lease\s+[\w.-]+((?:\s+(?!-)[\w./-]+)+)\s*", cmd)
-    if not match:
-        return False
-    stacked = gh_stack_branches(repo_dir)
-    return all(b in stacked and b not in PROTECTED_PUSH_BRANCHES for b in match.group(1).split())
+# Build and test commands: what a command that matches must also contain. A new requirement is one more entry.
+# Each entry is (what it matches, what it must also contain, what the block says). None: nothing makes it OK.
+# The patterns see the command with continued lines joined, forward slashes, and dry runs left out of the match.
+_START = r"(?:^|&&|\|\||[;\n&({]|-Command\s+[\"'])\s*(?:\w+=\S+\s+)*"
+_ARGS = r"(?:\"[^\"]*\"|'[^']*'|\d?>&\d|[^\n;&|\"'])*?"
+_BUILD = _START + r"dotnet\s+\S*eng/build\.cs\b"
+_RUN = _START + r"dotnet\s+\S*eng/ci\.cs\b"
+_CHECKED_BUILD = r"Test-LineLength\.ps1\"?\s+-Mode\s+local\s*&&\s*dotnet\s+eng/build\.cs\b"
+_GUID = r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+_PREBIND = r"[^\n;&]*TestGroup=PreBindResidentialValidationTests"
 
 
+def _is_set(variable, value="true"):
+    return rf"\b{variable}\s*=\s*[\"']?{value}[\"']?(?=[\s;]|$)"
+
+
+BUILD_AND_TEST_REQUIREMENTS = [
+    (_START + r"dotnet\s+test\b|(?:Unit|Integration|Acceptance)Tests\.exe\b", None,
+     "Tests run through dotnet eng/ci.cs."),
+    (_START + r"dotnet\s+build\b", None,
+     "The solution builds through dotnet eng/build.cs."),
+    (_BUILD, _CHECKED_BUILD,
+     "A build runs Test-LineLength.ps1 -Mode local first, joined with &&."),
+    (_RUN, _CHECKED_BUILD + r"\s*&&\s*dotnet\s+eng/ci\.cs\b",
+     "A test run checks line length and builds first, in the same command, joined with &&."),
+    (_RUN + r"(?!" + _ARGS + r">\s*\"?[^\"\n]*artifacts/tests/)", None,
+     "Every test run saves its output to the ticket's artifacts/tests/."),
+    (_RUN + r"[\s\S]*" + _RUN, r"eng/ci\.cs\s+--target=DryRun\s*\|\|\s*exit\s+1\b",
+     "Several runs in one command go after dotnet eng/ci.cs --target=DryRun || exit 1."),
+    (r"(?s)(?=.*" + _RUN + r".*" + _RUN + r").*" + _RUN + r"(?!\s+--no-build\b)", None,
+     "Every run in a parallel command is dotnet eng/ci.cs --no-build."),
+    (r"TestGroup=PreBindResidentialValidationTests",
+     r"(?s)(?=.*--suite=Services\.Unit\b" + _PREBIND + r")(?=.*--suite=Services\.Integration\b" + _PREBIND + r")"
+     r"(?=.*--suite=Integration\b[^\n;&]*Swyfft\.Seeding\.IntegrationTests" + _PREBIND + r")"
+     r"(?=.*" + _is_set("UPDATE_TEST_EXPECTED_RESULTS") + r")",
+     "A prebind run covers all three projects and sets UPDATE_TEST_EXPECTED_RESULTS=true: /eli--prebind-validation."),
+    (r"(?:Homeowner|Commercial)ExcelQuoteAuditDiagnosticTests",
+     r"(?s)(?=.*" + _is_set("GITHUB_ACTIONS") + r")"
+     r"(?=.*" + _is_set("EXCEL_AUDIT_DIAGNOSTIC_TEST_QUOTE_IDS", rf"{_GUID}(?:,{_GUID})*") + r")",
+     "An audit diagnostic run sets the quote IDs and GITHUB_ACTIONS=true: /eli--byperil-audit-diagnostic."),
+    (r"ReportStaleOverridesForLiveConfigs", _is_set("QUOTE_DEF_OVERRIDE_AUDIT"),
+     "The override audit sets QUOTE_DEF_OVERRIDE_AUDIT=true: /eli--quote-def-override-audit."),
+    (r"--suite=(?:WebUi|Claims\.WebUi|Critical\.(?:Commercial|Flood|Generic|Homeowner))\b",
+     r"(?s)(?=.*trap\s+stop_site\s+EXIT)(?=.*--suite=(?:WebUi|Claims\.WebUi|Critical)\b[^\n]*--filter=)",
+     "A UI test run has a --filter and always stops the site: /eli--run-ui-acceptance-tests-local."),
+]
+
+
+def missing_build_or_test_requirement(cmd):
+    """What the first requirement the command breaks says, or None when it breaks none."""
+    command = re.sub(r"[\\`]\r?\n", " ", cmd).replace("\\", "/")
+    runs_only = re.sub(r"dotnet\s+\S*eng/(?:ci|build)\.cs\b" + _ARGS + r"--target=DryRun\b", "", command)
+    if not re.search(_RUN, runs_only):
+        # Listing or searching for these tests isn't running them.
+        requirements = BUILD_AND_TEST_REQUIREMENTS[:3]
+    else:
+        requirements = BUILD_AND_TEST_REQUIREMENTS
+    for matches, must_contain, message in requirements:
+        if re.search(matches, runs_only) and not (must_contain and re.search(must_contain, command)):
+            return message
+    return None
 
 
 def check_askuserquestion_warnings(tool_input):
@@ -728,145 +769,12 @@ def main():
             )
             sys.exit(2)
 
-        # BLOCK: UI acceptance tests must go through the /eli--run-ui-acceptance-tests-local skill.
-        # Skill: ~/.claude/skills/eli--run-ui-acceptance-tests-local/SKILL.md
-        if (
-            (re.search(r"dotnet\s+test", cmd) and re.search(r"Swyfft\.Web\.Ui\.AcceptanceTests", cmd))
-            or (re.search(r"Run-DotnetTest\.ps1", cmd) and re.search(r"Swyfft\.Web\.Ui\.AcceptanceTests", cmd))
-            or re.search(r"(pwsh|powershell)[^\n]*Scripts[/\\]TestRunners[/\\](WebUiAcceptanceTests-|CriticalTests-)", cmd)
-            or re.search(r"(&|\.[\\/])[^\n]*Scripts[/\\]TestRunners[/\\](WebUiAcceptanceTests-|CriticalTests-)", cmd)
-        ) and "# via-run-ui-acceptance-tests-local" not in cmd:
+        # BLOCK: a build or test command without what that kind of command needs (BUILD_AND_TEST_REQUIREMENTS).
+        broken_requirement = missing_build_or_test_requirement(cmd)
+        if broken_requirement:
             print(
-                "BLOCKED: Do not run UI acceptance tests directly. "
-                "Use the /eli--run-ui-acceptance-tests-local skill "
-                "(~/.claude/skills/eli--run-ui-acceptance-tests-local/SKILL.md). "
-                "It kills the site, builds the solution, starts the site, "
-                "runs the test, and kills the site again — every time.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: All builds must go through Build-Solution.ps1.
-        # The script captures ALL error types (CS, IDE, SWYF, etc.) — raw dotnet build + grep misses non-CS errors.
-        if re.search(r"dotnet\s+build", cmd) \
-           and not re.search(r"Build-Solution\.ps1|# via-build-script", cmd):
-            print(
-                "BLOCKED: Do not run dotnet build directly. "
-                "Use Build-Solution.ps1 which captures ALL error types (CS, IDE, SWYF, etc.).\n\n"
-                "Example:\n"
-                "  pwsh -NoProfile -File \"$HOME/.claude/scripts/Build-Solution.ps1\"\n\n"
-                "(builds Swyfft.slnx — the script no longer accepts a -Solution override)",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # ALLOW: read-only test discovery. Listing tests or printing help/info never executes
-        # tests and captures no results, so the Run-DotnetTest.ps1 / Tee / trx requirements below
-        # don't apply. Recognized via the xUnit v3 native `-list <level>` (full/classes/methods/
-        # tests/traits), MTP `--list-tests`, `--help`/`--info`, OR the Run-DotnetTest.ps1 /
-        # Run-PreBindValidation.ps1 wrapper param `-ListTests` (which the wrapper translates to the
-        # native `-list` form). Case-insensitive because PowerShell params are.
-        is_readonly_test_query = bool(
-            re.search(
-                r"-list\s+(full|classes|methods|tests|traits)|--list-tests|-ListTests\b|--help|--info",
-                cmd,
-                re.IGNORECASE,
-            )
-        )
-
-        # BLOCK: All test execution must go through Run-DotnetTest.ps1.
-        # Scripts call it internally via pwsh -File, so "dotnet test" never appears
-        # in their bash command. Raw "dotnet test" commands are always blocked.
-        if re.search(r"dotnet\s+test|IntegrationTests\.exe|UnitTests\.exe", cmd) \
-           and not re.search(r"# via-run-dotnet-test", cmd) \
-           and not is_readonly_test_query:
-            print(
-                "BLOCKED: Do not run dotnet test directly. "
-                "Use Run-DotnetTest.ps1 which enforces deterministic output file naming, "
-                "Tee-Object, --output Detailed, and --report-trx.\n\n"
-                "Example:\n"
-                "  pwsh -NoProfile -File \"$HOME/.claude/scripts/Run-DotnetTest.ps1\" "
-                "-Project \"Swyfft.Services.Excel.IntegrationTests\" "
-                "-FilterTrait \"TestGroup=ByPerilTests\"\n\n"
-                "For prebind validation: /eli--prebind-validation skill\n"
-                "For audit diagnostics: /eli--byperil-audit-diagnostic skill",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BELT-AND-SUSPENDERS: Excel integration tests must scope to ByPeril tests.
-        # Unfiltered runs include commercial tests (45+ min). Allows --filter-trait ByPerilTests
-        # OR the specific HomeownerExcelQuoteAuditDiagnosticTests class (which lost its ByPerilTests trait in PR #20002)
-        # OR CommercialExcelQuoteAuditDiagnosticTests (SW-53865; both renamed in SW-53915).
-        # Matches both raw `dotnet test` invocations and `Run-DotnetTest.ps1` wrapper calls;
-        # accepts the trait passed as either `--filter-trait` (CLI) or `-FilterTrait` (PowerShell wrapper param).
-        is_dotnet_test = re.search(r"dotnet\s+test|IntegrationTests\.exe|UnitTests\.exe|Run-DotnetTest\.ps1", cmd)
-        has_byperil_trait = (
-            re.search(r'--filter-trait\s+["\']?TestGroup=ByPerilTests', cmd)
-            or re.search(r'-FilterTrait\s+["\']?TestGroup=ByPerilTests', cmd)
-        )
-        # Commercial ByPeril Excel tests carry TestGroup=Commercial, not ByPerilTests. Passing
-        # -IsCommercial to Run-DotnetTest.ps1 is a deliberate opt-in to run them (can't be hit by
-        # accident), so allow it through the guard.
-        is_commercial_optin = re.search(r"-IsCommercial\b", cmd)
-        if is_dotnet_test and re.search(r"Excel\.IntegrationTests", cmd) \
-           and not has_byperil_trait \
-           and not is_commercial_optin \
-           and not is_readonly_test_query \
-           and not re.search(r"(Homeowner|Commercial)ExcelQuoteAuditDiagnosticTests", cmd):
-            print(
-                "BLOCKED: Excel integration tests must include --filter-trait \"TestGroup=ByPerilTests\" "
-                "(or -FilterTrait via Run-DotnetTest.ps1), pass -IsCommercial for the commercial suite, "
-                "or target the Homeowner/Commercial ExcelQuoteAuditDiagnosticTests classes specifically. "
-                "Running without this filter includes commercial tests which take an eternity. "
-                "If you truly need all tests, ask the user to confirm.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BELT-AND-SUSPENDERS: dotnet test must capture output with Tee-Object, --output Detailed, and --report-trx.
-        if re.search(r"dotnet\s+test|IntegrationTests\.exe|UnitTests\.exe", cmd) \
-           and not is_readonly_test_query:
-            missing = []
-            if not re.search(r"Tee-Object", cmd):
-                missing.append("Tee-Object")
-            if not re.search(r"--output\s+Detailed", cmd):
-                missing.append("--output Detailed")
-            if not re.search(r"--report-trx", cmd):
-                missing.append("--report-trx")
-            if missing:
-                rules_path = os.path.join(RULES_DIR, "testing-execution.md")
-                rules_content = ""
-                try:
-                    with open(rules_path) as f:
-                        rules_content = f.read()
-                except FileNotFoundError:
-                    pass
-                print(
-                    f"BLOCKED: dotnet test is missing: {', '.join(missing)}. "
-                    "Re-read the rules below and retry.\n\n"
-                    f"=== RULES: testing-execution.md ===\n{rules_content}",
-                    file=sys.stderr,
-                )
-                sys.exit(2)
-
-        # BLOCK: git commit --amend — always create new commits.
-        if re.search(r"git\s+commit\s+.*--amend|git\s+commit\s+--amend", cmd):
-            print(
-                "BLOCKED: Do not amend commits. Always create new commits. "
-                "Amending rewrites history and is especially dangerous after pushing.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: git push --force / --force-with-lease — destructive to remote history.
-        # The one exception is a lease push of gh stack branches (is_stacked_lease_push).
-        if re.search(r"git\s+push\s+.*--force|git\s+push\s+.*-f\b", cmd) \
-           and not is_stacked_lease_push(cmd, data.get("cwd")):
-            print(
-                "BLOCKED: Do not force-push. This rewrites remote history. "
-                "If you need to fix a commit, create a new commit instead. "
-                "A gh stack branch can be pushed with `git push --force-with-lease <remote> <branch>`.",
+                f"BLOCKED: {broken_requirement}\n\n=== testing-execution.md ===\n"
+                f"{rules_section('testing-execution.md', 'Building and running tests')}",
                 file=sys.stderr,
             )
             sys.exit(2)

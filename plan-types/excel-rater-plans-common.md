@@ -168,7 +168,7 @@ When we do this: § "Who makes the edit". Each item's sub-bullets:
 
 ## Running the Excel dump tasks — pointer
 
-- **The tasks live in `Swyfft.Console/Tasks/Excel/` and use NPOI:** `DumpRaterTask.cs` (sheets to JSON, every sheet by default, `-sheet` narrows to one, formula cells emit only formula text unless `-IncludeFormulaValues:true`), `ReadExcelTask.cs` and `ReadNamedRangesTask.cs`. Each file's `/// Usage:` header carries its exact `-t:...` invocation; read it. Build once with `pwsh ~/.claude/scripts/Build-Solution.ps1` (in `~/.claude/scripts/`, not the repo root) and run `Swyfft.Console/bin/<Debug|Release>/net10.0/Swyfft.Console.exe`.
+- **The tasks live in `Swyfft.Console/Tasks/Excel/` and use NPOI:** `DumpRaterTask.cs` (sheets to JSON, every sheet by default, `-sheet` narrows to one, formula cells emit only formula text unless `-IncludeFormulaValues:true`), `ReadExcelTask.cs` and `ReadNamedRangesTask.cs`. Each file's `/// Usage:` header carries its exact `-t:...` invocation; read it. Build once (`testing-execution.md` § "Building and running tests") and run `Swyfft.Console/bin/<Debug|Release>/net10.0/Swyfft.Console.exe`.
 - **Comparing two rater files is a `DumpRater` job.** Dump both and diff the dumps. The validation tests and their baselines are for implementing a rater, not for comparing two files.
 
 ## A rater plan's AC
@@ -212,20 +212,20 @@ Every rater plan:
 
 1. **Branch.**
 2. **Place the rater(s).** Find each on SharePoint (§ "Find the file yourself") and download it (§ "Rater edits — when warranted, and the SharePoint flow" step 2). Take it from `~/Downloads`, overwrite the canonical rater under `Data/`, propagate it byte-identical to every in-scope carrier file, and hash-verify.
-3. **Scoping checkpoint.** Build once with `pwsh ~/.claude/scripts/Build-Solution.ps1`. Then run the three tests below in parallel, one background `Run-DotnetTest.ps1` call each through the PowerShell tool (it takes one `-FilterMethod`). None of them rates a premium.
+3. **Scoping checkpoint.** Run the three tests below in parallel, in one background command. None of them rates a premium.
 
    - **`RaterFileContents_ShouldMatchCaptured`** regenerates the baselines. The `ExpectedResults/` diff is what the delivery changed.
-     ```
-     $env:UPDATE_TEST_EXPECTED_RESULTS='true'; pwsh -NoProfile -File "$HOME/.claude/scripts/Run-DotnetTest.ps1" -TicketFolder <folder> -Project Swyfft.Services.Excel.IntegrationTests -FilterTrait "<trait>" -FilterMethod "*RaterFileContents_ShouldMatchCaptured" -NoBuild
-     ```
    - **`VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp`** reports each rater `Versions` default the newest config doesn't have yet (`EXCEL: V3 | LOOKUP: V2`). The baselines can't show these.
-     ```
-     pwsh -NoProfile -File "$HOME/.claude/scripts/Run-DotnetTest.ps1" -TicketFolder <folder> -Project Swyfft.Services.Excel.IntegrationTests -FilterTrait "<trait>" -FilterMethod "*VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp" -NoBuild
-     ```
    - **`InputSheet_AllInputCellsShouldBeWrittenByCSharp`** reports each `Input` cell C# doesn't write.
-     ```
-     pwsh -NoProfile -File "$HOME/.claude/scripts/Run-DotnetTest.ps1" -TicketFolder <folder> -Project Swyfft.Services.Excel.IntegrationTests -FilterTrait "<trait>" -FilterMethod "*InputSheet_AllInputCellsShouldBeWrittenByCSharp" -NoBuild
-     ```
+
+   ```bash
+   export UPDATE_TEST_EXPECTED_RESULTS=true
+   pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun || exit 1
+   dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*RaterFileContents_ShouldMatchCaptured/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/rater-file-contents.txt" 2>&1 &
+   dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/versions-sheet.txt" 2>&1 &
+   dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*InputSheet_AllInputCellsShouldBeWrittenByCSharp/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/input-sheet.txt" 2>&1 &
+   for run in $(jobs -p); do wait "$run" || failed=1; done; exit ${failed:-0}
+   ```
 
    `<trait>` is `TestGroup=ByPerilTests` for Homeowner and `TestGroup=Commercial` for Commercial. Every touched sheet in the diff, and every failure from the two sentinel checks, gets a verdict.
 4. **Versioning check.** Run § "The versioning check" on the scoping diff and record every sheet's verdict for the message that ends discovery. The plan waits until every sheet is versioned or inert.
