@@ -26,5 +26,6 @@ audited-by: []
 
 ## Images and drafts
 
+- **A draft is a text file for Eli and you to work from.** "Save this as a draft" means save the text to the ticket's `artifacts/slack/`. It never means a draft in Slack. The only message saved as a draft in Slack is an approved one with an image, per the next bullet.
 - The Slack MCP has no file upload, so a message with an image goes out as a Slack draft Eli finishes. Present the text with `*[screenshot]*` marking the image. On approval, create it with `slack_send_message_draft` (with `thread_ts` for a thread reply) and leave the placeholder out. Open the returned `channel_link` with `Start-Process` through the PowerShell tool. Eli drags the image in and sends it.
 - Slack allows one draft per channel. On `draft_already_exists`, tell Eli and wait. The existing draft is his.
