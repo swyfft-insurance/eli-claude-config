@@ -10,7 +10,7 @@ Behavioral rules and detailed guidance live in `~/.claude/rules/`. Re-read the r
 | Talking to Eli | `talking-to-eli.md` | composing any response |
 | Auditing | `auditing.md` | showing Eli any draft, or posting one |
 | Git Safety | `git-safety.md` | any git push, commit, branch, merge, or rebase |
-| Windows / Tooling | `windows-tooling.md` | using sed, tee, mv, printenv, or pwsh with Unix paths |
+| Windows / Tooling | `windows-tooling.md` | using printenv, or pwsh with Unix paths |
 | Coding Standards | `coding-standards.md` | writing or modifying any C# |
 | Refactoring Strategy | `refactoring.md` | changing a type, signature, member name, or access modifier |
 | Comments, Docs & External Writing | `comments-docs-and-external-writing.md` | writing comments, docs, RCAs, Slack/YouTrack, PR descriptions, or any persisted/external prose |

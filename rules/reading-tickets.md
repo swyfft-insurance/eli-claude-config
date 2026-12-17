@@ -18,7 +18,7 @@ A ticket's mechanism, technical-notes or code-pointer section is a lead to verif
 
 ## Reading tickets
 
-- Read the ticket before exploring code, always through `/eli--read-ticket`, the only ticket-read path (`get_issue`, `get_issue_comments` and raw REST reads are blocked). It returns the description, comments, custom fields, attachments, `watchers`, each comment's `mentionedUsers`, and `fieldHistory` (Stage transitions, reassignments, priority changes).
+- Read the ticket before exploring code, always through `/eli--read-ticket`, the only ticket-read path (`get_issue`, `get_issue_comments` and raw REST reads are blocked).
 - `search_issues` returns internal IDs (`2-XXXXX`). Pass them straight to `/eli--read-ticket`.
 - Read every custom field (Carrier, USState, ProductLine, RatingType). They scope the work.
 - A mention does not add a watcher. Check `watchers`.

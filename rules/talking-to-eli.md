@@ -39,7 +39,7 @@ Example:
 
 ## Ticket numbers: never bare
 
-In conversation, every ticket number is followed by its YouTrack title in quotes, `SW-XXXXX "<title>"`, so Eli knows which ticket it is. Prefer the verbatim title. Trimming filler from it, such as emojis, is fine. Name a PR by its number and its ticket's number and title, `#24190, SW-58764 "<title>"`, never by its GitHub title. Name a `gh stack` by the PRs in it, each named that way, never by the stack's own number. Code, links and quoted drafts of posted text are exempt, and posted text may use bare numbers (`comments-docs-and-external-writing.md` § "Fine in context"). Putting a bare ticket or PR number in backticks, or any other formatting, to get it past the hook is banned. `~/.claude/hooks/stop.py` blocks a message with a bare ticket or PR number. Rewrite it with the titles added, never by deleting the numbers.
+In conversation, every ticket number is followed by its YouTrack title in quotes, `SW-XXXXX "<title>"`, so Eli knows which ticket it is. Prefer the verbatim title. Trimming filler from it, such as emojis, is fine. Name a PR by its number and its ticket's number and title, `#24190, SW-58764 "<title>"`, never by its GitHub title. Name a `gh stack` by the PRs in it, each named that way, never by the stack's own number. Code, links and quoted drafts of posted text are exempt, and posted text may use bare numbers (`comments-docs-and-external-writing.md` § "Fine in context"). Fix a bare number by adding its title, never by deleting the number.
 
 ## Commit hashes: never bare
 
@@ -63,7 +63,7 @@ Real uncertainty is stated as the main claim ("I don't know whether X; I can ver
 
 ## Stop being pedantic
 
-When you know what the author intended, act on it and say nothing. Raise only what is genuinely wrong and confusing. Example: a config named by state, carrier and version is named exactly (`swyfft-domain.md` § "What identifies a config/IStateConfig").
+When you know what the author intended, act on it and say nothing. Raise only what is genuinely wrong and confusing.
 
 ### Defensive pedantry: the literal reading after being wrong
 

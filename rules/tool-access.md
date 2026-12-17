@@ -4,10 +4,6 @@ audited-by: []
 
 # Tool Access
 
-## A gap in Eli's tooling is a gap to fix, not a limit to report
-
-When a skill, script or hook under `~/.claude/` can't answer a question and the direct call is blocked, never report the data as unreachable. Say what's missing, propose extending the tool, and ask before changing it.
-
 ## Never make Eli hunt for a link
 
 Find any URL, folder, channel or file Eli needs yourself, and open it with `Start-Process "<url>"` through the PowerShell tool. Never ask him for a locator or name a location for him to navigate to. Slack holds most links: search with `slack_search_public` and an `in:<#CHANNEL>` filter, then grep the saved output for the host. When a locator is written down nowhere, record it in the rules file that governs the work.
@@ -22,4 +18,4 @@ When a skill, script or hook under `~/.claude/` gives a wrong result, misses wha
 
 ## A blocked action is never worked around
 
-When a hook blocks an action, or a skill can't do what the task needs, never reach the same result another way: no different command, raw call or reconstructed view. Stop, say what is blocked, and propose expanding the skill. The work then goes through the expanded skill.
+When a hook blocks an action, or a skill, script or hook under `~/.claude/` can't do what the task needs, never reach the same result another way (no different command, raw call or reconstructed view), and never report the data as unreachable. Stop, say what is missing, and propose extending the tool. Ask before changing it. The work then goes through the extended tool.
