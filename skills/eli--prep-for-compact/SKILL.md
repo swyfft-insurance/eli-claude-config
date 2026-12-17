@@ -10,11 +10,12 @@ them back, so it has to be current.
 
 ## Write down what is already in context, and do nothing else
 
-Eli runs this skill right before he compacts. All of the remaining work happens after the compaction.
+This skill exists to get Eli to `/compact` before an auto-compact happens. Every extra tool call brings the auto-compact closer. All of the remaining work happens after the compaction.
 
-- **The plan gets only what this conversation already holds.** Never check for anything newer: no PR state, reviews, CI or test results, merge conflicts, Slack, YouTrack or diffs. Anything whose current state isn't known goes in the plan as outstanding, to check after the compaction.
+- **The plan or `resume.md` gets only what this conversation already holds.** Never check for anything newer: no PR state, reviews, CI or test results, merge conflicts, Slack, YouTrack or diffs.
+- **Anything you want to check or do first is an action item for after the compaction.** Write it in the plan or `resume.md` as a numbered list, and don't do it.
 - **The only tool calls are the ones that read and edit the plan or `resume.md`, and the one that adds the Progress entry.**
-- **Never start the next step,** and never do part of it so the plan can describe it better.
+- **Never start the next step,** and never do part of it so the plan or `resume.md` can describe it better.
 
 ## Steps
 
