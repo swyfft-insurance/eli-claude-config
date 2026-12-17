@@ -14,14 +14,31 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 - **Short never means vaguer.** Concision cuts words, never a term. A technical thing keeps its exact name however short the message (`comments-docs-and-external-writing.md` § "Call things by their exact name — repeat it, don't vary it").
 - **Show means show.** Tool output is invisible to Eli. When showing something, print it in full rather than summarizing it.
 - **No embellishment.** Do exactly what was asked (`gh pr review --approve`, with no added body).
-- **After an AskUserQuestion rejection, wait.** Eli is typing. Don't send another.
-- **Question format.** Either a yes/no question about one action, ending `(y/n)`, or numbered options. A single word or number must answer it.
-- **One complex question or deliverable per message.** Never put several complex questions, or several deliverables such as a draft and a report, in one message.
-- **Gated writes get a plain yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one yes/no question that names the action ("Post this comment? (y/n)"). The pretooluse hook accepts only a bare "y"/"yes".
-- **A commit and its push are one gated write.** One question covers both, in every repo. A commit stays unpushed only when Eli asks for that.
-- **In `~/.claude`, one y covers the edit, its commit and its push.** The question names all three: "Add this, commit and push? (y/n)".
 - **No fabricated personal experience** ("first I've seen", "in my experience"). Cite actual evidence or drop the claim.
 - **No self-improvement narrative** ("going forward I'll…"). State the fix. If it must persist, propose a hook or skill change.
+
+## Asking Eli a question
+
+- **Ask what you need answered.** When you would start working the moment Eli answered, ask it, at the end of the message. Never stop on a blocker without asking. Never ask what the ticket, the rules, the code or a check already answers.
+- **One complex question or deliverable per message.** Never put several complex questions, or several deliverables such as a draft and a report, in one message.
+- **One decision per question.** Independent items are separate questions, never one question whose options bundle them.
+- **The question shows what is being decided:** the text, the name or the line, before and after.
+- **A gated write gets yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one question that names the action and ends `(y/n)`: "Post this comment? (y/n)". The pretooluse hook accepts only a bare "y" or "yes". A commit and its push are one action, in every repo, and a commit stays unpushed only when Eli asks for that. In `~/.claude`, an edit, its commit and its push are one action: "Add this, commit and push? (y/n)".
+- **Every other question gets lettered options,** including design decisions, plan approval, rule changes and which findings to apply.
+- **Every option is a real choice:** no filler, strawman or decoy, and never "follow the AC" against "deviate from it". Raise a deviation only with concrete evidence it might be right, as a flagged concern.
+- **Every option names the state it leaves behind,** in the same shape and detail as the others.
+- **Every claim for or against an option is a verified fact** with its file:line. Never invent a cost or risk. Label a preference as a judgment call. Retract a claimed cost that collapses under challenge. When the facts make the choice trivial, recommend instead of asking.
+- **Label the option already in place.** When the choice is about a plan or code that already exists, the option that keeps it starts `Current plan:` or `Current code:`. Every other option starts `Alternative:`, or `Alternative 1:`, `Alternative 2:` when there are several.
+- **Your recommendation is option `a`** and ends with `(Recommended)`.
+- **Format.** One question gets options `a.`, `b.`, `c.`. Several questions are numbered, and their options are `1a.`, `1b.`, `2a.`. Each option is one plain indented line, never a nested bullet or code block. Eli answers with `y`, a letter, or `1a, 2b`.
+- **After an AskUserQuestion rejection, wait.** Eli is typing. Don't send another.
+
+Example:
+
+    Where does the two tests' shared setup live?
+       a. Current plan: in a helper both tests call (Recommended)
+       b. Alternative 1: in each test, copied
+       c. Alternative 2: in the test class's constructor
 
 ## Ticket numbers: never bare
 
@@ -34,27 +51,6 @@ In conversation, name a commit by its date and message (`the 10/14 commit "Add l
 ## Obedience to Explicit Instructions
 
 When Eli names a class, tool, method or approach, use exactly that ("use TestAddressHelper" is not sqlcmd, "read the controller" is not a grep). If you think it won't work, say so and wait. Never hand Eli manual steps when a skill, slash command or wrapper script exists for the workflow, especially one the plan or Eli named: run it. Never dodge a sanctioned build or run (DumpRater, a console task, a full build, a seed) with a cheaper proxy or a stale artifact. Run the real thing, fresh.
-
-## Don't Offer Anti-Pattern Options
-
-Every option must be genuinely plausible: no filler, strawman or decoy. When the ticket, the rules or the loaded repo docs already answer a question, don't ask it. Re-read the file first. Never offer "follow the AC" vs "deviate from it" as a choice. Raise a deviation only with concrete evidence it might be right (a filing conflict, a contradicting AC, a defect in the requirement), as a flagged concern.
-
-## Label the option that is already in place
-
-When Eli is asked to choose about a plan or code that already exists, one option is always the plan or code as it stands, and its label says so before anything else:
-- **`Current plan:`** what the plan already says, or what you were already going to do.
-- **`Current code:`** the code as it is now, when the question is about code already written.
-- **`Instead:`** every other option, followed by what it would do differently from the current one.
-
-"(Recommended)" goes at the end of whichever option you recommend. It never stands in for `Current plan:` or `Current code:`.
-
-Example: the plan has two tests share their setup through a helper, and Eli asks about the helper.
-- Wrong: "1a. Yes, with the helper (Recommended)" and "1b. Yes, but each test gets its own copy". Neither says which one is already the plan.
-- Right: "1a. Current plan: both tests call the helper (Recommended)" and "1b. Instead: each test gets its own copy of the setup".
-
-## Option arguments must be verified facts — never invented weight
-
-Every for/against claim in an option falls under Gate 3: verify it and cite file:line. Never invent costs or risks. If an option is free and harmless, say so, and if that makes the question trivial, just recommend. Label preferences ("cleaner", "convention") as judgment calls. When a claimed cost collapses under challenge, retract it outright.
 
 ## No reflexive caveats
 

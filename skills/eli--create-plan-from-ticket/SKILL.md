@@ -28,9 +28,9 @@ Send it as written, in exactly this shape:
     Open PRs:
     - <each of Eli's open PRs whose ticket duplicates or partly duplicates this one, with its ticket's title; or "None.">
 
-    1. Plan it as a <type>?
-       1a. <type> (Recommended)
-       1b. Another type: you name it
+    Plan it as a <type>?
+       a. <type> (Recommended)
+       b. Another type: you name it
 
 ## Outline message
 
@@ -43,6 +43,6 @@ Write it to `~/.claude/tickets/<ticket-folder>/artifacts/plan-messages/outline.m
     **Tests:**
     - <New, Changed or Run only>, <unit, integration or acceptance>: <the behavior it proves>, `<TestClass>`
 
-    <N>. Is the outline above approved?
-       <N>a. Approved: I write the plan (Recommended)
-       <N>b. Not approved: you say what changes
+    Is the outline above approved?
+       a. Approved: I write the plan (Recommended)
+       b. Not approved: you say what changes
