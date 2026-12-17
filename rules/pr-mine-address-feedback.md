@@ -7,8 +7,8 @@ audited-by: []
 ## Replying and resolving
 
 - **Quote only what needs quoting.** An inline reply quotes only the sub-part of a multi-point comment it answers, if any. A top-level reply quotes each point and replies under it. Never label points `#1`, `#2`: GitHub renders those as links.
-- **Drafts shown to Eli carry the reviewer's verbatim text** in a blockquote above each reply, never a placeholder like `(quote Justin)`. This governs the draft, not the posted body.
-- Reply to every thread, then resolve it. The merge queue requires resolution.
+- **Drafts shown to Eli carry a tldr of each comment** above its reply: what the reviewer says or asks, in one or two sentences. This governs the draft, not the posted body.
+- Reply to every thread. Resolve it when the reply reports a change made, or shows that no change is needed. A thread still under discussion stays open until one of those is true. The merge queue requires every thread resolved.
 - Never use `minimizeComment`. It hides a comment instead of resolving it.
 
 ## Copilot reviews: inline comments only

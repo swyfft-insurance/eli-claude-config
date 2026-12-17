@@ -5,7 +5,7 @@ description: Address reviewer feedback on my PRs. Use when you need to reply to 
 
 # Address PR Feedback
 
-Every review comment, from a person or a bot (Copilot, Claude), is a claim about the PR. This skill decides which claims hold up, brings Eli one thread at a time with its verdict and reply, makes the fixes he picks, and replies to and resolves every thread.
+Every review comment, from a person or a bot (Copilot, Claude), is a claim about the PR. This skill decides which claims hold up, brings Eli one thread at a time with its verdict and reply, makes the fixes he picks, and replies to every thread, resolving each one its reply settles.
 
 ## Arguments
 
@@ -63,13 +63,13 @@ A top-level review is presented only for its actionable points and its questions
 Each message contains, and contains only:
 1. **Header:** `<file>:<line>` (@reviewer) for an inline thread or `Review` (@reviewer) for a top-level review, plus "(reviewer replied)" when the thread has replies.
 2. **The commented lines** (inline threads only), verbatim, in a code block.
-3. **The comment:** the reviewer's exact text in a blockquote, plus any other replies on the thread.
+3. **The comment's tldr:** what the reviewer says or asks, in one or two sentences, plus one line for each other reply on the thread.
 4. **Strongest case for the comment** (actionable only): one sentence stating the concern at full strength, as if you agreed with it.
 5. **Verdict:** the step 3 answer in one or two sentences, with evidence. A not-actionable verdict names the answer that failed. When the reviewer's mechanism holds, the same sentence concedes that it holds in theory and turns on "but": "Not actionable: the mechanism holds in theory, but it fails <answer>." Never write a bare "the mechanism holds", which reads as conceding the finding.
 6. **Options** (actionable only): a lettered list of genuinely plausible choices, each saying what it changes.
 7. **Recommendation** (actionable only): your pick and a one-sentence reason.
 8. **The reply:** the exact text to post, for the recommended option, or otherwise the only reply (step 5).
-9. **One closing question.** Actionable: which option. Otherwise: "Post this reply and resolve the thread? (y/n)", or "Post this reply? (y/n)" for a top-level review.
+9. **One closing question.** Actionable: which option. Otherwise: "Post this reply and resolve the thread? (y/n)", or "Post this reply? (y/n)" for a top-level review or a reply that leaves the discussion open.
 
 The decision is Eli's: recommend, never decide. He answers with one token (`a`, or `y`).
 
@@ -83,7 +83,7 @@ The decision is Eli's: recommend, never decide. He answers with one token (`a`, 
 
 ### 6. After each answer
 
-- **A reply with no code change:** post it byte for byte and resolve its thread, if it has one, then present the next thread.
+- **A reply with no code change:** post it byte for byte, and resolve its thread if the reply settles it, then present the next thread.
 - **A reply that describes a fix:** hold it, and present the next thread. It posts in step 7, after the push (`pr-mine-address-feedback.md` § "Order of operations: push before replying").
 - **An edit or a different pick:** re-present that thread whole and wait again.
 
