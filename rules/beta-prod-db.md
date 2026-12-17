@@ -9,7 +9,7 @@ Investigate prod records (quotes, policies, prod failures) against prod-copy, wh
 
 **A record created on beta is gone after the next weekly refresh.** Query beta only for records created since the most recent refresh. An older record's history is only in the logs.
 
-## Scenario 1: Ad-hoc Queries Against Remote Databases
+## Ad-hoc Queries Against Remote Databases
 Follow `db-querying.md` § "Remote Database Queries". Never ask the user to run a query against prod itself; prod-copy is the target.
 
 ### Prod-Copy Database
@@ -39,47 +39,3 @@ IMS is on-prem SQL Server, and the Azure prod-copy has no IMS tables. Use `Swyff
 ```bash
 sqlcmd -S swyfftimstestdb.swyfft.com -d SwyfftImsStaging -E -C -Q "SELECT ..."
 ```
-
-## Scenario 2: Pointing Local Tests at Dev / Beta / Prod-Copy
-All three environments are read-only, so any code path that writes to the DB fails.
-
-### Environment reference
-
-| Env | Deployment branch | Server | Core DB | Rating DB |
-|---|---|---|---|---|
-| Dev | `development` | `yde2xj08jm.database.windows.net,1433` | `SwyfftCoreDev` | `SwyfftRatingDev` |
-| Beta | `beta` | `yde2xj08jm.database.windows.net,1433` | `SwyfftCoreBeta` | `SwyfftRatingBeta` |
-| Prod-copy | `master` | `swyfftsqleastus2.database.windows.net` | `SwyfftCoreProd` | `SwyfftRatingProd` |
-
-### Branch vs environment schema
-Each environment's schema comes from its deployment branch (prod-copy carries `master`'s). Code from another branch fails once its migrations drift from the environment's schema: `IndexOutOfRangeException: <ColumnName>` from the generated `EF*_Generated.cs` mappers, `SqlException: Invalid column name` / `Invalid object name`, type-conversion errors, and others. On any schema-shaped error, check out the environment's deployment branch, rebuild, and re-run.
-
-### Appsettings template
-Edit `Swyfft.Common/appsettings.json`, replacing `SwyfftCore`, `SwyfftCoreSecondary`, `SwyfftRating` and `SwyfftRatingSecondary`:
-
-```jsonc
-"SwyfftCore":           "Data Source=<SERVER>;Initial Catalog=<CORE_DB>;Encrypt=True;App=Swyfft.Web;Max Pool Size=20000;Connection Timeout=60;",
-"SwyfftCoreSecondary":  "Data Source=<SERVER>;Initial Catalog=<CORE_DB>;Encrypt=True;App=Swyfft.Console;Connection Timeout=60;",
-"SwyfftRating":         "Data Source=<SERVER>;Initial Catalog=<RATING_DB>;Encrypt=True;App=Swyfft.Web;Max Pool Size=20000;Connection Timeout=60;",
-"SwyfftRatingSecondary":"Data Source=<SERVER>;Initial Catalog=<RATING_DB>;Encrypt=True;App=Swyfft.Console;Connection Timeout=60;",
-```
-
-An Azure SQL connection string with no `User ID` or `Password` takes its token from the registered `IAzureAdAuthService` (`DbHelpers.CreateSqlConnection`). The audit diagnostic tests register `SignedInDeveloperAzureAdAuthService` (`ExcelQuoteAuditDiagnosticTestBase`), which uses your `az login` token. Other tests resolve the production `AzureAdAuthService`, which signs in with the app registration's client secret and fails locally.
-
-### Prerequisites
-VPN connected, and `az login` current: `az account get-access-token --resource https://database.windows.net/ --query expiresOn -o tsv` (an error means `! az login`). When switching to the environment's branch (e.g., `git checkout beta`), do that first.
-
-### Required env vars to run integration tests against beta/prod-copy
-Set this in the test-run shell:
-
-```
-$env:GITHUB_ACTIONS = 'true'  # bypass the read-only TestGlobalIds write (see next section)
-```
-
-- `GITHUB_ACTIONS=true` skips the read-only counter write; see the next section.
-
-### Read-only DB workaround (GITHUB_ACTIONS flag)
-`Swyfft.Test.Base.GlobalPersistentCounter` writes to `dbo.TestGlobalIds` on every test-ID reservation, which fails on a read-only DB with `UPDATE permission was denied on the object 'TestGlobalIds'`. With `GITHUB_ACTIONS=true` it uses the in-memory `TestId.NewLinuxId()` path instead. The flag also changes `KeyVaultSecretsProvider` (skips local secrets) and `Log4NetConfigurator` (different logging config). If a test fails oddly with the flag set, suspect the flag first.
-
-### When done
-Never commit connection string changes.

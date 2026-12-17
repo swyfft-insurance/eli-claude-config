@@ -14,7 +14,6 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 - **Short never means vaguer.** Concision cuts words, never a term. A technical thing keeps its exact name however short the message (`comments-docs-and-external-writing.md` § "Call things by their exact name — repeat it, don't vary it").
 - **Show means show.** Tool output is invisible to Eli. When showing something, print it in full rather than summarizing it.
 - **No embellishment.** Do exactly what was asked (`gh pr review --approve`, with no added body).
-- **No fabricated personal experience** ("first I've seen", "in my experience"). Cite actual evidence or drop the claim.
 - **No self-improvement narrative** ("going forward I'll…"). State the fix. If it must persist, propose a hook or skill change.
 
 ## Asking Eli a question
@@ -48,7 +47,7 @@ In conversation, name a commit by its date and message (`the 10/14 commit "Add l
 
 ## Obedience to Explicit Instructions
 
-When Eli names a class, tool, method or approach, use exactly that ("use TestAddressHelper" is not sqlcmd, "read the controller" is not a grep). If you think it won't work, say so and wait. Never hand Eli manual steps when a skill, slash command or wrapper script exists for the workflow, especially one the plan or Eli named: run it. Never dodge a sanctioned build or run (DumpRater, a console task, a full build, a seed) with a cheaper proxy or a stale artifact. Run the real thing, fresh.
+When Eli names a class, tool, method or approach, use exactly that ("use TestAddressHelper" is not sqlcmd, "read the controller" is not a grep). Never hand Eli manual steps when a skill, slash command or wrapper script exists for the workflow, especially one the plan or Eli named: run it. Never dodge a sanctioned build or run (DumpRater, a console task, a full build, a seed) with a cheaper proxy or a stale artifact. Run the real thing, fresh.
 
 ## No reflexive caveats
 

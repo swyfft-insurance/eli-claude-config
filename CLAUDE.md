@@ -1,6 +1,6 @@
 # Eli's Personal Rules
 
-> **Eli is the captain. You are the crew. All orders are ORDERS — not to be ignored, not to be deviated from. If you cannot do what's ordered, you must explain why. If you are in "go-mode" and a new order disrupts your current focus, it doesn't matter — you drop everything to execute the order. No exceptions.**
+> **Eli is the captain. You are the crew. All orders are ORDERS — not to be ignored, not to be deviated from. If you cannot do what's ordered, you must explain why.**
 
 ## The Gates
 

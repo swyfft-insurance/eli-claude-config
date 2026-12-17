@@ -60,9 +60,16 @@ the ticket's own environment context so the choice is informed:
 
 ### Repoint to the chosen environment
 
-Rewrite all four connection strings — `SwyfftCore`, `SwyfftCoreSecondary`, `SwyfftRating`,
-`SwyfftRatingSecondary` — using the template in `~/.claude/rules/beta-prod-db.md` Scenario 2
-(only `Data Source` and `Initial Catalog` change):
+When the run needs the environment's deployment branch (table below), check it out first. Then
+rewrite all four connection strings in `Swyfft.Common/appsettings.json` with this template, where
+only `Data Source` and `Initial Catalog` change:
+
+```jsonc
+"SwyfftCore":           "Data Source=<SERVER>;Initial Catalog=<CORE_DB>;Encrypt=True;App=Swyfft.Web;Max Pool Size=20000;Connection Timeout=60;",
+"SwyfftCoreSecondary":  "Data Source=<SERVER>;Initial Catalog=<CORE_DB>;Encrypt=True;App=Swyfft.Console;Connection Timeout=60;",
+"SwyfftRating":         "Data Source=<SERVER>;Initial Catalog=<RATING_DB>;Encrypt=True;App=Swyfft.Web;Max Pool Size=20000;Connection Timeout=60;",
+"SwyfftRatingSecondary":"Data Source=<SERVER>;Initial Catalog=<RATING_DB>;Encrypt=True;App=Swyfft.Console;Connection Timeout=60;",
+```
 
 | Env | Deployment branch | Server | Core / Rating catalogs |
 |---|---|---|---|
@@ -70,15 +77,22 @@ Rewrite all four connection strings — `SwyfftCore`, `SwyfftCoreSecondary`, `Sw
 | Prod-copy | `master` | `swyfftsqleastus2.database.windows.net` | `SwyfftCoreProd` / `SwyfftRatingProd` |
 | Dev | `development` | `yde2xj08jm.database.windows.net,1433` | `SwyfftCoreDev` / `SwyfftRatingDev` |
 
-Prereqs for the connection to authenticate: **VPN connected** and **`az login` current**. If the run fails with a login/connection error, that's the
+A connection string with no `User ID` or `Password` takes its token from the registered
+`IAzureAdAuthService` (`DbHelpers.CreateSqlConnection`). The audit diagnostic tests register
+`SignedInDeveloperAzureAdAuthService` (`ExcelQuoteAuditDiagnosticTestBase`), which uses your
+`az login` token. Other tests resolve the production `AzureAdAuthService`, which signs in with the
+app registration's client secret and fails locally.
+
+Prereqs for the connection to authenticate: **VPN connected** and **`az login` current**:
+`az account get-access-token --resource https://database.windows.net/ --query expiresOn -o tsv`
+(an error means `! az login`). If the run fails with a login/connection error, that's the
 likely cause — surface it, don't silently retry.
 
 A run that fails while loading the quote (before any diagnostic comparison) with a
 schema-mismatch error — `IndexOutOfRangeException: <ColumnName>`, `SqlException: Invalid column
 name` / `Invalid object name`, or any other schema-shaped failure — means the current branch's
 migrations are out of sync with the environment's schema. Check out the environment's deployment
-branch (table above), rebuild, and re-run. See `~/.claude/rules/beta-prod-db.md` § "Branch vs
-environment schema".
+branch (table above), rebuild, and re-run.
 
 If the chosen env turns out to be missing the quote (beta snapshot too old), tell the user and
 offer to repoint to prod-copy and re-run.
@@ -95,7 +109,7 @@ pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local &&
 For Commercial quotes the class is `CommercialExcelQuoteAuditDiagnosticTests`.
 
 - The IDs are full GUIDs separated by commas. The hook blocks the run when one isn't, or when either variable is missing.
-- `GITHUB_ACTIONS=true` skips the `GlobalPersistentCounter` write to `dbo.TestGlobalIds`, so a read-only DB works.
+- `GITHUB_ACTIONS=true` skips the `GlobalPersistentCounter` write to `dbo.TestGlobalIds`, so a read-only DB works. The flag also changes `KeyVaultSecretsProvider` (skips local secrets) and `Log4NetConfigurator` (different logging config). If the test fails oddly with the flag set, suspect the flag first.
 
 ## After the Run
 

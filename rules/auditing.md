@@ -6,7 +6,7 @@ audited-by: []
 
 ## Slop first, audit later
 
-In the flow state you write slop no matter how many rules are in context, and the only path forward is slop first, audit later. A draft that will be posted or kept (code, a ticket, a PR description, a plan, a Slack or YouTrack post) gets a separate audit run before anyone sees it. That run reads the rules that govern the draft with actual Read calls, checks the draft against them, and fixes it in place.
+A draft that will be posted or kept (code, a ticket, a PR description, a plan, a Slack or YouTrack post) gets a separate audit run before anyone sees it. That run reads the rules that govern the draft with actual Read calls, checks the draft against them, and fixes it in place.
 
 - A draft with an audit skill goes through that skill.
 - A draft with no audit skill gets the separate run against the rules file that governs it.

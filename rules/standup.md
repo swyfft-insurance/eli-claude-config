@@ -19,4 +19,3 @@ audited-by: []
 
 - Exactly two sections: last working day, and Today.
 - Don't reference internal epic labels or dates. Describe the work.
-- After gathering data, re-read the eli--standup skill instructions before writing the output.

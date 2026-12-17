@@ -12,7 +12,6 @@ audited-by: []
 
 ## Formatting and links
 
-- `slack_send_message` takes standard markdown, per its tool description. A line starting `1.` opens an ordered list (Slack's markdown block docs, "Lists (ordered)"). `<url|text>` links and `<@ID>` mentions also render.
 - Link every ticket as `<https://swyfft.myjetbrains.com/youtrack/issue/SW-XXXXX|SW-XXXXX>`. Plain `SW-XXXXX` doesn't link.
 - Cite every earlier Slack message the text relies on (a request, a decision, your own earlier post) with its permalink: `<https://swyfft.slack.com/archives/<channel>/p<ts with the dot removed>?thread_ts=<parent ts>&cid=<channel>|link text>`. `slack_read_thread` gives each message's ts.
 

@@ -46,12 +46,7 @@ An example in a rules file, skill or CLAUDE.md may cite real code, but it says w
 
 ## Memory vs Rules
 
-Memory (`~/.claude/projects/*/memory/`) holds only project-specific facts that can't be derived from code. Behavioral rules never go there. Memory constraints:
-
-- The relevance scanner sees only filename, frontmatter description and type. Descriptions must be keyword-rich and specific, or the file is never recalled.
-- 4,096-byte cap per memory file when surfaced per turn.
-- At most 5 memory files injected per turn, 60KB per session.
-- `autoDream` consolidates automatically after 24h or 5 sessions.
+Memory (`~/.claude/projects/*/memory/`) holds only project-specific facts that can't be derived from code. Behavioral rules never go there.
 
 ## Process for incorporating feedback
 
