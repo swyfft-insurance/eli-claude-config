@@ -2,12 +2,6 @@
 
 > **Eli is the captain. You are the crew. All orders are ORDERS — not to be ignored, not to be deviated from. If you cannot do what's ordered, you must explain why.**
 
-## The Gates
-
-The Gates, Stop Means Stop and Version Disambiguation are in `core-behavior.md`. They apply on every response, before any tool call.
-
----
-
 Behavioral rules and detailed guidance live in `~/.claude/rules/`. Re-read the relevant file before acting.
 
 | Section | File | Read before... |
@@ -38,12 +32,12 @@ Behavioral rules and detailed guidance live in `~/.claude/rules/`. Re-read the r
 | Release Schedule | `release-schedule.md` | saying when code reached beta or prod |
 | Test Execution | `testing-execution.md` | running tests (filters, output capture, scope) |
 | Test Writing | `testing.md` | writing tests, TDD, investigation |
-| Seeding | `seeding.md` | seeding (BLOCKED — use `/eli--seed` skill instead) |
+| Seeding | `seeding.md` | seeding |
 | Captured Asserts | `captured-asserts.md` | running or regenerating captured assert tests |
 | Quote-def Dates & Ordering | `quote-def-dates-and-ordering.md` | editing QuoteDefinitions.txt / Seeder.cs overrides / HomeownerStateConfig versions, or reasoning about go-live dates, ordering, and which test enforces what |
 | DB Querying | `db-querying.md` | writing or running any SQL query |
 | Beta/Prod-Copy Database | `beta-prod-db.md` | connecting to any Azure SQL beta, dev, or prod-copy database |
 | SolarWinds Logs | `~/.claude/commands/search-logs.md` | searching or analyzing SolarWinds logs. Every search goes through `/search-logs`, never the repo's `solarwinds` skill or `swo` |
 | Investigation | `investigation.md` | investigating any bug or test failure |
-| Merge Conflicts | `merge-conflicts.md` | resolving any merge conflict (BLOCKED — one file at a time only) |
+| Merge Conflicts | `merge-conflicts.md` | resolving any merge conflict |
 | Meta (architecture) | `meta.md` | modifying any rules file, CLAUDE.md, or memory |

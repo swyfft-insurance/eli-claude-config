@@ -7,7 +7,7 @@
 ## Mandatory pre-reads — before authoring a Commercial rater plan
 
 - **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash).
-- **Component docs:** `Swyfft.Services/Common/CLAUDE.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Commercial/CLAUDE.md` (CommercialStateConfig), `Swyfft.Services/Elements/CLAUDE.md` (elements, constraint codes, and the Commercial "an element alone doesn't rate" note).
+- **Component docs:** `Swyfft.Services/Common/AGENTS.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Commercial/AGENTS.md` (CommercialStateConfig), `Swyfft.Services/Elements/AGENTS.md` (elements, constraint codes, and the Commercial "an element alone doesn't rate" note).
 
 ## The Commercial verification surface
 

@@ -17,8 +17,6 @@ The project's `/review-pr` prompt template has no caps. Before spawning each rev
 
 This overrides `/review-pr`'s "Fill in the values and change nothing else": its reviewer and claim-verifier prompts get these caps appended.
 
-Never use these phrases in an Agent prompt: "Be thorough", "Trace 2-3 levels up and down", "Look hard for them", "Read enough surrounding context", or "Question your assumptions" without a scope limit.
-
 `~/.claude/hooks/pretooluse.py` blocks a `/review-pr` agent whose prompt lacks any of these sentences. It reads them from this section, with each N or M matching any number, so keep each cap a bullet with its sentence in double quotes.
 
 ## If a delegated review runs over

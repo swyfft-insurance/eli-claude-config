@@ -42,7 +42,7 @@ The Excel audit (`ByPerilHomeownerExcelQuoteAuditService`, `CommercialExcelQuote
 The Excel audit exists to catch a premium charged wrong. Fees come from the QuoteFees system, not the rater (`Swyfft.Services/QuoteFees/AGENTS.md` § "Fees in the rater").
 
 ## Generator and Lookup vs Config Versions
-Config, element generator and `ByPerilVersionLookup` versions are independent numbering schemes in Homeowner and Commercial. A new element generator takes the next number after the newest generator for its state, carrier and rating type (in `HomeownerDefaultElementGeneratorFactory.cs` or `UnityHelper_CommercialDefaultElements.cs`), never the version of the config it serves. The config appears only in that factory mapping. A new `ByPerilVersionLookup` carrier class starts at V1 (`Swyfft.Services/Common/CLAUDE.md`).
+Config, element generator and `ByPerilVersionLookup` versions are independent numbering schemes in Homeowner and Commercial. A new element generator takes the next number after the newest generator for its state, carrier and rating type (in `HomeownerDefaultElementGeneratorFactory.cs` or `UnityHelper_CommercialDefaultElements.cs`), never the version of the config it serves. The config appears only in that factory mapping. A new `ByPerilVersionLookup` carrier class starts at V1 (`Swyfft.Services/Common/AGENTS.md`).
 
 ## Unexpected patterns
 Flag an unexpected pattern (`SkipEachElementOptionTest = true`, disabled validation, skipped tests), then stop and ask.

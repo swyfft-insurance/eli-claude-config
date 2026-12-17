@@ -86,11 +86,11 @@ First, before the pre-reads and the branch, for every ticket the plan covers, re
 
 ## Subsystem Pre-Reads: Required Before Step 0b
 
-- **Above Step 0b, list as required pre-reads the governing `CLAUDE.md` of every subsystem the plan touches, matched by topic, not path (`Data/{State}/Homeowner/ByPeril/**/*.xlsm` is governed by `Swyfft.Seeding/ExcelLoaders/CLAUDE.md`, not `Data/CLAUDE.md`).** The root `CLAUDE.md` "Namespace-Specific Documentation" table is the index. Format:
+- **Above Step 0b, list as required pre-reads the governing `CLAUDE.md` of every subsystem the plan touches, matched by topic, not path (`Data/{State}/Homeowner/ByPeril/**/*.xlsm` is governed by `Swyfft.Seeding/ExcelLoaders/AGENTS.md`, not `Data/AGENTS.md`).** The root `CLAUDE.md` "Namespace-Specific Documentation" table is the index. Format:
 
 > **Pre-read (subsystem orientation):**
-> - `Swyfft.Seeding/ExcelLoaders/CLAUDE.md`
-> - `Swyfft.Services.Excel.IntegrationTests/CLAUDE.md`
+> - `Swyfft.Seeding/ExcelLoaders/AGENTS.md`
+> - `Swyfft.Services.Excel.IntegrationTests/AGENTS.md`
 
 - **The pre-reads also list the plan's type file and every rules file and skill the work depends on, so the plan serves as the resume file in `compaction.md`.** A plan that adds or changes a test also lists `Swyfft.TestUtilities/AGENTS.md`, `Swyfft.TestUtilities/ConstantsAndExpects/AGENTS.md`, the target test project's `AGENTS.md` and `.claude/rules/dotnet-testing.md`, and names the test's base class and what it supplies.
 
@@ -98,7 +98,7 @@ First, before the pre-reads and the branch, for every ticket the plan covers, re
 
 - **Each kind of test subject (quote, policy, claim) has one sanctioned creation path, never recalled from memory.** Before writing any arrange, and again before executing that step, read:
 
-1. **The test-setup docs in full:** `Swyfft.TestUtilities/CLAUDE.md` (test types, base classes), `Swyfft.TestUtilities/TestHelpers/QuoteBuilders/AGENTS.md` § "Homeowner Quote Setup", `Swyfft.TestUtilities/ConstantsAndExpects/CLAUDE.md` (test addresses), the target test project's `CLAUDE.md` (its test-data section names the creation helper), and `.claude/rules/dotnet-testing.md`. Listing them as pre-reads doesn't count.
+1. **The test-setup docs in full:** `Swyfft.TestUtilities/AGENTS.md` (test types, base classes), `Swyfft.TestUtilities/TestHelpers/QuoteBuilders/AGENTS.md` § "Homeowner Quote Setup", `Swyfft.TestUtilities/ConstantsAndExpects/AGENTS.md` (test addresses), the target test project's `CLAUDE.md` (its test-data section names the creation helper), and `.claude/rules/dotnet-testing.md`. Listing them as pre-reads doesn't count.
 2. **Existing tests for the same subject, matched on product line, carrier and config family.** Copy an arrange from those, never from a test of a different subject.
 
 - **The plan carries the exact creation call and the doc sentence that prescribes it.** Without both, HARD STOP. The HARD STOP is the failure path, not an option: find the call while planning, from the docs or an existing test of the same subject on `development`, and never defer it to a stop during execution.
@@ -134,7 +134,7 @@ Every type ends with these:
 
 - **A plan making a version-gated change (a new version, a fold into a parked version, or an in-place edit to a not-yet-live V1) to any `IStateConfig` implementer covers both points below, or it is incomplete:** HARD STOP.
 
-1. **Prefer folding over stacking**, only when the ticket is silent. When the ticket or epic dictates fold or stack, follow it without justifying it or calling it a deviation. Detail: `Swyfft.Services/Common/Homeowner/CLAUDE.md`.
+1. **Prefer folding over stacking**, only when the ticket is silent. When the ticket or epic dictates fold or stack, follow it without justifying it or calling it a deviation. Detail: `Swyfft.Services/Common/Homeowner/AGENTS.md`.
 2. **Tag every touched config with its ticket**, new or not (a re-pointed lookup or an in-place V1 edit counts), with the one-line `///` breadcrumb per `Swyfft.Services/Common/StateConfigs/AGENTS.md` § "Tag Each Config Version With Its Ticket", and fix any stale "Based on Vn" pointer the change invalidates.
    - **Editing a config:** add your line; don't replace.
    - **Creating a config:** put your line in its comment.

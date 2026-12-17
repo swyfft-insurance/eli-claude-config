@@ -6,7 +6,7 @@ audited-by: []
 
 ## How to seed
 
-Seed with `/eli--seed`. For manual seeding, `Swyfft.Seeding/CLAUDE.md` says which script to use, what each does, and when to clear `EFSeedingHistories`.
+Seed with `/eli--seed`. For manual seeding, `Swyfft.Seeding/AGENTS.md` says which script to use, what each does, and when to clear `EFSeedingHistories`.
 
 ## Seeds leave out the agents by default
 

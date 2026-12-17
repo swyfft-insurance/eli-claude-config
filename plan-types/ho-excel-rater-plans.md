@@ -9,7 +9,7 @@
 Read these before authoring, and list them as the plan's required pre-reads, whatever the ticket seems to touch:
 
 - **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash).
-- **Component docs:** `Swyfft.Services/Common/CLAUDE.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Homeowner/CLAUDE.md` (HomeownerStateConfig, QuoteDefinitions, seeder overrides, fold-vs-stack), `Swyfft.Services/Elements/CLAUDE.md` and `Elements/Homeowner/CLAUDE.md` (elements, constraint codes, generators, factory version fallback), `Swyfft.Services/QuoteFees/CLAUDE.md` (fees).
+- **Component docs:** `Swyfft.Services/Common/AGENTS.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Homeowner/AGENTS.md` (HomeownerStateConfig, QuoteDefinitions, seeder overrides, fold-vs-stack), `Swyfft.Services/Elements/AGENTS.md` and `Elements/Homeowner/CLAUDE.md` (elements, constraint codes, generators, factory version fallback), `Swyfft.Services/QuoteFees/AGENTS.md` (fees).
 - **Test regen:** `~/.claude/rules/captured-asserts.md` and the `/eli--prebind-validation` skill.
 
 ## The Homeowner verification surface

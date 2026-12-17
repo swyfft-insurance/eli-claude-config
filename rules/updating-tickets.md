@@ -18,7 +18,6 @@ A stage is single-use and records per-action results even on partial failure. To
 ## Fields and stages
 
 - The type field is `IssueType`. Values: Feature, Bug, Support, Epic, Inquiry. There is no "Task".
-- After creating a PR, move its tickets to Review in the same turn without asking, unless they are already at Review or later.
 - To close a ticket as not applicable or won't fix, set Stage to Done, then Deployed To to NA. Moving to Done auto-sets Deployed To to Production. The MCP `update_issue` rejects NA, so use the command API:
   ```
   YOUTRACK_TOKEN=$(powershell -NoProfile -Command "[System.Environment]::GetEnvironmentVariable('YOUTRACK_API_TOKEN', 'User')")

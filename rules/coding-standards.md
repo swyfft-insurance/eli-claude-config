@@ -135,7 +135,7 @@ A new constant joins the nested class it's related to, or starts its own, never 
 
 ## ClosedSets
 
-ClosedSet usage rules live in `Swyfft.Common/SetDefinitions/CLAUDE.md`. Read it in full before writing or modifying any C# that touches a ClosedSet, even if you read it earlier in the session.
+ClosedSet usage rules live in `Swyfft.Common/SetDefinitions/AGENTS.md`. Read it in full before writing or modifying any C# that touches a ClosedSet, even if you read it earlier in the session.
 
 Before the code-complete HARD STOP, re-read it and audit every ClosedSet usage the diff adds or changes against every section of it. Fix every violation before announcing code-complete.
 

@@ -22,7 +22,6 @@ A ticket's mechanism, technical-notes or code-pointer section is a lead to verif
 - `search_issues` returns internal IDs (`2-XXXXX`). Pass them straight to `/eli--read-ticket`.
 - Read every custom field (Carrier, USState, ProductLine, RatingType). They scope the work.
 - A mention does not add a watcher. Check `watchers`.
-- Convert API URLs (`.youtrack.cloud:443`) to `swyfft.myjetbrains.com/youtrack/` for user-facing links.
 
 ## SolarWinds queries in tickets
 
