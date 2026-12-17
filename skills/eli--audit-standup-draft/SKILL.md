@@ -47,7 +47,7 @@ thing presented, line for line.
 
 ## 0. Resolve the format and the data source, before anything else
 
-The format chosen in the standup skill's Step 0 decides which ruleset applies in 2b, and the two
+The format chosen in the standup skill's Step 0 decides which ruleset applies in 2a, and the two
 rulesets contradict each other on purpose: the Slack format reports a merge, the Spoken format
 excludes it. A wrong or assumed format collapses that part of the audit. So resolve the format and
 the data before auditing anything.
@@ -73,7 +73,6 @@ happened. If a `Read` is deflected, use the content that is there and audit agai
 
 - `~/.claude/skills/eli--standup/SKILL.md`, in full. Its Step 2, and the chosen format's section in
   its Step 3, are rules rather than guidance.
-- `~/.claude/rules/standup.md`, in full.
 - `~/.claude/rules/comments-docs-and-external-writing.md`, in full. A standup draft is written prose
   and the file governs it completely.
 - `~/.claude/rules/slack.md`, for the Slack format.
@@ -88,7 +87,7 @@ Every rule gets its own verdict, and the verdicts are written down: the table li
 as `~/Desktop/standups/<draft-name>-audit.md`, one row per rule with the verdict and the line of the
 draft that earns it. The rows are derived when the skill runs, never from a list written here:
 `grep -n '^##' <file>` for a file with headings, `grep -n '^- '` for a file that is a bullet list
-(`standup.md` and `slack.md` are bullet lists). A row with no verdict has not been audited, and no
+(`slack.md` is a bullet list). A row with no verdict has not been audited, and no
 pass may be waved through as "the rest are fine". The file is never shown to Eli.
 
 | Verdict | Means |
@@ -97,12 +96,7 @@ pass may be waved through as "the rest are fine". The file is never shown to Eli
 | **N/A** | The reason is known. |
 | **Violated** | Fix the draft, then re-check as Satisfied. |
 
-### 2a. `standup.md` — every rule, every time
-
-One row per bullet of `standup.md`, from `grep -n '^- '`. Every bullet gets a verdict whether or not
-the draft touches it.
-
-### 2b. The standup skill — Step 2, plus the chosen format's section
+### 2a. The standup skill — Step 2, plus the chosen format's section
 
 Every bullet in "Building the standup" and every bullet in the chosen format's section gets its own
 verdict. This is where the draft fails, and the exclusions fail hardest:
@@ -118,7 +112,7 @@ Two traps. A rule that excludes something is satisfied only by the thing being a
 draft mentioning it more briefly. And "the rules don't cover this item" is never an N/A on its own:
 an item no rule admits does not appear.
 
-### 2c. `comments-docs-and-external-writing.md`, plus `slack.md` for the Slack format
+### 2b. `comments-docs-and-external-writing.md`, plus `slack.md` for the Slack format
 
 One row per `##` heading of `comments-docs-and-external-writing.md` and, for the Slack format, one row
 per bullet of `slack.md`, both derived by grep at run time. Every row gets a verdict.

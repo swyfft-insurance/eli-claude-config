@@ -4,9 +4,6 @@ audited-by: [code-complete]
 
 # Database Querying
 
-## sqlcmd on Windows
-Use `sqlcmd` from PATH, else locate it with `where.exe SQLCMD.EXE`. Example: `pwsh -NoProfile -Command "& sqlcmd -S localhost -d SwyfftCore -E -Q \"...\" -s '|' -W"`
-
 ## Before Writing Any Query
 Look up column names and types in the local `INFORMATION_SCHEMA.COLUMNS` first. Run every query on localhost without errors before presenting it, even when it should return 0 rows.
 

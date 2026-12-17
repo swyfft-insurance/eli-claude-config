@@ -33,7 +33,6 @@ Behavioral rules and detailed guidance live in `~/.claude/rules/`. Re-read the r
 | Compaction | `compaction.md` | preparing for a compaction, or resuming after one |
 | Plan types | `~/.claude/plan-types/<type>.md` | planning a ticket: the type's file, and for the rater types the playbooks in the same folder |
 | Tool Access | `tool-access.md` | a tool call fails or seems unavailable |
-| Standup | `standup.md` | generating any standup update |
 | Code Ownership | `code-ownership.md` | a ticket names a team or owner, or a fix lands outside pre-bind |
 | Domain Reference | `swyfft-domain.md` | working with HomeownerStateConfig, carrier names, or PR descriptions |
 | Release Schedule | `release-schedule.md` | saying when code reached beta or prod |

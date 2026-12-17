@@ -6,12 +6,7 @@ audited-by: []
 
 ## ⚠️ Read every beta record and beta log against the weekly cycle
 
-Beta runs on a weekly cycle (`release-schedule.md` § "The weekly schedule"):
-- **Tuesday:** `beta` is cut from `development`.
-- **Friday:** `beta` is released to prod.
-- **Sunday:** the refresh replaces the beta databases with copies of prod, which deletes every record created on beta.
-
-Before drawing a conclusion from a beta record or log line, place it in that cycle: which cut its code came from, and which refresh it was created after.
+Before drawing a conclusion from a beta record or log line, place it in the weekly cycle (`release-schedule.md` § "The weekly schedule"): which cut its code came from, and which refresh it was created after.
 
 ## What to suspect, and what to read first
 

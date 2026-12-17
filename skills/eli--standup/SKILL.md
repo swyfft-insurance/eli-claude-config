@@ -94,6 +94,11 @@ Group work items by date into EXACTLY two sections:
 For each item, create a bullet combining the ticket + PR + what happened. Use `ticketDetails` to look up ticket summaries for tickets referenced by PRs.
 
 **Rules:**
+- Eli's accounts: GitHub `eli-swyfft`, YouTrack `eli.koslofsky`.
+- The YouTrack field is "Stage", not "State". Values: Develop, Review, Ready for Test, Done, Tested.
+- Attribute work to the day it actually happened, by commit timestamp in ET.
+- Report only actual work (commits, PRs, code). Others assigning tickets isn't work. Eli moving a ticket to Develop is (check the activity's `author`).
+- Don't reference internal epic labels or dates. Describe the work.
 - **MANDATORY — check comments before describing any active ticket or stage change.** Before writing a bullet for an `active_ticket` or `stage_change`, read that ticket's `comments` in `ticketDetails`. A ticket's real status (tabled, reprioritized, waiting on someone, blocked-because) frequently lives in a recent comment, not in the Stage field — a ticket sitting in Develop may actually be paused. Use the comment `date` to judge which comments are recent and relevant. If a comment changes the true status, the bullet must reflect that (e.g. "tabled X until Y is done"), not just the raw stage.
 - **Comments tell you a ticket's STATUS, never what Eli did.** Check each comment's `author`. Most are written by someone else: an investigation writeup, a QA test plan, a triage note. Mine a comment for status and nothing else: tabled, blocked, superseded, waiting on someone. Never turn another author's findings into a description of Eli's work, and never restate a comment's technical detail as the day's progress. The work items are the record of what Eli did; the comments are not.
 - Merges are NOT separate bullets. If a PR was opened on the last working day and merged, just mention it was merged in the same bullet.

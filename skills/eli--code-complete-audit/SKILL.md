@@ -85,7 +85,7 @@ For each pass, in order:
    code. A fix that would change an approved design, or that the rule leaves to Eli, is a hard
    stop, not a silent edit. So is a conflict between a repo rule and a personal rule: quote both,
    recommend the personal one, and wait for Eli's ruling on which side changes
-   (`~/.claude/rules/meta.md` § "Loading Priority Order").
+   (`~/.claude/rules/meta.md` § "Personal rules and repo rules").
 5. Re-read this skill file before the next pass.
 
 Within `comments-docs-and-external-writing.md`, the section holding the comment self-audit runs first

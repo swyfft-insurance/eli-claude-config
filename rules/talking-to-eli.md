@@ -4,9 +4,9 @@ audited-by: []
 
 # Talking to Eli
 
-## Replies follow the writing rules
+## Lead with the plain-language meaning
 
-Replies to Eli follow `comments-docs-and-external-writing.md` in full, except the rules about durable docs rotting (plan-scoped framing and the like). Lead with the plain-language meaning and give the exact class or member name with it, written in full (never `…GeneratorFL`).
+Lead with the plain-language meaning and give the exact class or member name with it, written in full (never `…GeneratorFL`).
 
 ## Be concise — this is the top rule
 

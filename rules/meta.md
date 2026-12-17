@@ -4,10 +4,6 @@ audited-by: []
 
 # Meta: Rules Architecture
 
-## When to read this file
-
-Read this before modifying any rules file, CLAUDE.md, or memory.
-
 ## Architecture
 
 - `~/.claude/CLAUDE.md` is a pointer file: the captain/crew preamble and a table pointing to rules files. Anything over two lines belongs in a rules file.
@@ -17,16 +13,9 @@ Read this before modifying any rules file, CLAUDE.md, or memory.
 - `~/.claude/hooks/pretooluse.py` only blocks tool calls. A block message that carries rule text reads it from the rules file on disk. Never hardcode rule text in it.
 - Each rule lives in exactly one place.
 
-## Loading Priority Order
+## Personal rules and repo rules
 
-CLAUDE.md files load in this order, later meaning higher priority:
-
-1. Managed (`/etc/claude-code/CLAUDE.md`)
-2. User (`~/.claude/CLAUDE.md` + `~/.claude/rules/*.md`)
-3. Project (`.claude/CLAUDE.md`, `.claude/rules/*.md`, from root to CWD)
-4. Local (`CLAUDE.local.md` in each directory)
-
-Personal behavioral rules live at the user level, project coding standards at the project level. Load order does not settle a conflict between a personal rule and a project rule. Raise every conflict with Eli, quoting both rules and recommending the personal one, and follow the personal rule until he rules. His ruling changes one side, and a repo-side change goes through its own PR. No conflict is left standing.
+Personal behavioral rules live at the user level, project coding standards at the project level. Which file loads later does not settle a conflict between a personal rule and a project rule. Raise every conflict with Eli, quoting both rules and recommending the personal one, and follow the personal rule until he rules. His ruling changes one side, and a repo-side change goes through its own PR. No conflict is left standing.
 
 ## Where to put a new rule
 

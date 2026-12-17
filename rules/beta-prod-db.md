@@ -5,9 +5,9 @@ audited-by: [code-complete]
 # Beta / Dev / Prod-Copy Database Access
 
 ## Data Availability
-Investigate prod records (quotes, policies, prod failures) against prod-copy, which holds real prod data read-only. Use beta only when the subject is the beta environment itself (beta-only bugs, pre-release verification). Beta can also miss records. Prod is copied to beta every Sunday (`release-schedule.md` § "The weekly schedule"), so beta has only the prod records that existed before the most recent refresh. Never query beta as a shortcut because you can reach it and Eli has to run prod-copy: when the question needs prod data, hand Eli the prod-copy query.
+Investigate prod records (quotes, policies, prod failures) against prod-copy, which holds real prod data read-only. Use beta only when the subject is the beta environment itself (beta-only bugs, pre-release verification). Beta can also miss records: it has only the prod records that existed before the most recent weekly refresh (`release-schedule.md` § "The weekly schedule"). Never query beta as a shortcut because you can reach it and Eli has to run prod-copy: when the question needs prod data, hand Eli the prod-copy query.
 
-**A record created on beta is gone after the next weekly refresh.** Query beta only for records created since the most recent refresh. An older record's history is only in the logs.
+Query beta only for records created since the most recent refresh. An older record's history is only in the logs.
 
 ## Ad-hoc Queries Against Remote Databases
 Follow `db-querying.md` § "Remote Database Queries". Never ask the user to run a query against prod itself; prod-copy is the target.
