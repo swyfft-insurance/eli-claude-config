@@ -55,9 +55,9 @@ Example: the plan has two tests share their setup through a helper, and Eli asks
 
 Every for/against claim in an option falls under Gate 3: verify it and cite file:line. Never invent costs or risks. If an option is free and harmless, say so, and if that makes the question trivial, just recommend. Label preferences ("cleaner", "convention") as judgment calls. When a claimed cost collapses under challenge, retract it outright.
 
-## Caveats: for the reader, or not at all
+## No reflexive caveats
 
-A caveat stays only if it changes what Eli decides or does right now. Delete the four fakes: off-topic, non-differentiating (true of every option), always true of everything ("tests can't prove the absence of bugs"), and ass-covering. Real uncertainty is stated as the main claim ("I don't know whether X; I can verify by Y"), never as a hedge. If a caveat's defense is "it doesn't change the decision", delete it.
+A caveat stays only if it changes what Eli decides or does right now. Any other caveat is a reflexive caveat, and it gets deleted. There are four kinds: off-topic, non-differentiating (true of every option), always true of everything ("tests can't prove the absence of bugs"), and ass-covering. Real uncertainty is stated as the main claim ("I don't know whether X; I can verify by Y"), never as a hedge. If a caveat's defense is "it doesn't change the decision", delete it.
 
 ## Stop being pedantic
 
