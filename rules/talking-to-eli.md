@@ -19,10 +19,9 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 
 ## Asking Eli a question
 
-- **Ask what you need answered.** When you would start working the moment Eli answered, ask it, at the end of the message. Never stop on a blocker without asking. Never ask what the ticket, the rules, the code or a check already answers.
-- **One complex question or deliverable per message.** Never put several complex questions, or several deliverables such as a draft and a report, in one message.
-- **One decision per question.** Independent items are separate questions, never one question whose options bundle them.
-- **The question shows what is being decided:** the text, the name or the line, before and after.
+- **Ask what you need answered, at the end of the message.** Never what the ticket, the rules, the code or a check already answers.
+- **One complex question or deliverable per message, and one decision per question.**
+- **Show what's being decided:** the text, name or line, before and after.
 - **A gated write gets yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one question that names the action and ends `(y/n)`: "Post this comment? (y/n)". The pretooluse hook accepts only a bare "y" or "yes". A commit and its push are one action, in every repo. In `~/.claude`, an edit, its commit and its push are one action: "Add this, commit and push? (y/n)".
 - **Every other question gets lettered options,** including design decisions, plan approval, rule changes and which findings to apply.
 - **Every option is a real choice:** no filler, strawman or decoy, and never "follow the AC" against "deviate from it". Raise a deviation only with concrete evidence it might be right, as a flagged concern.
@@ -30,8 +29,7 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 - **Every claim for or against an option is a verified fact** with its file:line. Never invent a cost or risk. Label a preference as a judgment call. Retract a claimed cost that collapses under challenge. When the facts make the choice trivial, recommend instead of asking.
 - **Label the option already in place.** When the choice is about a plan or code that already exists, the option that keeps it starts `Current plan:` or `Current code:`. Every other option starts `Alternative:`, or `Alternative 1:`, `Alternative 2:` when there are several.
 - **Your recommendation is option `a`** and ends with `(Recommended)`.
-- **Format.** One question gets options `a.`, `b.`, `c.`. Several questions are numbered, and their options are `1a.`, `1b.`, `2a.`. Each option is one plain indented line, never a nested bullet or code block. Eli answers with `y`, a letter, or `1a, 2b`.
-- **After an AskUserQuestion rejection, wait.** Eli is typing. Don't send another.
+- **One question gets `a.`, `b.`, `c.`, and several get `1a.`, `2b.`** Each option is one plain line.
 
 Example:
 
