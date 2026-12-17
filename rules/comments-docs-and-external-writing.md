@@ -21,6 +21,14 @@ Use the fewest words that keep the full meaning. Delete filler (throat-clearing,
 
 The test: if the text only means something to someone who knows this work session, rewrite it.
 
+## Dropping a line from a rule or a doc means deleting it
+
+When something in a rules file or a doc is dropped or changed, delete the old text and don't write anything against it. The next reader never saw the old text, so a line telling them not to do it is what gives them the idea.
+
+Example: a doc says to email the customer after every quote, and that step is dropped.
+- Wrong: replacing it with "Don't email the customer after a quote."
+- Right: deleting the sentence.
+
 ## Fine in context
 - Ticket numbers (`SW-XXXXX`).
 - TODOs with anchors.

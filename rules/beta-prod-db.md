@@ -82,4 +82,4 @@ $env:GITHUB_ACTIONS = 'true'  # bypass the read-only TestGlobalIds write (see ne
 `Swyfft.Test.Base.GlobalPersistentCounter` writes to `dbo.TestGlobalIds` on every test-ID reservation, which fails on a read-only DB with `UPDATE permission was denied on the object 'TestGlobalIds'`. With `GITHUB_ACTIONS=true` it uses the in-memory `TestId.NewLinuxId()` path instead. The flag also changes `KeyVaultSecretsProvider` (skips local secrets) and `Log4NetConfigurator` (different logging config). If a test fails oddly with the flag set, suspect the flag first.
 
 ### When done
-Revert `appsettings.json` to local defaults only when nothing still open could need another run against that database: no failing run, open question or pending decision. Eli saying the work is done also settles it. Never commit connection string changes.
+Never commit connection string changes.

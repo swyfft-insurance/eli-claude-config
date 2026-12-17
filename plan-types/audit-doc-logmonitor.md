@@ -12,15 +12,17 @@
 
 - **The audit checks premium, not fees.** The Excel audit exists to catch a premium charged wrong. Fees come from the QuoteFees system, not the rater.
 
-- **Every audit-doc failure got past the ByPeril Excel integration tests.** The work also answers why those tests missed it, and extends them to cover the scenario class where a rater-vs-C# comparison can. A failure only in fees is fixed by injecting the fee C# charged into the rater. Its test is the audit re-run on the failing record (`HomeownerExcelQuoteAuditDiagnosticTests` or `CommercialExcelQuoteAuditDiagnosticTests`), and the Excel validation tests get no new test for it: see **The audit checks premium, not fees** above. Post-bind data mutation, like the ghost reprice, can't be covered.
+- **Every audit-doc failure got past the Excel validation tests.** The work also answers why those tests missed it. When comparing the rater to the C# can catch it, `rater-bug.md` says how the tests are expanded. A failure only in fees gets no new validation test (`rater-bug.md` § 6). Post-bind data mutation, like the ghost reprice, can't be covered.
 
 ## 3. Discovery
 
-Follows `bug.md`, plus:
+- **The audit diagnostic is the reproducing test.**
+- **The bans in `rater-bug.md` § 4 apply.**
 
-1. **SolarWinds first:** search the ticket's own search-link terms from its filing date ("First seen") to now. The work list is whatever still fails, not the quotes the ticket was filed for.
-2. **Group by distinct failure** (config, state, error shape) and diagnose each group with `/eli--byperil-audit-diagnostic`, interpreted per the `eli--audit-doc-mismatch-investigation` skill.
+1. **SolarWinds first:** through `/search-logs`, search the ticket's own search-link terms, verbatim, from its filing date ("First seen") to now. The work list is whatever still fails, not the quotes the ticket was filed for.
+2. **Group by distinct failure** (config, state, error shape) and diagnose each group with `/eli--byperil-audit-diagnostic`, interpreted per the `eli--audit-doc-mismatch-investigation` skill. Someone else's diagnosis, the ticket's included, is a starting point: verify each of its claims.
 
+- **Beta evidence is read against the weekly cycle** (`release-schedule.md` § "The weekly schedule"). Before drawing a conclusion from a beta record or log line, say which Tuesday cut its code came from and which Sunday refresh it was created after.
 - **Beta mismatches on unlaunched configs are often expected.** An unlaunched config (no prod book, e.g. still V1) takes premium-bearing changes in place, so a beta quote bought before such a change audits as DB(bind) ≠ Excel/Recompute(now). Check that timeline before calling it a defect.
 - **A Commercial copy can be audited before its first recalculation.** `CopyActorCollection` saves the copy without recalculating (`CopyQuote`, `SaveQuote`, `UpdateQuoteDefinitionByQuoteIdOrFail`), and `CopyQuoteToActor.CopyTo` doesn't copy quote lines. If the copy is a policy's current quote, the audit can select it in that window and crash reading a required quote line (SW-53573: `LossRatio`, in `CommercialEAndSExcelRaterService.SetExcelValues`). In the quote id's logs: a `CommercialQuoteCopyService` result followed by the audit, with no `CommercialQuoteRecalculationService` result between them.
 - **A copied quote has no quote lines, on purpose.** The copy leaves them out because recalculating the copy recreates them. Never investigate why a copy has no quote lines. Investigate why the audit reached the copy before anything recalculated or removed it, starting from the audit's grace window for repriced quotes (`QuoteAuditHelpers`, SW-52308 and its RCA).
@@ -44,4 +46,4 @@ Follows `bug.md`, plus:
 2. **Ask** whether to spin failures off (per failure or per QuoteDef: SW-48603 → SW-49434…SW-49439) or RCA them in place on the umbrella ticket (SW-51664's three RCAs).
 3. **Done when every current failure has an RCA and a disposition:** fix shipped, spun off, or no action with reason.
 
-- **A code fix follows the Bug sequence (`bug.md`).** A rater fix follows `rater-bug.md` for that group.
+- **The fix follows what is wrong.** A defect in the rater, the C# rating or the Excel rater service follows `rater-bug.md`. A defect in the audit's own code, such as which quotes it picks, follows `bug.md`.

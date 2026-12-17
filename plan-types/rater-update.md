@@ -23,6 +23,6 @@ Before the diff:
 
 ## 5. Steps and stops
 
-- **The plan is written from the diff:** every sheet's verdict, the C# change list, configs, version lookups, quote defs, tests, Verification. Implementation starts here, seeder first (`excel-rater-plans-common.md` § "Implement the seeder first"). It follows the Feature sequence.
+- **The plan is written from the diff:** every sheet's verdict, the C# change list, configs, version lookups, quote defs, tests, Verification. Implementation starts here, seeder first (`excel-rater-plans-common.md` § "Implement the seeder first"). The closing stops follow (`plan-mode.md` § "Closing stops").
 
 - **Every Excel Rater (ByPeril) plan carries a "Rater defect found during execution" section. MANDATORY**, whether or not a defect is suspected; `/eli--plan-audit` fails a plan without it. When a defect small enough to fix ourselves surfaces, HARD STOP and prepare the edit to the standard in `excel-rater-plans-common.md` § "Rater edits — when warranted, and the SharePoint flow" before anything downstream runs. The section also carries the channel message, per `excel-rater-plans-common.md` § "What a message to the channel is for".

@@ -113,8 +113,4 @@ For Commercial quotes the class is `CommercialExcelQuoteAuditDiagnosticTests`.
 
 ## Cleanup
 
-When investigation ends, remind the user to:
-- Revert `Swyfft.Common/appsettings.json` to local defaults
-- Revert any temporary `[Trait(TestGroup, ByPerilTests)]` add (if PR #19915 still open)
-
 Don't commit connection string changes.
