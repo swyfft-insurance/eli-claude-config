@@ -1,13 +1,11 @@
 ---
-paths:
-  - "**/.claude/tickets/**/plan.md"
 audited-by: [code-complete]
 ---
 # Plan Mode
 
 ## How this file is organized
 
-Part A covers planning a ticket, Part B what every plan file contains, Part C executing the plan. Everything specific to one plan type is in its file in `~/.claude/plan-types/`.
+Part A covers planning a ticket, Part B what every plan file contains. Executing a plan is in `~/.claude/rules/plan-execution.md`. Everything specific to one plan type is in its file in `~/.claude/plan-types/`.
 
 # Part A: Planning a ticket
 
@@ -84,15 +82,20 @@ First, before the pre-reads and the branch, for every ticket the plan covers, re
 - **Develop or later:** leave it. Never move a ticket backward.
 - **YouTrack unreachable:** HARD STOP and ask.
 
-## Subsystem Pre-Reads: Required Before Step 0b
+## Reads: pre-reads for every session, each step's reads at that step
 
-- **Above Step 0b, list as required pre-reads the governing `CLAUDE.md` of every subsystem the plan touches, matched by topic, not path (`Data/{State}/Homeowner/ByPeril/**/*.xlsm` is governed by `Swyfft.Seeding/ExcelLoaders/AGENTS.md`, not `Data/AGENTS.md`).** The root `CLAUDE.md` "Namespace-Specific Documentation" table is the index. Format:
+- **Above Step 0b, the pre-reads list only what every session of the plan needs:** the plan's type file. A file Claude Code loads on its own, such as `~/.claude/rules/*.md`, is never listed.
+- **Every step opens with a `Reads:` line naming what that step needs, read when the step starts and again when work resumes at it:**
+  - **The governing `CLAUDE.md` of every subsystem the step touches,** matched by topic, not path (`Data/{State}/Homeowner/ByPeril/**/*.xlsm` is governed by `Swyfft.Seeding/ExcelLoaders/AGENTS.md`, not `Data/AGENTS.md`). The root `CLAUDE.md` "Namespace-Specific Documentation" table is the index.
+  - **Each `~/.claude/step-rules/` file whose "Read before..." trigger in `~/.claude/CLAUDE.md` the step hits.**
+  - **Each `~/.claude/plan-types/` playbook section the step follows.**
+  - **Each skill the step runs.**
+- **A step that adds or changes a test also reads** `Swyfft.TestUtilities/AGENTS.md`, `Swyfft.TestUtilities/ConstantsAndExpects/AGENTS.md`, the target test project's `AGENTS.md` and `.claude/rules/dotnet-testing.md`. The plan names the test's base class and what it supplies.
 
-> **Pre-read (subsystem orientation):**
-> - `Swyfft.Seeding/ExcelLoaders/AGENTS.md`
-> - `Swyfft.Services.Excel.IntegrationTests/AGENTS.md`
+Format:
 
-- **The pre-reads also list the plan's type file and every rules file and skill the work depends on, so the plan serves as the resume file in `compaction.md`.** A plan that adds or changes a test also lists `Swyfft.TestUtilities/AGENTS.md`, `Swyfft.TestUtilities/ConstantsAndExpects/AGENTS.md`, the target test project's `AGENTS.md` and `.claude/rules/dotnet-testing.md`, and names the test's base class and what it supplies.
+> 9. **Verification run.**
+>    **Reads:** `~/.claude/step-rules/testing-execution.md` § "Building and running tests", `~/.claude/step-rules/captured-asserts.md`, `/eli--prebind-validation`
 
 ## Creating a test's subject: two MANDATORY reads before the arrange
 
@@ -223,7 +226,7 @@ Only two skips:
 
 ### Captured asserts to regenerate
 
-- **List the expected diffs by file, including the files that must show zero diff.** The `/eli--prebind-validation` run lives in the execution sequence (`~/.claude/rules/captured-asserts.md`). For go-live dates, seeder overrides or new `QuoteDefinitions.txt` rows, use `~/.claude/rules/quote-def-dates-and-ordering.md`; don't re-derive.
+- **List the expected diffs by file, including the files that must show zero diff.** The `/eli--prebind-validation` run lives in the execution sequence (`~/.claude/step-rules/captured-asserts.md`). For go-live dates, seeder overrides or new `QuoteDefinitions.txt` rows, use `~/.claude/step-rules/quote-def-dates-and-ordering.md`; don't re-derive.
 
 - **An element change reaches every carrier's capture in its state and rating type.** Each `GetDefaultElementsForState` capture includes a Comparison Quote Element Ordering section that merges, by display name, the elements of every carrier in the same state and rating type (`Swyfft.Services/Helpers/QuoteElements/AGENTS.md` § "Element OrderBy and Display Ordering"). A change that adds, removes, reorders or renames an element therefore changes that section in the capture of every carrier in each state and rating type the change touches, and the plan's expected diffs list those captures too. A change to constraint codes alone doesn't reach that section, which shows display names only.
 
@@ -233,7 +236,7 @@ Only two skips:
 
 ### Code-complete audit (REQUIRED in EVERY plan)
 
-- **A written step before the code-complete HARD STOP runs `/eli--code-complete-audit <ticket-folder>` (Part C § "Code-complete audit").** A plan without it is incomplete.
+- **A written step before the code-complete HARD STOP runs `/eli--code-complete-audit <ticket-folder>` (`plan-execution.md` § "Code-complete audit").** A plan without it is incomplete.
 
 ### Affected integration tests (REQUIRED in EVERY plan)
 
@@ -241,7 +244,7 @@ Only two skips:
 
 ### PR-description audit (REQUIRED in EVERY plan)
 
-- **A written step in the post-verification sequence runs `/eli--audit-pr-desc` on the drafted body file before the description is presented (Part C § "Post-Test-Approval Sequence" step 6).** A plan without it is incomplete.
+- **A written step in the post-verification sequence runs `/eli--audit-pr-desc` on the drafted body file before the description is presented (`plan-execution.md` § "Post-Test-Approval Sequence" step 6).** A plan without it is incomplete.
 
 ### AC coverage map
 
@@ -301,55 +304,4 @@ Only two skips:
 
 ## FULL-COVERAGE MANDATE
 
-- **Every plan reflects every rule in this file, not only the sections Part B lists:** the type file's rules, every Part B section (or `N/A — <reason>` for conditional ones), and every Part C rule that produces a step (the plan type's HARD STOP sequence, the code-complete audit, the PR-description audit, build-once-then-parallel test runs, reading every changed captured-assert file, the post-test-approval sequence). A plan that drops a rule is incomplete. `/eli--plan-audit` enforces this on every plan, skill-made or hand-written.
-
----
-
-# Part C: How to EXECUTE the plan
-
-## ALWAYS FOLLOW THE PLAN
-
-- **Execute steps in order.** Never skip ahead, reorder or deviate. A step waits on its dependencies. Anything that prevents adherence is a HARD STOP: explain the blocker and wait.
-
-## A plan you wrote is your claim, not authority
-
-- **Never cite a plan section you wrote as the reason for a decision.** Only Eli's rulings, recorded in his words, carry his authority. Cite one of those, the ticket, a rule or the code. A plan choice with none of those behind it goes to Eli as your own choice.
-
-## Label what a rule requires you to say
-
-- **A statement a rule or the plan requires at a stop (the deprecated-carrier check, an audit result, a mandated confirmation) goes under a label naming it as required, such as `Required deprecated-carrier check:`.** It never reads as a caveat or a concern.
-
-## Read repo files with the `Read` tool, code files above all
-
-- **Read every repo file with the `Read` tool, code files first, while planning and executing.** A `Read` or `Edit` loads that subtree's `AGENTS.md` and the matching path-scoped `.claude/rules/*.md`; a Bash read (`cat`, `sed`, `head`) loads nothing.
-
-## Build Once, Run Tests in Parallel
-
-- **When a verification step runs several suites, they go in one command: one build, then every suite at once** (`testing-execution.md` § "Building and running tests"). A skill's runs, such as `/eli--prebind-validation`'s, join the same command. It runs in the background with no `| tail` (`core-behavior.md` § "Other", `windows-tooling.md`). Never run independent suites sequentially.
-
-## Captured Asserts: Read Every Changed File
-
-- **When a captured-assert regen produces diffs, open and assess every changed file individually before committing or moving on, however many there are.** No sampling.
-
-## Code-complete audit
-
-- **The last step before the code-complete HARD STOP is one `/eli--code-complete-audit <ticket-folder>` pass over the whole diff.** It checks the diff against `coding-standards.md`, `comments-docs-and-external-writing.md`, `testing.md` and `refactoring.md` and fixes what it finds. Unplanned work gets the same pass at its own code-complete. Every plan points at `~/.claude/rules/coding-standards.md` § "Identifier names must be self-documenting", and every identifier in its code excerpts obeys it.
-
-## Post-Test-Approval Sequence
-
-- **Verification ends when the agreed tests pass and Eli explicitly says it's done.** Then this fixed order runs. Never use the project `/create-pr` command; it auto-fixes review findings, against step 4.
-
-1. **Ask once for approval to commit and push.**
-2. **Commit (`SW-XXXXX: <summary>`, per `git-safety.md`) and push, checking tracking with `git branch -vv` first.**
-3. **Run `/review-pr` against the pushed state.**
-4. **Discuss its findings with Eli.** Never start fixing on your own.
-5. **If findings warrant action, push one more commit.** Never run a second `/review-pr`.
-6. **Draft and audit the PR description:**
-   1. **MANDATORY: `Read` `~/.claude/rules/pr-creation.md`.** A dedupe notice that it's already in context is not permission to skip the rules; use the content that is there.
-   2. **Write the draft to a body file under the ticket's `artifacts/pr/`.**
-   3. **Run `/eli--audit-pr-desc <body-file>`, every time.**
-   4. **Present only the audited description.** Eli never sees the pre-audit draft.
-   5. **Iterate until Eli explicitly approves the text.** **HARD STOP** until he does.
-7. **HARD STOP**, then create the PR by hand (`gh pr create --body-file` per `pr-creation.md`).
-8. **Move the YouTrack ticket to Review if its Stage is Backlog, Ready for Dev or Develop.**
-9. **When the change is tester-visible, write the manual-QA instructions, run `/eli--audit-manual-qa-instr`, and post them as a YouTrack comment on the story on Eli's "y".**
+- **Every plan reflects every rule in this file, not only the sections Part B lists:** the type file's rules, every Part B section (or `N/A — <reason>` for conditional ones), and every `plan-execution.md` rule that produces a step (the plan type's HARD STOP sequence, the code-complete audit, the PR-description audit, build-once-then-parallel test runs, reading every changed captured-assert file, the post-test-approval sequence). A plan that drops a rule is incomplete. `/eli--plan-audit` enforces this on every plan, skill-made or hand-written.

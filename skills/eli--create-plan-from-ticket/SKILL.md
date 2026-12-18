@@ -1,6 +1,6 @@
 ---
 name: eli--create-plan-from-ticket
-description: Plan a YouTrack ticket. Reads every rules file, then follows plan-mode.md Part A, which reads the ticket and confirms its plan type with Eli before any other work.
+description: Plan a YouTrack ticket. Reads every step-rules file, then follows plan-mode.md Part A, which reads the ticket and confirms its plan type with Eli before any other work.
 ---
 
 # Create Plan From Ticket
@@ -9,7 +9,7 @@ description: Plan a YouTrack ticket. Reads every rules file, then follows plan-m
 
 No ticket ID: ask for it.
 
-1. `Read` every file in `~/.claude/rules/*.md`, `plan-mode.md` included.
+1. `Read` every file in `~/.claude/step-rules/*.md`, `plan-mode.md` included. The files in `~/.claude/rules/` are already loaded.
 2. Follow `plan-mode.md` Part A. As soon as `/eli--read-ticket` returns, rename the chat: `python ~/.claude/scripts/rename-chat.py "SW-XXXXX <YouTrack title>"`.
 3. Before the outline message, Eli gets only the Develop-move y/n when the ticket isn't in Develop yet, the plan-type message, and the questions that affect the outline, one per message. A question carries the finding it depends on. No other discovery finding comes before the outline message. A question from Eli gets its answer at any point.
 

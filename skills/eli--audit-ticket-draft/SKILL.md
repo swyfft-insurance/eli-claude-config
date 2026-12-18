@@ -37,7 +37,7 @@ A hard stop is the one thing that reaches Eli. Say what is missing, and nothing 
 
 Not from memory, and not skipped because the harness says a file is already in context.
 
-- `~/.claude/rules/writing-tickets.md`, in full.
+- `~/.claude/step-rules/writing-tickets.md`, in full.
 - `~/.claude/rules/comments-docs-and-external-writing.md`, in full.
 - `~/.claude/rules/updating-tickets.md` § "Fields and stages", for the `IssueType` values.
 
@@ -56,7 +56,7 @@ One row per bullet and `##` heading of `writing-tickets.md`, and one row per `##
 `comments-docs-and-external-writing.md`, derived when the skill runs:
 
 ```bash
-grep -nE '^(## |- )' ~/.claude/rules/writing-tickets.md
+grep -nE '^(## |- )' ~/.claude/step-rules/writing-tickets.md
 grep -n '^## ' ~/.claude/rules/comments-docs-and-external-writing.md
 ```
 

@@ -7,6 +7,7 @@
     "allow": [
       "Edit(~/.claude/skills/**)",
       "Edit(~/.claude/rules/**)",
+      "Edit(~/.claude/step-rules/**)",
       "Edit(~/.claude/hooks/**)",
       "Edit(~/.claude/scripts/**)",
       "Bash(dotnet test:*)",

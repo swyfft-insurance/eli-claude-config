@@ -7,11 +7,24 @@ audited-by: []
 ## Architecture
 
 - `~/.claude/CLAUDE.md` is a pointer file: the captain/crew preamble and a table pointing to rules files. Anything over two lines belongs in a rules file.
-- `~/.claude/rules/*.md` hold the rules, one topic per file. Every rules file has a pointer row in CLAUDE.md.
-- Every `~/.claude/rules/*.md` starts with YAML frontmatter naming the audits that walk it, `audited-by: [...]`, `[]` for none. Claude Code reads only `paths` from rule frontmatter and ignores other keys.
+- Rules live in two folders, `~/.claude/rules/` and `~/.claude/step-rules/`, one topic per file (§ "Which folder a rule goes in"). Every rules file has a pointer row in CLAUDE.md.
+- Every rules file starts with YAML frontmatter naming the audits that walk it, `audited-by: [...]`, `[]` for none.
 - `~/.claude/plan-types/*.md` hold everything specific to one plan type, plus the rater playbooks both rater types read. Nothing loads them at launch: `plan-mode.md` Part A, a plan's pre-reads and `/eli--plan-audit` read the one a plan needs. `CLAUDE.md` has one pointer row for the folder. The one exception to "each rule lives in exactly one place": a type file writes out every rule its type depends on, so a rule that also governs work outside planning lives in its own file and in the type file. Every rule in a type file, bullet or numbered item, starts with a bold name, which `/eli--plan-audit` checks it by.
 - `~/.claude/hooks/pretooluse.py` only blocks tool calls. A block message that carries rule text reads it from the rules file on disk. Never hardcode rule text in it.
 - Each rule lives in exactly one place.
+
+## Which folder a rule goes in
+
+Everything Claude Code loads on its own stays in context for the whole session, and loads again after every compaction. A rule earns that cost only when nearly every session uses it.
+
+- **`~/.claude/rules/` holds the rules nearly every session needs.** Claude Code loads every file there at session start and after every compaction. A rule belongs there when the work it governs comes up in most sessions, whether or not a step announces it: talking to Eli, Slack, reading and updating tickets, git, investigating, writing code and its tests, querying a database, executing a plan.
+- **`~/.claude/step-rules/` holds the rest.** Nothing loads them. Each one is read at its step:
+  - its "Read before..." trigger in CLAUDE.md names the work precisely enough to recognize
+  - a plan names it in the `Reads:` line of the step that needs it (`plan-mode.md` § "Reads: pre-reads for every session, each step's reads at that step")
+  - a skill that does its work `Read`s it
+- **A file is never both loaded and read.** A file a plan's pre-reads or a skill reads every time doesn't go in `~/.claude/rules/`, and a plan never lists a file from `~/.claude/rules/` as a read. Either way the file would sit in context twice.
+- **A file that mixes the two gets split.** Writing a plan is one step of a ticket, and executing a plan happens in nearly every session. So `plan-mode.md`, which covers planning and what a plan contains, is a step rule, and `plan-execution.md`, which covers executing a plan, loads every session.
+- **A rule loads every session or at its step, never on a file read.** No rules file uses `paths:` frontmatter.
 
 ## Personal rules and repo rules
 
@@ -19,8 +32,8 @@ Personal behavioral rules live at the user level, project coding standards at th
 
 ## Where to put a new rule
 
-1. A correction in an existing category: edit the matching `~/.claude/rules/*.md` file.
-2. A new category: create `~/.claude/rules/<topic>.md` and add its pointer row to CLAUDE.md.
+1. A correction in an existing category: edit the matching rules file.
+2. A new category: create `<topic>.md` in the folder § "Which folder a rule goes in" picks, and add its pointer row to CLAUDE.md.
 3. A change to the Gates: edit `~/.claude/rules/core-behavior.md`.
 
 ## No "What happened" notes

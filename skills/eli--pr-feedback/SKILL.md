@@ -25,7 +25,7 @@ Ask only when that errors or returns more than one PR.
 python ~/.claude/scripts/pr-feedback.py fetch <PR#>
 ```
 
-Timeout 30000ms. The JSON has `unresolvedThreads` (inline threads, attached to lines) and `reviews` (top-level review bodies). A Copilot review's body is out of scope (`~/.claude/rules/pr-mine-address-feedback.md` § "Copilot reviews: inline comments only").
+Timeout 30000ms. The JSON has `unresolvedThreads` (inline threads, attached to lines) and `reviews` (top-level review bodies). A Copilot review's body is out of scope (`~/.claude/step-rules/pr-mine-address-feedback.md` § "Copilot reviews: inline comments only").
 
 ### 2. Research
 
@@ -47,8 +47,8 @@ Per comment:
 Sort each comment first:
 - **Asks for nothing** (`pr-mine-address-feedback.md` § "A review comment is not automatically a request"): an inline thread gets a reply and is resolved. A top-level review gets no reply (step 4).
 - **A question**: answered in its reply from the research. A question that proposes a change ("should this also handle Y?") is a requested change and gets a verdict.
-- **A claim about wording, docs, naming, tests or style**: actionable when it is true, the diff adds or changes what it's about, and it has an Impact (`~/.claude/rules/review-findings.md`).
-- **A claim that the code does the wrong thing**: judge it by `~/.claude/rules/review-findings.md`. It is actionable only when all five answers hold, each with its evidence.
+- **A claim about wording, docs, naming, tests or style**: actionable when it is true, the diff adds or changes what it's about, and it has an Impact (`~/.claude/step-rules/review-findings.md`).
+- **A claim that the code does the wrong thing**: judge it by `~/.claude/step-rules/review-findings.md`. It is actionable only when all five answers hold, each with its evidence.
 
 A comment that fails is not actionable. On an inline thread, its reply says what failed and why, and the thread is resolved.
 

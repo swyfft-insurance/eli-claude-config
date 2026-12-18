@@ -18,7 +18,7 @@ An `### After review` bullet, and any sentence it strikes and replaces, is audit
 ## 1. Read, with actual Read calls, this turn
 
 - The ticket's plan, in its entirety, Progress included.
-- `~/.claude/rules/pr-creation.md` and `~/.claude/rules/comments-docs-and-external-writing.md`, in full.
+- `~/.claude/step-rules/pr-creation.md` and `~/.claude/rules/comments-docs-and-external-writing.md`, in full.
 - The repo's `.github/pull_request_template.md`.
 - The body file.
 
@@ -26,7 +26,7 @@ An `### After review` bullet, and any sentence it strikes and replaces, is audit
 
 Record one row per `##` heading of the two rule files in `artifacts/pr/body-audit.md`, with a verdict: Satisfied (naming the sentence that earns it), N/A (with the reason), or Violated (fixed, then re-recorded). Derive the headings when the skill runs:
 
-    grep -n '^## ' ~/.claude/rules/pr-creation.md ~/.claude/rules/comments-docs-and-external-writing.md
+    grep -n '^## ' ~/.claude/step-rules/pr-creation.md ~/.claude/rules/comments-docs-and-external-writing.md
 
 The row for `pr-creation.md` § "Writing the PR description" walks every sentence of the description, one by one. Add rows for the word count before Verification (counted, written in the row), the title, and the template's sections (Reminders deleted).
 

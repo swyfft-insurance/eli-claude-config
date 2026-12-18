@@ -7,7 +7,7 @@ description: Run UI acceptance tests from swyfft_web on Eli's local machine in o
 
 The site can't be running during the build, and it has to be running during the tests (`Swyfft.Web.Ui.AcceptanceTests/AGENTS.md`). One background Bash command does both and always stops the site.
 
-A filter is required: the full suite takes hours. With none given, ask for one. The query is in `~/.claude/rules/testing-execution.md` § "Suites and filters".
+A filter is required: the full suite takes hours. With none given, ask for one. The query is in `~/.claude/step-rules/testing-execution.md` § "Suites and filters".
 
 ```bash
 stop_site() { pwsh -NoProfile -Command "Stop-Process -Name Swyfft.Web, bun -ErrorAction SilentlyContinue; exit 0"; }

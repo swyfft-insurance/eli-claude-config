@@ -32,13 +32,13 @@ approved. A violation on a line outside that diff goes to Eli and is never edite
 
 The governing files, in pass order:
 
-- every `~/.claude/rules/*.md` whose frontmatter `audited-by` names `code-complete`
+- every `~/.claude/rules/*.md` and `~/.claude/step-rules/*.md` whose frontmatter `audited-by` names `code-complete`
 - the repo's root `AGENTS.md`
 - every `.claude/rules/*.md` in the repo except `frontend-*.md`, `powershell.md`, `teamcity.md`
   and `openapi-spec.md`
 
-`audit-files.sh`, beside this file, prints that list. It reads `~/.claude/rules/` and the repo's
-`.claude/rules/` when it runs, so a rule file added to either is audited without editing this skill.
+`audit-files.sh`, beside this file, prints that list. It reads `~/.claude/rules/`, `~/.claude/step-rules/` and
+the repo's `.claude/rules/` when it runs, so a rule file added to any of them is audited without editing this skill.
 
 One pass per file. A file's sections are its `##` headings, derived when the skill runs, never from
 a list written here:

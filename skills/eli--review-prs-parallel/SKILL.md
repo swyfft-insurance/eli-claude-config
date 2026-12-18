@@ -1,6 +1,6 @@
 ---
 name: eli--review-prs-parallel
-description: Review multiple GitHub PRs in parallel using one subagent per PR. Use when the user wants you to review a batch of PRs (e.g., "review all these", "review the open PRs", a pasted list of PR titles/numbers). Enforces the hard caps from `~/.claude/rules/pre-pr-review.md` (time and file caps sized to each PR, 1-level trace, 600 words, stop-early) so subagents don't burn unbounded tokens.
+description: Review multiple GitHub PRs in parallel using one subagent per PR. Use when the user wants you to review a batch of PRs (e.g., "review all these", "review the open PRs", a pasted list of PR titles/numbers). Enforces the hard caps from `~/.claude/step-rules/pre-pr-review.md` (time and file caps sized to each PR, 1-level trace, 600 words, stop-early) so subagents don't burn unbounded tokens.
 ---
 
 # Parallel PR Review
@@ -9,8 +9,8 @@ Fan out one `general-purpose` subagent per PR. Each agent reads its ticket, the 
 
 Authoritative rules — read these first if you haven't already:
 
-- `~/.claude/rules/pr-theirs-review.md` — process, comment types, Review actions table.
-- `~/.claude/rules/pre-pr-review.md` — hard caps and banned phrases for subagent prompts.
+- `~/.claude/step-rules/pr-theirs-review.md` — process, comment types, Review actions table.
+- `~/.claude/step-rules/pre-pr-review.md` — hard caps and banned phrases for subagent prompts.
 
 ## Default search query
 
@@ -132,7 +132,7 @@ PROCESS:
 
 4. For touched files, read base-branch versions via `git show origin/development:...` and form a mental model of the change.
 
-5. Assess only Critical (logic bugs, data loss, security) and Major (broken contracts, missed edges, regression risk) **in the CODE**. NO nits, NO style. Read ~/.claude/rules/review-findings.md, judge every candidate finding by it, and drop any that fails an answer.
+5. Assess only Critical (logic bugs, data loss, security) and Major (broken contracts, missed edges, regression risk) **in the CODE**. NO nits, NO style. Read ~/.claude/step-rules/review-findings.md, judge every candidate finding by it, and drop any that fails an answer.
 
 **Ask of every candidate finding: does the code fail to do what the author was trying to do?**
 
@@ -228,7 +228,7 @@ Each PR's message contains, and contains only:
 2. **Two or three sentences of context**: scope match against the ticket, and the existing review
    state (bot findings, prior approvals, unresolved threads).
 3. **The findings for that PR that survived step 4b**, each drafted as the exact inline comment
-   text you would post, written per `~/.claude/rules/review-findings.md`, with its `file:line`
+   text you would post, written per `~/.claude/step-rules/review-findings.md`, with its `file:line`
    anchor verified against the PR head ref.
 4. **Your recommendation** for that PR: plain approve, approve with inlines, comment-only with inlines, or hold. Pick it by step 4c.
 5. **One closing question** asking what to do with this PR.
@@ -257,7 +257,7 @@ that routinely answers the finding outright, and no amount of code verification 
 substitutes for it. A finding that survives code verification but re-asks a question the body
 answered is still a wasted turn, and it reads to the author as a reviewer who did not read the PR.
 
-**Step two: judge every remaining finding by `~/.claude/rules/review-findings.md`.** Answer all five
+**Step two: judge every remaining finding by `~/.claude/step-rules/review-findings.md`.** Answer all five
 yourself, and never carry a subagent's answer through unchecked.
 
 **Then invoke `/eli--fact-check-writing` on that PR's drafted findings.** One invocation per PR, run

@@ -33,7 +33,7 @@ local time, which is right for an entry about a decision rather than a run.
 
 ## What the row says
 
-The `Entry` text is prose about outcomes, per `~/.claude/rules/plan-mode.md` § "Keep a Progress record
+The `Entry` text is prose about outcomes, per `~/.claude/step-rules/plan-mode.md` § "Keep a Progress record
 in the plan": what completed, what the result was, and any deviation from the plan. Not a restatement
 of the step's title.
 

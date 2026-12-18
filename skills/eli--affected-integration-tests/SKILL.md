@@ -27,4 +27,4 @@ Read only: no edits, builds, test runs or seeds. The repo is `C:\Users\eli.koslo
 
 ## 3. After the agent
 
-Drop the classes a verification skill in the plan already runs (`plan-mode.md` § "Never list a test a verification skill already runs"). The rest join the verification run (`plan-mode.md` § "Build Once, Run Tests in Parallel", `testing-execution.md` § "Select tests by namespace").
+Drop the classes a verification skill in the plan already runs (`plan-mode.md` § "Never list a test a verification skill already runs"). The rest join the verification run (`plan-execution.md` § "Build Once, Run Tests in Parallel", `testing-execution.md` § "Select tests by namespace").

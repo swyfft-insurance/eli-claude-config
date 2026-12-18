@@ -23,6 +23,7 @@ except Exception:  # a broken import must not disable every other rule here
         return None
 
 RULES_DIR = os.path.expanduser("~/.claude/rules")
+STEP_RULES_DIR = os.path.expanduser("~/.claude/step-rules")
 
 REVIEW_AGENT_PROMPT = re.compile(r"/review-pr|references/(reviewer|claim-verifier)\.md")
 
@@ -30,7 +31,7 @@ REVIEW_AGENT_PROMPT = re.compile(r"/review-pr|references/(reviewer|claim-verifie
 def missing_review_caps(prompt):
     """The hard-cap sentences from pre-pr-review.md that a /review-pr agent prompt leaves out."""
     try:
-        with open(os.path.join(RULES_DIR, "pre-pr-review.md"), encoding="utf-8-sig") as f:
+        with open(os.path.join(STEP_RULES_DIR, "pre-pr-review.md"), encoding="utf-8-sig") as f:
             rules = f.read()
     except FileNotFoundError:
         return []
@@ -57,9 +58,9 @@ def agent_cap_rule():
 
 
 def rules_section(file_name, heading):
-    """One ## section of a rules file up to its first ### heading, or "" when the file or the section is missing."""
+    """One ## section of a step-rules file up to its first ### heading, or "" when the file or the section is missing."""
     try:
-        with open(os.path.join(RULES_DIR, file_name), encoding="utf-8-sig") as f:
+        with open(os.path.join(STEP_RULES_DIR, file_name), encoding="utf-8-sig") as f:
             rules = f.read()
     except FileNotFoundError:
         return ""
@@ -521,7 +522,7 @@ def check_pr_create_title(cmd):
     if title is None:
         return (
             "BLOCKED (gh pr create): no --title. The YouTrack automation reads ticket IDs out of "
-            "the PR title, so it has to be explicit. See ~/.claude/rules/pr-creation.md."
+            "the PR title, so it has to be explicit. See ~/.claude/step-rules/pr-creation.md."
         )
 
     body = extract_flag_value(cmd, "--body")
@@ -810,7 +811,7 @@ def main():
                     print(
                         "BLOCKED: Do not bulk-resolve merge conflicts. "
                         "Resolve one file at a time — read the conflict markers, understand both sides, "
-                        "then resolve. See ~/.claude/rules/merge-conflicts.md.",
+                        "then resolve. See ~/.claude/step-rules/merge-conflicts.md.",
                         file=sys.stderr,
                     )
                     sys.exit(2)

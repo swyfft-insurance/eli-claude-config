@@ -23,9 +23,10 @@ This skill exists to get Eli to `/compact` before an auto-compact happens. Every
    - Its Progress section records every step done so far and what is outstanding, with entries made
      through `eli--generate-progress-entry`.
    - Every decision made in chat since the plan was written is in it, in Eli's words.
+   - Its pre-reads and every step's `Reads:` line follow `plan-mode.md` § "Reads: pre-reads for every session, each step's reads at that step".
 
    **With no plan yet,** write or update `resume.md` in the ticket folder. It holds:
-   - the mandatory reads: every rules file, skill and repo doc the work depends on
+   - the reads the next step needs: each step rule, playbook section, skill and repo doc, by name
    - every decision, in Eli's words
    - the open questions
    - what is done and what is outstanding

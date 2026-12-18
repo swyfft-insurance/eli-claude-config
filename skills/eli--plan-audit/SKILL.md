@@ -60,7 +60,8 @@ Eli, because it asks him for something. Say which of the three it is, and nothin
 
 Not from memory, not from the rules loaded at session start.
 
-- `~/.claude/rules/plan-mode.md`, in full.
+- `~/.claude/step-rules/plan-mode.md`, in full.
+- `~/.claude/rules/plan-execution.md`, in full. Its rules produce plan steps.
 - `~/.claude/rules/comments-docs-and-external-writing.md`, in full. A plan is written prose, so that
   file governs every plan. Its lexicon rule reads `~/.claude/rules/swyfft-domain.md`
   § "Swyfft/Insurance Terminology", so read that section too.
@@ -98,7 +99,7 @@ written here. Every rule in a section gets its own row: each bullet, numbered it
 requires, bans or defines something:
 
 ```bash
-grep -n '^##' ~/.claude/rules/plan-mode.md
+grep -n '^##' ~/.claude/step-rules/plan-mode.md
 ```
 
 Then confirm every Part of the file has headings to audit:
@@ -134,7 +135,7 @@ Type-specific playbooks are the minority of what governs a plan. Derive the full
 runtime rather than from any list written here:
 
 ```bash
-ls ~/.claude/rules/*.md
+ls ~/.claude/rules/*.md ~/.claude/step-rules/*.md
 ```
 
 Every file in that output gets a one-line verdict: **applies** or **N/A with the reason**. Then derive
@@ -158,7 +159,7 @@ Add to the same pass:
 A file marked N/A without a reason counts as unaudited, the same as a rule with no verdict.
 
 **Prove every section got a row, mechanically.** After writing the table, run this for each file
-marked applies, and for `plan-mode.md`:
+marked applies, and for `plan-mode.md` and `plan-execution.md`:
 
 ```bash
 grep -E '^##+ ' "<rules file>" | sed -E 's/^##+ //' | while IFS= read -r heading; do
@@ -167,7 +168,7 @@ grep -E '^##+ ' "<rules file>" | sed -E 's/^##+ //' | while IFS= read -r heading
 done
 ```
 
-For `plan-mode.md`, the type file and every `~/.claude/plan-types/` file it names, check that every
+For `plan-mode.md`, `plan-execution.md`, the type file and every `~/.claude/plan-types/` file it names, check that every
 rule has a name and that every name got a row. Run it once per file; frontmatter and code blocks are
 skipped, and indented bullets count:
 

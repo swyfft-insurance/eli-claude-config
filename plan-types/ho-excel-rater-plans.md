@@ -6,11 +6,11 @@
 
 ## Mandatory pre-reads — before authoring an Excel rater plan
 
-Read these before authoring, and list them as the plan's required pre-reads, whatever the ticket seems to touch:
+Read these before authoring, whatever the ticket seems to touch. The plan names each one in the steps that need it:
 
 - **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Services/Premium/Generators/AGENTS.md` (premium generators), `Swyfft.Services/Premium/QuoteInputs/AGENTS.md` (inputs), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel/RaterServices/AGENTS.md` (the rater service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash), `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` (validation tests, diagnosing a failure), `Swyfft.Services.Excel.IntegrationTests/RaterValidation/ElementSweep/AGENTS.md` (the element sweep).
 - **Component docs:** `Swyfft.Services/Common/AGENTS.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Homeowner/AGENTS.md` (HomeownerStateConfig, QuoteDefinitions, seeder overrides, fold-vs-stack), `Swyfft.Services/Elements/AGENTS.md` and `Elements/Homeowner/CLAUDE.md` (elements, constraint codes, generators, factory version fallback), `Swyfft.Services/QuoteFees/AGENTS.md` (fees).
-- **Test regen:** `~/.claude/rules/captured-asserts.md` and the `/eli--prebind-validation` skill.
+- **Test regen:** `~/.claude/step-rules/captured-asserts.md` and the `/eli--prebind-validation` skill.
 
 ## The Homeowner verification surface
 

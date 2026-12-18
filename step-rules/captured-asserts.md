@@ -22,11 +22,11 @@ Regenerate after adding HomeownerStateConfig versions, quote definitions, elemen
 
 ## The meta-test flag adds nothing: one run, then read the diff
 
-A captured assert exists so that someone reads its diff and decides whether the change is expected. That read is the only check, for meta tests as for every other captured assert (`plan-mode.md` § "Captured Asserts: Read Every Changed File"). The `UPDATE_METATEST_EXPECTED_RESULTS` block in `Swyfft.Test.Base.csproj` adds nothing and should be removed. Until it is, it is a mechanical toggle inside the one run, and it never earns an extra build, run, step or check:
+A captured assert exists so that someone reads its diff and decides whether the change is expected. That read is the only check, for meta tests as for every other captured assert (`plan-execution.md` § "Captured Asserts: Read Every Changed File"). The `UPDATE_METATEST_EXPECTED_RESULTS` block in `Swyfft.Test.Base.csproj` adds nothing and should be removed. Until it is, it is a mechanical toggle inside the one run, and it never earns an extra build, run, step or check:
 
 1. Uncomment the block.
 2. Build once.
-3. Launch every suite in one parallel run (`plan-mode.md` § "Build Once, Run Tests in Parallel"). On a Commercial rater ticket that is the Commercial rater validation tests, `/eli--prebind-validation`, and the Commercial meta-test classes `/eli--prebind-validation` doesn't run.
+3. Launch every suite in one parallel run (`plan-execution.md` § "Build Once, Run Tests in Parallel"). On a Commercial rater ticket that is the Commercial rater validation tests, `/eli--prebind-validation`, and the Commercial meta-test classes `/eli--prebind-validation` doesn't run.
 4. Comment the block back out.
 
 - **Never run `DontLeaveMetaTestExpectedResultsConstantlyBeingUpdated`.** `Swyfft.Test.Base.csproj` showing no diff proves the block is commented out.
