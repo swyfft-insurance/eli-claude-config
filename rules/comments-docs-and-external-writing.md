@@ -8,6 +8,12 @@ audited-by: [code-complete]
 
 Every rule here governs durable prose (code comments, docstrings, CLAUDE.md, rule files, in-repo notes) and everything posted (YouTrack comments and RCAs, Slack, PR descriptions). Chat replies, commit messages and plan files follow the prose-quality rules too. A section with a narrower scope says so.
 
+## ⚠️ Never make up a term
+
+Call every thing by the name it already has: its code identifier, its Swyfft term, its rater sheet, cell or named range, or the words of the person who said it. Never invent a word for it, however natural the word sounds. A made-up word names nothing the reader can look up.
+- Wrong: "the fallback picks up the old fee name." Right: "`GetInspectionFeeValueWithLegacyFallback` also reads the `RiskAssessmentFee` quote line."
+- Wrong, renaming a reviewer's point "substitution": "Hadron Commercial doesn't rate with that substitution." Right, in the reviewer's words: "Hadron Commercial doesn't rate a roof with a hurricane-rated covering as `HurricaneWindRated`."
+
 ## ⚠️ Word slop is the cardinal sin
 
 Use the fewest words that keep the full meaning. Delete filler (throat-clearing, hedging, restatement, padding). Never delete meaning, never swap in a vaguer word to save length, and never let concision override another rule in this file.
@@ -82,20 +88,9 @@ Write an intent comment on non-trivial business logic, aimed at the non-technica
 
 ## No Ambiguous References
 
-A reader must never have to guess what a word refers to. Three cases:
+A reader must never have to guess what a word refers to. Two cases:
 - **A pronoun with more than one possible antecedent.** Repeat the noun instead of "it", "this", "that", "they", "those", "which" or "whatever".
 - **"How", "why" or "what" with no object.** Write the object: "how to seed the config", not "how".
-- **Shorthand you made up.** Never rename something someone said, or something the code does, into
-  a label of your own ("the substitution", "the fallback", "the gate"). The reader has only the words
-  in front of them, and a label you invented points at nothing. Say what happens, in the source's own
-  words (Eli's message, the reviewer's comment, the ticket) or by the code identifier.
-
-  **Example.** A reviewer's PR comment said: "The rating side (`GetCommercialRoofAgeAndTypeRiskFactors`)
-  already treats any roof with a hurricane-rated covering as `HurricaneWindRated`."
-  - Wrong reply, which renames that behavior "substitution": "Hadron Commercial doesn't rate with
-    that substitution."
-  - Right reply, in the reviewer's own words: "Hadron Commercial doesn't rate a roof with a
-    hurricane-rated covering as `HurricaneWindRated`."
 
 ## Never name Eli's personal tooling in anything published
 
@@ -111,7 +106,6 @@ Use one exact term for each thing and repeat it every time, even when nothing is
 
 A technical thing keeps its exact technical term, never an everyday word or a label you made up for it:
 - **An everyday verb for a technical action.** Wrong: "hook up the service." Right: "register the service in `UnityHelper.RegisterSwyfftTypes_Internal`."
-- **A made-up label for what code does.** Wrong: "the fallback picks up the old fee name." Right: "`GetInspectionFeeValueWithLegacyFallback` also reads the `RiskAssessmentFee` quote line."
 - **An everyday word for a test artifact.** Wrong: "update the snapshot." Right: "regenerate the captured assert's expected-results file."
 - **An everyday word for an Excel object.** Wrong: "name the Policy Fee line." Right: "add a named range to the Policy Fee cell on the `Rating_Algorithm` sheet."
 
