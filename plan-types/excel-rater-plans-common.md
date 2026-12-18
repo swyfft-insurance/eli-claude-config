@@ -268,6 +268,7 @@ Every rater plan:
 - **`ElementTestValuesSkipVersions`**: values a given factor version cannot rate
 
 - **An option the rater has no factor row for is a production defect, and catching it is the sweep's job.** Fix the element or get the rows into the rater; never narrow the sweep first. If neither fits the ticket, exclude it with a TODO naming the story that will. An existing narrowing may be suppressing exactly this.
+- **Never make a failing validation test pass by narrowing what its sweep rates or by skipping it.**
 
 ## A validation test goes on the shared base, and skips where it doesn't apply
 
@@ -285,7 +286,36 @@ Every rater plan:
 
 ## Diagnosing a validation failure
 
-- **A validation failure is diagnosed from what the run already produced:** the failure message, the TRX log, the leaf's baselines and the saved failure workbook. A new test is a last resort, only for a question those can't answer, and Eli hears why before it is written.
+- **A validation failure is diagnosed from what the run already produced, in this order:**
+  1. **The run's `.junit`.**
+     - **Where:** the repo's `TestResults/`. The console output names the file.
+     - **Contains:**
+       - **Every test's logs,** passing tests included.
+       - **Each failure's message and stack trace.**
+       - **The count of failed iterations,** for a sweep.
+       - **The row that diverged,** with the rater's and the C#'s values.
+       - **Each iteration's `EACH_ELEMENT_OPTION_ADDRESS` line:** its address.
+       - **Each iteration's `EACH_ELEMENT_OPTION_INPUTS` line:** its sweep inputs and element values.
+       - **Each iteration's `EACH_ELEMENT_OPTION_REPICKS` line:** the element choices it re-picked.
+       - **The path of each failure workbook.**
+  2. **The saved failure workbook.**
+     - **Where:** `%TEMP%\Swyfft\CommercialValidationTests\` or `%TEMP%\Swyfft\ByPerilValidationTests\`, at the path the `.junit` names. Read it with `DumpRater`, adding `-IncludeFormulaValues:true` for the computed values and `-sheet:` to read one sheet.
+     - **Contains:**
+       - **The `Input` and `Versions` sheets** as the C# wrote them.
+       - **Every `Rating_Algorithm` row's formula and value** per peril.
+       - **A `Comments` sheet with the C# quote lines,** written when the premium comparison fails: each waterfall row's factor and cumulative rate per peril, and each line's comment.
+     - **An iteration that fails before the comparison,** such as on a setup assert, gets no `Comments` sheet. Its workbook holds an earlier iteration's values, since one workbook serves every iteration of a config.
+  3. **The C# code behind the row that diverged.**
+     - **Where:**
+       - **The premium generator:** `Swyfft.Services/Premium/Generators/`.
+       - **A Commercial quote actor:** `Swyfft.Services/QuoteActors/Commercial/`.
+       - **The Excel rater service:** `Swyfft.Services.Excel/RaterServices/`.
+     - **Contains:** how the C# computed the row the `.junit` names, to read against the rater formula from the workbook.
+- **The local databases are a last resort.**
+  - **The quote's stored quote lines:** `EFQuoteLines.QuoteLinesJson` in the local Core database, found through the iteration's address key from its `EACH_ELEMENT_OPTION_ADDRESS` line.
+  - **The seeded factor rows:** the `EFByPeril*` tables in the local Rating database.
+  - **They are read only when the `.junit` and the failure workbook can't explain the failure.** A failure those can't explain means the test didn't save what diagnosis needs, and the test gets fixed so it does.
+- **Writing a new test to diagnose a failure is a last resort,** only for a question the sources above can't answer, and Eli hears why before it is written.
 
 ## Versioning is mandatory, even with no live policies
 

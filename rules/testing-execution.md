@@ -64,7 +64,7 @@ The hook blocks a command that would cause one of these problems. When it blocks
 
 ### Why a test failed
 
-The report is the `.junit` file in the repo's `TestResults/`, and the console output names it. It holds every test's logs, passing tests included, and each failure's message and stack trace. Read it to see why a test failed. Never rerun a test to find out, and never paper over a failure with `ElementTestValues` overrides or `SkipEachElementOptionTest = true`.
+The report is the `.junit` file in the repo's `TestResults/`, and the console output names it. It holds every test's logs, passing tests included, and each failure's message and stack trace. Read it to see why a test failed. Never rerun a test to find out why it failed.
 
 ### ByPeril Excel validation: never split the whole suite into per-state runs
 
