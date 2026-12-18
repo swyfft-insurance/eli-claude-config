@@ -23,6 +23,7 @@ Every term below is reserved (`comments-docs-and-external-writing.md` § "Swyfft
 - **Hard decline**, **soft decline**, **time-sensitive soft decline**, **referral**: the four decline types, collectively "declines", defined in `Swyfft.Services/RiskSelection/AGENTS.md` § "Decline Type Hierarchy".
 - **ClosedSet**: a strongly-typed enum-like class under `Swyfft.Common/SetDefinitions/` (`StateCode`, `CarrierCode`, `ConstraintCode`), with usage rules in `Swyfft.Common/SetDefinitions/AGENTS.md`. Never the ordinary phrase "closed set" for an exhaustive list.
 - **Release**: the Friday deploy of `beta` to production. Never the Tuesday beta merge, when `beta` is cut from `development`.
+- **Inject into the rater via named range**: the Excel rater service putting a quote's value into a rater cell through that cell's named range, before the rater calculates (`ByPerilHomeownerExcelRaterServiceBase.WorkbookSetters`). Only the validation tests and the Excel audit inject into the rater via named range. Never "set", "fill", "pass", "plug in", "write" or a bare "inject".
 
 Eli works pre-bind (quoting). The quote owns the rating config and the policy inherits it. `Swyfft.Services.PostBind` covers post-bind automation.
 
