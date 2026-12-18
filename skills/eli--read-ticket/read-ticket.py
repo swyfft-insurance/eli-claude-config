@@ -249,7 +249,7 @@ def main():
         "customFields(name,value(name,login,text))",
         "attachments(id,name,mimeType,size,url)",
         "links(direction,linkType(name),issues(idReadable,summary))",
-        "tags(name)",
+        "tags(id,name)",
         "watchers(hasStar,issueWatchers(user(login,name)))",
     ])
     issue = api_get(
@@ -322,6 +322,7 @@ def main():
         "customFields": extract_custom_fields(issue.get("customFields")),
         "fieldHistory": field_history,
         "tags": [t.get("name") for t in (issue.get("tags") or []) if isinstance(t, dict) and t.get("name")],
+        "tagIds": {t.get("name"): t.get("id") for t in (issue.get("tags") or []) if isinstance(t, dict) and t.get("name")},
         "watchers": [
             extract_user(w.get("user"))
             for w in ((issue.get("watchers") or {}).get("issueWatchers") or [])
