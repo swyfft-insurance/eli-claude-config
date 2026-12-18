@@ -6,8 +6,8 @@
 
 ## Mandatory pre-reads — before authoring a Commercial rater plan
 
-- **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash).
-- **Component docs:** `Swyfft.Services/Common/AGENTS.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Commercial/AGENTS.md` (CommercialStateConfig), `Swyfft.Services/Elements/AGENTS.md` (elements, constraint codes, and the Commercial "an element alone doesn't rate" note).
+- **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Services/Premium/Generators/AGENTS.md` (premium generators), `Swyfft.Services/Premium/QuoteInputs/AGENTS.md` (inputs), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel/RaterServices/AGENTS.md` (the rater service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash), `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` (validation tests, diagnosing a failure), `Swyfft.Services.Excel.IntegrationTests/RaterValidation/ElementSweep/AGENTS.md` (the element sweep).
+- **Component docs:** `Swyfft.Services/Common/AGENTS.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Commercial/AGENTS.md` (CommercialStateConfig), `Swyfft.Services/Elements/AGENTS.md` (elements, constraint codes, and the Commercial "an element alone doesn't rate" note), `Swyfft.Services/QuoteActors/AGENTS.md` (Commercial quote actors, copies and renewals).
 
 ## The Commercial verification surface
 
@@ -21,7 +21,7 @@
 
 ## Renewals need a hand-written guard — Commercial has no migration system
 
-- **`Swyfft.Services/QuoteMigrations/` covers only Flood and Homeowner, so every Commercial config crossing is hand-written or nothing.** Renewal is the path that moves a quote onto a newer config: `TryGetQuoteDefinitionForRenewal` picks the newest quote def whose `RenewalOn` is on or before the renewal effective date, and the same pipeline rates the quote immediately with whatever the expiring quote stored. `ICreateDefaultQuote` runs only in the Create actor collections, never in Copy, CopyTo or InitiateRenew, which shallow-copy every rated column, nulls included. No read may assume a column is populated because a create actor defaults it.
+- **Commercial copies and renewals keep the expiring quote's columns, and create defaults don't run on them:** `Swyfft.Services/QuoteActors/AGENTS.md` § "The model".
 
 - **A Commercial plan that changes what a rated input may hold (an option added, removed or renamed, an input rated for the first time, a default changed) states how renewals onto the new config handle the stored value.** Without that, an in-force quote arrives with a value the new config can't rate, or a null. The handling is explicit code scoped to the new configs by name. SW-53711's shape: `UpdateTargetQuoteActor` resets the value to the create default for the configs in `QuoteFactoryHelper.RenewalRoofTypeResetConfigs`. The plan also adds a renewal boundary test following `CommercialRenewalRoofTypeTests`: purchase a quote on the prior config holding the old value, initiate renewal, and assert it lands on the expected config, rates above zero, and holds the expected value.
 
@@ -29,7 +29,7 @@
 
 - **A rated Commercial agent input's value rides a column on `EFCommercialQuote`, not the element model.** The chain is in `Swyfft.Services/Premium/QuoteInputs/AGENTS.md` § "Inputs: quote to rater".
 
-- **Wire the whole chain.** The element-to-patch-request hop matches by name with no compile or runtime check, so an `EFDefaultElement` with no same-named patch-request property is silently dropped and never affects premium.
+- **Wire the whole chain:** `Swyfft.Services/Premium/QuoteInputs/AGENTS.md`, the Commercial bullet.
 - **Default the column on create, scoped by state.** If the premium generator `ThrowIfNull`s the column, every quote through it throws until the column is defaulted on create, renewals and non-opt-in carriers included. Create-actor carrier bases are shared across states (`CreateDefaultEAndSQbeQuoteOptionActorBase` serves FL, LA, NC, NJ, NY, SC and TX), so opt-in is per state: use a `StateCode.Switch` on the E&S create-actor base, not a carrier-base override.
 
 ## Opt-in behavior belongs on a base only the opt-in carriers share
@@ -65,4 +65,4 @@ Read the actual chain of the class you edit. The layers aren't parallel:
 | `Rating_Algorithm`: new fee/tax row | `FeeNames` on the rater service + the Commercial fees | rater service; `Swyfft.Services/QuoteFees/Commercial/CommercialQuoteFees{ST}.cs` |
 | New config version needs different premium logic | Generator + the Commercial premium-generator factory mapping | `Swyfft.Services/Premium/Commercial/` |
 
-- **The audit job and the tests reach `CommercialEAndSExcelRaterService` and its state and carrier subclasses through `CommercialExcelRaterServiceDispatcher`.**
+- **How the audit job and the tests reach the Commercial E&S rater services:** `Swyfft.Services.Excel/RaterServices/AGENTS.md`.

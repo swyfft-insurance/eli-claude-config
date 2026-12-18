@@ -8,7 +8,7 @@
 
 Read these before authoring, and list them as the plan's required pre-reads, whatever the ticket seems to touch:
 
-- **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash).
+- **Excel rater docs:** `Swyfft.Services/Premium/AGENTS.md` (the hub), `Swyfft.Services/Premium/Generators/AGENTS.md` (premium generators), `Swyfft.Services/Premium/QuoteInputs/AGENTS.md` (inputs), `Swyfft.Seeding/ExcelLoaders/AGENTS.md` (seeding), `Swyfft.Services.Excel/AGENTS.md` (rater service, audit service), `Swyfft.Services.Excel/RaterServices/AGENTS.md` (the rater service), `Swyfft.Services.Excel.IntegrationTests/AGENTS.md` (validation tests, reading a crash), `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` (validation tests, diagnosing a failure), `Swyfft.Services.Excel.IntegrationTests/RaterValidation/ElementSweep/AGENTS.md` (the element sweep).
 - **Component docs:** `Swyfft.Services/Common/AGENTS.md` (ByPerilVersionLookup), `Swyfft.Services/Common/Homeowner/AGENTS.md` (HomeownerStateConfig, QuoteDefinitions, seeder overrides, fold-vs-stack), `Swyfft.Services/Elements/AGENTS.md` and `Elements/Homeowner/CLAUDE.md` (elements, constraint codes, generators, factory version fallback), `Swyfft.Services/QuoteFees/AGENTS.md` (fees).
 - **Test regen:** `~/.claude/rules/captured-asserts.md` and the `/eli--prebind-validation` skill.
 

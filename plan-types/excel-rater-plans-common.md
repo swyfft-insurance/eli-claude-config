@@ -12,7 +12,7 @@
 
 - **An edit also goes into the actuaries' undelivered raters for the same product and state.** The rater's SharePoint folder can hold raters the actuaries are still working on and haven't delivered, with `WIP` in the name. Once the edits to the delivered rater pass verification, and before the upload (flow step 5), make the same edits in each undelivered rater. They have no baseline, so dump each with `DumpRater` to find the cells, and Eli approves their edit list before Excel opens.
 
-- **A rater edit moves the rater toward its own live C#, never toward another rater.** Raters have always computed some things in different ways, and a difference between two raters is never a defect on its own. An edit changes only the cells the defect needs. A cell the validation tests already prove matches its own C# stays as it is, even where another rater computes it in a different way.
+- **A rater edit moves the rater toward its own live C#, never toward another rater.** An edit changes only the cells the defect needs. A cell the validation tests already prove matches its own C# stays as it is, even where another rater computes it in a different way.
 
 ### Where the raters live
 
@@ -184,7 +184,7 @@ When we do this: § "Who makes the edit". Each item's sub-bullets:
 
 ## The diff is the requirement
 
-- **`rater-update.md` governs.** The diff is the `ExpectedResults/` baseline diff, regenerated as soon as the raters are placed, with no seeder change or reseed. The `version_history` sheet is the actuaries' intent: a missing row doesn't mean nothing changed, and a row doesn't prove a change is functional.
+- **`rater-update.md` governs.** The diff is the `ExpectedResults/` baseline diff, regenerated as soon as the raters are placed, with no seeder change or reseed. What `version_history` does and doesn't show: `Swyfft.Services/Premium/AGENTS.md` § "Anatomy of a rater".
 
 ## Implement the seeder first
 
@@ -195,11 +195,7 @@ When we do this: § "Who makes the edit". Each item's sub-bullets:
 ## Deprecated and run-off carriers are out of scope (MANDATORY step)
 
 - **A deprecated carrier (`swyfft-domain.md` § "Swyfft/Insurance Terminology") is out of scope unless the ticket names it.** In Homeowner that is ClearBlue, ClearBlue Specialty (CBS) and Topa. In Commercial that is Topa, ClearBlue Specialty and Dorchester. Their tests (same scenarios, same assertions), premium (same factors, same result) and seeders (same rows read and written) stay exactly as before, and their configs are never a test subject. Structure around them may change: a shared class can be refactored, or gain members only in-scope classes call. When an in-scope change would alter what a deprecated carrier runs, refactor so it doesn't reach them, such as a new subclass for the in-scope carriers. That refactor is part of the ticket.
-- **Each deprecated carrier is deprecated by the code or data that closes it, and that can change, so check it before relying on the lists above.**
-  - **Homeowner ClearBlue and ClearBlue Specialty:** `CloseClearBlueRule` hard-declines every create, renewal and purchase on their rating methods outside Local.
-  - **Homeowner Topa:** `CloseTopaRule` hard-declines every create while `IsTopaClosedForNewBusiness` is true, and `appsettings.Production.json` sets it to true.
-  - **Commercial Topa and ClearBlue Specialty:** `BusinessDiscontinuedNoQuoteHardDeclineRule` hard-declines every create once the carrier's date in `DiscontinuedCommercialCarriers` has passed, and `appsettings.Production.json` dates ClearBlue Specialty 7/29/2023 and Topa 10/19/2024.
-  - **Commercial Dorchester:** its only config, `MS.DOR.ByPeril.EAndS.V1`, is parked at 1/1/3000 in `Data/Commercial/QuoteDefinitions.txt`, and production's `AllowedStatesCommercialEAndS` leaves out MS.
+- **Each deprecated carrier is deprecated by the code or data that closes it, and that can change, so check it before relying on the lists above:** `Swyfft.Services/Premium/AGENTS.md` § "Deprecated carriers".
 - **Code that keeps a deprecated carrier's behavior goes in the deprecated carrier's own leaf class, and needn't be DRY.** `swyfft-domain.md` § "Swyfft/Insurance Terminology" defines a deprecated carrier. Each deprecated carrier's leaf class declares its own override, even when another deprecated carrier's leaf class declares the same override. A base class that a deprecated carrier's leaf class shares with the leaf classes of carriers that still write new business never changes to keep a deprecated carrier's behavior.
 
 Every rater plan:
@@ -234,7 +230,7 @@ Every rater plan:
 5. **Implement** what the diff dictates (§ "Implement the seeder first"). **Verify**: run the full validation suite, review the regenerated diff, and confirm C# premium equals Excel premium across every index of every affected leaf, plus the extra suites each playbook lists.
 
 - **Nothing between the versioning check and Implement does the build's or the validation run's job.** Neither the plan nor its audit verifies by hand sheet layouts, seeder offsets, element or constraint-code names, the details of a formula the C# replicates, repository queries, or test-class sweep settings. The build and the step 5 validation run check them.
-- **The versioning check on the baseline diff is the only proof that existing configs don't move.** The validation run proves only that existing configs still rate as the rater does. A rater plan adds no other check for it, such as a SQL comparison of seeded rows.
+- **The versioning check on the baseline diff is the only proof that existing configs don't move.** What a passing validation run proves: `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` § "What is compared". A rater plan adds no other check for it, such as a SQL comparison of seeded rows.
 
 ## Researching rater structure — read the pre-dumped baselines
 
@@ -256,61 +252,27 @@ Every rater plan:
 
 ## Validation runs sample configs — they never sweep every version
 
-- **`ExcelRaterValidationTestBase.GetConfigsForGroup` runs at most five configs per state, carrier and rating-type group (the oldest, a midpoint and the three newest), plus anything a leaf names in `AlwaysIncludedConfigs`.** A change aimed at a mid-chain version names that config explicitly.
+- **Which configs the validation tests rate:** `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` § "What they are". A change aimed at a mid-chain version names that config explicitly.
 
 ## The element sweep is sourced from the generators
 
-- **`EachElementOption_ShouldBeExpected` sweeps each choice-bearing element's `DefaultChoices` from the config's own generators, unless the leaf excludes the element.** The knobs on the shared base:
-
-- **the exclusion list**: elements the generators offer that no rater rates
-- **`ElementTestValues`**: a fixed set replacing an element's dynamic values
-- **`ElementCombinationTestValues`**: elements whose values only make sense together, walked as a mixed-radix group
-- **`ElementTestValuesSkipVersions`**: values a given factor version cannot rate
-
-- **An option the rater has no factor row for is a production defect, and catching it is the sweep's job.** Fix the element or get the rows into the rater; never narrow the sweep first. If neither fits the ticket, exclude it with a TODO naming the story that will. An existing narrowing may be suppressing exactly this.
-- **Never make a failing validation test pass by narrowing what its sweep rates or by skipping it.**
+- **What the sweep rates, and the options it never leaves out:** `Swyfft.Services.Excel.IntegrationTests/RaterValidation/ElementSweep/AGENTS.md`.
 
 ## A validation test goes on the shared base, and skips where it doesn't apply
 
-- **A test of behavior several leaves share goes on their common base class, never on one leaf.** Where the behavior doesn't apply, the test skips with `Assert.SkipUnless` or `Assert.SkipWhen`. Its skip condition calls the production code that decides whether the behavior applies, so a config added later gets the test automatically. Never copy the test into only the leaves it applies to today.
-  - **Example:** `MinimumPremiumSheet_SarHurricaneDeductibleCellsShouldBeWrittenByCSharp` sits on `HomeownerByPerilValidationTestBase`, the base of every Homeowner ByPeril rater test. It skips when `QuoteConstants.IsDedScaledMinPremConfig` is false for the group's newest config. That is the production check for whether a config rates the deductible-scaled minimum premium.
-- **A test of behavior that belongs to one leaf alone stays on that leaf.** When no other state, carrier or config has the behavior, a base test that every other leaf skips adds nothing but skips.
+- **Where a validation test goes, and how it skips:** `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md`, after § "Product-specific tests".
 
 ## Rater logic that singles out counties must be swept
 
-- **When the diff shows the rater treating a small set of counties, or groups of counties, differently from the rest of the state, the sweep rates at least one county from each group.** The plan adds any county the sweep doesn't already rate. Data with a row for every county or zip singles none out and is out of scope.
+- **Counties a rater treats differently:** `Swyfft.Services.Excel.IntegrationTests/RaterValidation/ElementSweep/AGENTS.md`, the Addresses setting. The plan adds any county the sweep doesn't already rate.
 
 ## The sentinel checks prove every cell is written
 
-- **`InputSheet_AllInputCellsShouldBeWrittenByCSharp` fails on any labeled Input cell C# never writes.** `VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp` fails on an unwritten non-V1 version cell and on an Excel default that disagrees with the config's lookup. Neither proves a cell is ever varied.
+- **What the sentinel checks fail on:** `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` § "Sentinels".
 
 ## Diagnosing a validation failure
 
-- **A validation failure is diagnosed from what the run already produced, in this order:**
-  1. **The run's `.junit`.**
-     - **Where:** the repo's `TestResults/`. The console output names the file.
-     - **Contains:**
-       - **Every test's logs,** passing tests included.
-       - **Each failure's message and stack trace.**
-       - **The count of failed iterations,** for a sweep.
-       - **The row that diverged,** with the rater's and the C#'s values.
-       - **Each iteration's `EACH_ELEMENT_OPTION_ADDRESS` line:** its address.
-       - **Each iteration's `EACH_ELEMENT_OPTION_INPUTS` line:** its sweep inputs and element values.
-       - **Each iteration's `EACH_ELEMENT_OPTION_REPICKS` line:** the element choices it re-picked.
-       - **The path of each failure workbook.**
-  2. **The saved failure workbook.**
-     - **Where:** `%TEMP%\Swyfft\CommercialValidationTests\` or `%TEMP%\Swyfft\ByPerilValidationTests\`, at the path the `.junit` names. Read it with `DumpRater`, adding `-IncludeFormulaValues:true` for the computed values and `-sheet:` to read one sheet.
-     - **Contains:**
-       - **The `Input` and `Versions` sheets** as the C# wrote them.
-       - **Every `Rating_Algorithm` row's formula and value** per peril.
-       - **A `Comments` sheet with the C# quote lines,** written when the premium comparison fails: each waterfall row's factor and cumulative rate per peril, and each line's comment.
-     - **An iteration that fails before the comparison,** such as on a setup assert, gets no `Comments` sheet. Its workbook holds an earlier iteration's values, since one workbook serves every iteration of a config.
-  3. **The C# code behind the row that diverged.**
-     - **Where:**
-       - **The premium generator:** `Swyfft.Services/Premium/Generators/`.
-       - **A Commercial quote actor:** `Swyfft.Services/QuoteActors/Commercial/`.
-       - **The Excel rater service:** `Swyfft.Services.Excel/RaterServices/`.
-     - **Contains:** how the C# computed the row the `.junit` names, to read against the rater formula from the workbook.
+- **A validation failure is diagnosed from what the run already produced, in the order `Swyfft.Services.Excel.IntegrationTests/RaterValidation/AGENTS.md` § "On failure" gives.**
 - **The local databases are a last resort.**
   - **The quote's stored quote lines:** `EFQuoteLines.QuoteLinesJson` in the local Core database, found through the iteration's address key from its `EACH_ELEMENT_OPTION_ADDRESS` line.
   - **The seeded factor rows:** the `EFByPeril*` tables in the local Rating database.
@@ -323,8 +285,6 @@ Every rater plan:
 
 ## The premium generator switches the way the rater does
 
-- **The raters switch on the Versions-sheet cell.** A rater's `Rating_Algorithm` looks up each versioned factor by its Versions-sheet cell, which the C# writes from the config's `ByPerilVersionLookup` through `TableNameToExcelCellVersionName`. A `ByPerilVersionLookup` gate in the C# follows the same mechanism. Any other switch is a signal the rater never sees, which could lead the C# and the rater to drift apart.
-  - **Example of what NOT to do: switching on an element.** Having the premium generator run the new calculation only when the quote carries a given element, such as an override only the new configs offer, means rewriting the switch when the next `ByPerilVersionLookup` version arrives with the same element.
-- **Scope a `ByPerilVersionLookup` gate to its own raters.** E&S, Admitted and Commercial typically keep separate `ByPerilVersionLookup` hierarchies, so the same `SwyfftVersion` of a `ByPerilName` rarely means the same thing across them. `ByPerilVersionLookup` itself doesn't keep them apart: it maps each `ByPerilName` to a `SwyfftVersion` with no product line, rating type or carrier, and Homeowner and Commercial share the type.
+- **How a premium generator versions, and scoping a `ByPerilVersionLookup` gate:** `Swyfft.Services/Premium/Generators/AGENTS.md`.
 - **Do the scoping in the premium generator class hierarchy.** The premium generator factories pick a premium generator class by state, rating type and carrier, so a branch in those raters' premium generators, or a `virtual` on the shared base that only they override, reaches only their configs. Configs in another hierarchy never reach a gate scoped this way, so they are no reason to avoid one.
-- **Change the premium generators instead of working around them.** The premium generators are our own code, written in an object-oriented language. Never route rating through a workaround, such as the element switch above, to avoid touching the shared generator (`coding-standards.md` § "SOLID and DRY govern the design").
+- **Change the premium generators instead of working around them.** The premium generators are our own code, written in an object-oriented language. Never route rating through a workaround, such as switching on an element, to avoid touching the shared generator (`coding-standards.md` § "SOLID and DRY govern the design").
