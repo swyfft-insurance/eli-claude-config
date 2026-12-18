@@ -98,7 +98,7 @@ LINK_TYPES = [
     "depends on", "is duplicated by", "parent for",
 ]
 # Tags a batch may add, by name and YouTrack id, so a batch only ever adds an existing tag.
-TAG_IDS = {"technical debt": "6-77"}
+TAG_IDS = {"technical debt": "6-77", "Feature Flag": "6-247"}
 # Scoping fields an action may write, with every permitted value enumerated. The command
 # API takes a free-text query, so an unenumerated value would be a token-injection hole.
 FIELD_VALUES = {
