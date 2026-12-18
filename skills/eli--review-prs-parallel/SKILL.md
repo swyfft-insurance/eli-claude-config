@@ -296,7 +296,7 @@ Present only what survives. If nothing survives for a PR, present that plainly.
 
 ### 4c. Pick the disposition from the surviving findings
 
-A PR with no surviving findings gets a **plain approve**. When another reviewer's unresolved thread raises something verified and agreed with, the approve comes with a `reply` in that thread. It says I'm approving but agree it should be addressed, then gives all five answers from `~/.claude/rules/review-findings.md`. The reply posts before the bodyless `approve`.
+A PR with no surviving findings gets a **plain approve**. When another reviewer's unresolved thread raises something verified and agreed with that the author could still miss, the approve comes with a one-sentence `reply` in that thread saying I agree it needs addressing. A failing check gets no reply, because the author already sees it. The reply posts before the bodyless `approve`.
 
 A PR that meets its goal, whose surviving findings each happen only under rare conditions and do limited harm, gets **approve with inlines**.
 
