@@ -110,7 +110,7 @@ Apply `pr-mine-address-feedback.md` § "The PR description is a snapshot of the 
 
 ### 9. Re-request review
 
-After every thread is answered, ask one y/n naming each reviewer whose comments were addressed. On "y", run `python ~/.claude/scripts/pr-feedback.py rerequest <PR#> <login>` for each.
+After every thread is answered, ask one y/n naming each reviewer whose comments were addressed and whose latest review is not an approval. On "y", run `python ~/.claude/scripts/pr-feedback.py rerequest <PR#> <login>` for each.
 
 ## Claims
 
