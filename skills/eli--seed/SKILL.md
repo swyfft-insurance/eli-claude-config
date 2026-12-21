@@ -50,7 +50,7 @@ pwsh -NoProfile -File "$HOME/.claude/scripts/Run-Seed.ps1" -Mode database -Ticke
 ```
 Timeout: 600000ms (~10 min).
 
-Agents are left out by default. Add `-SyncAgents` to a database seed when an error comes from a test agent not being present (`seeding.md` § "Seeds leave out the agents by default").
+A database seed sets up only the test agents, without the full agency and agent sync. On an empty Core database (a new machine, or Core dropped and recreated), add `-SyncAgents` once to run the full sync (`seeding.md` § "Seeds set up only the test agents").
 
 ## Step 4: Verify
 
