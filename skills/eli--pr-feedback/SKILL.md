@@ -65,7 +65,7 @@ Each message contains, and contains only:
 2. **The commented lines** (inline threads only), verbatim, in a code block.
 3. **The comment's tldr:** what the reviewer says or asks, in one or two sentences, plus one line for each other reply on the thread.
 4. **Strongest case for the comment** (actionable only): one sentence stating the concern at full strength, as if you agreed with it.
-5. **Verdict:** the step 3 answer in one or two sentences, with evidence. A not-actionable verdict names the answer that failed. When the reviewer's mechanism holds, the same sentence concedes that it holds in theory and turns on "but": "Not actionable: the mechanism holds in theory, but it fails <answer>." Never write a bare "the mechanism holds", which reads as conceding the finding.
+5. **Verdict:** the step 3 answer in one or two sentences, with evidence. A not-actionable verdict names the answer that failed. When the reviewer's mechanism holds, the same sentence concedes that it holds in theory and turns on "but": "Not actionable: the mechanism holds in theory, but it fails <answer>." Never write a bare "the mechanism holds", which reads as conceding the finding. The mechanism holds only when the code does what the reviewer says and would cause the problem if the scenario came up, so the comment fails only Likelihood or Scope. When the code doesn't do what the reviewer says, the comment fails Problem or Proof, and the verdict concedes nothing.
 6. **Options** (actionable only): a lettered list of genuinely plausible choices, each saying what it changes.
 7. **Recommendation** (actionable only): your pick and a one-sentence reason.
 8. **The reply:** the exact text to post, for the recommended option, or otherwise the only reply (step 5).
