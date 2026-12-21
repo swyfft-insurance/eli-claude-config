@@ -73,7 +73,7 @@ Never attach a clause with an em-dash or a spaced hyphen. End the sentence, or u
 
 ## The reason for a change is the one already recorded
 
-Give the reason already recorded for a change: Eli's ruling in the plan, in his words, or the defect the work found. Never rebuild a reason from the code, the docs or a template, and never invent one to fill a template's slot. A ticket we filed records the reason. It is never cited as the reason.
+Give the reason already recorded for a change: Eli's ruling in the plan, in his words, or the defect the work found. Never rebuild a reason from the code, the docs or a template, and never invent one to fill a template's slot. A ticket we wrote ourselves is never cited as the reason, unless we wrote it at the request of someone else, such as the business, the actuaries or Ehren, and with their guidance.
 
 ## One sentence, one subject, one moment
 
