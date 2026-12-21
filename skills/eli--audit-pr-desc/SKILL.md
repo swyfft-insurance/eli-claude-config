@@ -26,7 +26,7 @@ An `### After review` bullet, and any sentence it strikes and replaces, is audit
 
 Record one row per `##` heading of the two rule files in `artifacts/pr/body-audit.md`, with a verdict: Satisfied (naming the sentence that earns it), N/A (with the reason), or Violated (fixed, then re-recorded). Derive the headings when the skill runs:
 
-    grep -n '^## ' ~/.claude/step-rules/pr-creation.md ~/.claude/rules/comments-docs-and-external-writing.md
+    Select-String -Path "$HOME/.claude/step-rules/pr-creation.md", "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" }
 
 The row for `pr-creation.md` § "Writing the PR description" walks every sentence of the description, one by one. Add rows for the word count before Verification (counted, written in the row), the title, and the template's sections (Reminders deleted).
 

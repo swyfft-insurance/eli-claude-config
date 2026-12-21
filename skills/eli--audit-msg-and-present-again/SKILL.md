@@ -29,7 +29,7 @@ When the message carries a draft that has its own row in `~/.claude/rules/auditi
 
 The rows are the `##` headings of those files, derived when the skill runs:
 
-    grep -n '^## ' ~/.claude/rules/core-behavior.md ~/.claude/rules/talking-to-eli.md ~/.claude/rules/comments-docs-and-external-writing.md
+    Select-String -Path "$HOME/.claude/rules/core-behavior.md", "$HOME/.claude/rules/talking-to-eli.md", "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" }
 
 plus the headings of any topical file added. Every heading gets a verdict: **Satisfied** with the sentence that earns it, **N/A** with the reason, or **Violated** with the fix applied. The table goes in `msg-audit.md` in the session scratchpad and is never shown to Eli.
 

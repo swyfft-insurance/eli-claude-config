@@ -80,6 +80,7 @@ def strip_exempt_regions(text):
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
     text = re.sub(r"^\s*>.*$", " ", text, flags=re.MULTILINE)
     text = re.sub(r"`[^`\n]*`", " ", text)
+    text = re.sub(r"\[[^\]\n]*\]\([^)\n]*\)", " ", text)
     return re.sub(r"https?://\S+", " ", text)
 
 
