@@ -177,8 +177,8 @@ When we do this: § "Who makes the edit". Each item's sub-bullets:
 
 ## Running the Excel dump tasks — pointer
 
-- **The tasks live in `Swyfft.Console/Tasks/Excel/` and use NPOI:** `DumpRaterTask.cs` (sheets to JSON, every sheet by default, `-sheet` narrows to one, formula cells emit only formula text unless `-IncludeFormulaValues:true`), `ReadExcelTask.cs` and `ReadNamedRangesTask.cs`. Each file's `/// Usage:` header carries its exact `-t:...` invocation; read it. Build once (`testing-execution.md` § "Building and running tests") and run `Swyfft.Console/bin/<Debug|Release>/net10.0/Swyfft.Console.exe`.
-- **Comparing two rater files is a `DumpRater` job.** Dump both and diff the dumps. The validation tests and their baselines are for implementing a rater, not for comparing two files.
+- **The dump tasks, how to run them, and comparing two raters with them:** `Swyfft.Console/Tasks/Excel/RaterReading/AGENTS.md` § "Reading rater files".
+- **The validation tests and their baselines are for implementing a rater, not for comparing two files.**
 
 ## A rater plan's AC
 
