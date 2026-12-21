@@ -109,7 +109,7 @@ Apply `pr-mine-address-feedback.md` § "The PR description is a snapshot of the 
 
 ### 9. Re-request review
 
-After every thread is answered, re-request review from each reviewer whose comments were addressed and who hasn't approved the PR: `gh pr edit <PR#> --add-reviewer <login>`. It is a gated write, asked as one y/n.
+After every thread is answered, ask one y/n naming each reviewer whose comments were addressed. On "y", run `python ~/.claude/scripts/pr-feedback.py rerequest <PR#> <login>` for each.
 
 ## Claims
 

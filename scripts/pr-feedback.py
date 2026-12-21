@@ -6,6 +6,7 @@ Subcommands:
     reply <PR#> <comment-id> <body>   Reply to a review comment
     resolve <thread-id>               Resolve a review thread
     edit <comment-id> <body>          Replace the body of a review comment you posted
+    rerequest <PR#> <login>           Re-request a review, refusing a reviewer whose latest review is an approval
 
 Uses `gh` CLI for GitHub API calls. Must be on PATH.
 """
@@ -218,9 +219,23 @@ def review_reply(pr_number, body):
     }))
 
 
+def rerequest(pr_number, login):
+    """Re-request a review. Refuses a reviewer whose latest review is an approval, which a re-request clears."""
+    reviews = gh("pr", "view", str(pr_number), "--repo", f"{OWNER}/{REPO}", "--json", "latestReviews")
+    latest = next(
+        (r for r in reviews.get("latestReviews", []) if (r.get("author") or {}).get("login") == login), None)
+    if latest and latest.get("state") == "APPROVED":
+        sys.exit(f"BLOCKED: {login}'s latest review is APPROVED ({latest.get('submittedAt')}). "
+                 "A re-request clears the approval.")
+    gh("api", "-X", "POST", f"repos/{OWNER}/{REPO}/pulls/{pr_number}/requested_reviewers",
+       "-f", f"reviewers[]={login}")
+    print(json.dumps({"success": True, "prNumber": pr_number, "reviewer": login,
+                      "latestReview": latest.get("state") if latest else None}))
+
+
 def main():
     if len(sys.argv) < 2:
-        print("Usage: pr-feedback.py <fetch|reply|resolve|review-reply|edit> [args...]", file=sys.stderr)
+        print("Usage: pr-feedback.py <fetch|reply|resolve|review-reply|edit|rerequest> [args...]", file=sys.stderr)
         sys.exit(1)
 
     cmd = sys.argv[1]
@@ -254,6 +269,12 @@ def main():
             print("Usage: pr-feedback.py edit <comment-id> <body>", file=sys.stderr)
             sys.exit(1)
         edit(sys.argv[2], sys.argv[3])
+
+    elif cmd == "rerequest":
+        if len(sys.argv) != 4:
+            print("Usage: pr-feedback.py rerequest <PR#> <login>", file=sys.stderr)
+            sys.exit(1)
+        rerequest(int(sys.argv[2]), sys.argv[3])
 
     else:
         print(f"Unknown command: {cmd}", file=sys.stderr)
