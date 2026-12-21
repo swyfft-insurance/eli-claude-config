@@ -37,7 +37,6 @@ Everything below governs `swyfft_web`. `~/.claude` is Eli's own config repo, mai
     - resolving merge conflicts on another branch
     - reading or building someone else's branch for a review
   - **Not for:**
-    - editing raters or running the Excel tests. The raters and zips in a lane's `Data/` folder are the main checkout's files, from whatever branch it's on.
     - seeding. Every checkout uses the same local database.
     - running the site in two checkouts at once. Both use port 5001.
 - Before any `gh stack` command, read the stacked-PR docs linked in `pr-creation.md`.
