@@ -22,6 +22,7 @@ Everything below governs `swyfft_web`. `~/.claude` is Eli's own config repo, mai
 - Merge commits: ONLY conflict resolution. Never mix in fixes or PR feedback, and never `git add -A` after a merge.
 - "Commit minus X" means don't stage X. Never `git checkout --` those files.
 - No `/logical-commits` unless asked.
+- A commit that changes `Seed-Database-Local.ps1` or `Seed-Elements-Local.ps1` needs Eli to stage those files. `~/.claude/settings.json` denies every command that names either script, `git add` included, so seeds run only through `/eli--seed`. Stage the rest, tell Eli which script to stage, and commit once he has.
 
 ## Diff a branch as one piece
 
