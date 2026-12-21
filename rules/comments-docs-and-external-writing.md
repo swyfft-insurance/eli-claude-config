@@ -71,6 +71,10 @@ Never attach a clause with an em-dash or a spaced hyphen. End the sentence, or u
 
 "Because", "so", "therefore", "since", "which is why", "hence" and "that's why" each assert causation. Write one only when the causation itself is verified. Otherwise the facts stand as separate sentences.
 
+## The reason for a change is the one already recorded
+
+Give the reason already recorded for a change: Eli's ruling in the plan, in his words, or the defect the work found. Never rebuild a reason from the code, the docs or a template, and never invent one to fill a template's slot. A ticket we filed records the reason. It is never cited as the reason.
+
 ## One sentence, one subject, one moment
 
 Never join clauses with "and", "while" or "as" when they have different subjects or happen at different times. A sequence of events gets one sentence per event, in order.

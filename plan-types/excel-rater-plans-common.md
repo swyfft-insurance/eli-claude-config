@@ -111,10 +111,10 @@ Recorded:
 - **The actuaries build their next delivery from their SharePoint copy.** A message keeps their picture of their rater accurate and gives Blake and Ehren what they need to judge rate impact and versioning.
 - **The actuaries own the rating algorithm.** Tell them what changed in how it behaves, and why, in rating terms. Sheet and cell addresses are locators, not the substance.
 - **Write "the rater" or "our raters",** never "your rater" or "your formulas".
-- **Lead with what required the change:** the ticket's requirement, quoted, or the defect or live C# the rater had to match. Present the edit as following from it ("To meet the SW-XXXXX requirement, the rater now …"), never as Eli's own action ("I changed …").
+- **Lead with what required the change:** the reason recorded for the edit (`comments-docs-and-external-writing.md` § "The reason for a change is the one already recorded"). Present the edit as following from it, never as Eli's own action ("I changed …").
 - **Every message carries** the product line and the rater file, linked to its SharePoint copy, and the ticket link.
 - **A message about an edit we made says where the edit is, as it happened.** Flow step 5 overwrites the rater's SharePoint file in place, so the message says so ("The SharePoint copy linked above now has this edit."). It says the rater was uploaded as a new version only when the edit went into a new file with a new date in its name, and it links that file.
-- **One numbered item per fix or ask, with the labeled sub-bullets its kind lists below, in that order.**
+- **One numbered item per fix or ask, with the labeled sub-bullets its kind lists below, in that order.** Each item's kind follows from its recorded reason, so one message can hold items of different kinds.
 
 ### We moved the rater to match live C#
 
@@ -138,6 +138,13 @@ For a newly delivered rater with a problem. These fixes are not optional, and ea
 - **As delivered:** what the delivered rater did, in rating terms. Only the behavior.
 - **Why it had to change:** what that behavior would have done, and the rule it breaks: whose existing premium would have moved, and how, which a rater can never do (`Swyfft.Services/Premium/AGENTS.md` § "No re-rating live business"), or what it couldn't rate. In the past counterfactual (`comments-docs-and-external-writing.md` § "The tense map").
 - **Fix:** what the rater does now, precisely enough to find. For a rater that would have moved existing premiums, this includes that existing quotes and policies rate exactly as before the delivery.
+
+### We gave the rater a cell for a value our C# injects
+
+For a value the rater doesn't own, such as a fee our fee code charges, which the Excel audit and the validation tests inject into the rater via a named range. Each item's sub-bullets:
+- **Cell:** the cell that takes the value, its named range, and any formula changed so the value reaches the totals.
+- **Value:** what our C# injects there, and why that value comes from our C# and not the rater.
+- **Premium impact:** none, because how the rater rates doesn't change.
 
 ### We hand them a decision, instead of making the edit ourselves
 
