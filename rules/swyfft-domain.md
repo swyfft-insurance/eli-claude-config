@@ -42,6 +42,12 @@ The Excel audit (`ByPerilHomeownerExcelQuoteAuditService`, `CommercialExcelQuote
 ## The Excel audit checks premium, not fees
 The Excel audit exists to catch a premium charged wrong. Fees come from the QuoteFees system, not the rater (`Swyfft.Services/QuoteFees/AGENTS.md` § "Fees in the rater").
 
+Some context: the raters historically calculated their own fees, mostly static, with some occasional more complex tables and lookups. On the developer and C# Swyfft web app side, though, the raters are mainly the requirements doc for premiums. Fee logic is controlled in the C#, and the premium doesn't depend on the fees, apart from the Commercial E&S target premium, which subtracts the rater's own policy fee from the target.
+
+Getting every rater to calculate its fees properly, or dropping the raters' Fees tab entirely, would be a sizeable amount of work that wouldn't really add value, especially given that getting the raters to agree with fee changes is just bookkeeping for the existing test and audit infrastructure. Additionally, many of the fee changes Eli is asked to make come straight from Product rather than the actuary team.
+
+For those reasons, when a fee is added or its logic changes, Eli has been injecting what the C# calculated as the minimal change. The injected fees keep the Excel tests and audits in agreement, so they can focus on real premium mismatches between the rater and the C#.
+
 ## Generator and Lookup vs Config Versions
 Config, element generator and `ByPerilVersionLookup` versions are independent numbering schemes in Homeowner and Commercial. A new element generator takes the next number after the newest generator for its state, carrier and rating type (in `HomeownerDefaultElementGeneratorFactory.cs` or `UnityHelper_CommercialDefaultElements.cs`), never the version of the config it serves. The config appears only in that factory mapping. A new `ByPerilVersionLookup` carrier class starts at V1 (`Swyfft.Services/Common/AGENTS.md`).
 
