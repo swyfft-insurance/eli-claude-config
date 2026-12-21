@@ -49,7 +49,7 @@ When a test fails because its create landed on a newer config than the one it wa
 
 ## Investigation & TDD
 - A root cause is a hypothesis, labeled as one, until a test reproduces it.
-- Before planning a test, research the infrastructure: the base classes the target project declares (`grep "public abstract class .*Base"` over it, not a default to `UnitTestBase`/`IntegrationTestBase`), its setup patterns, and the available test data and addresses.
+- Before planning a test, research the infrastructure: the base classes the target project declares (a Grep for `public abstract class .*Base` over it, not a default to `UnitTestBase`/`IntegrationTestBase`), its setup patterns, and the available test data and addresses.
 - Build the scenario from the failing environment's real data (DB queries, logs), not synthetic values.
 - Prefer `[Theory]` with `[MemberData]` over `[Fact]` for several scenarios of one behavior.
 - Theory parameters follow `Swyfft.Common/SetDefinitions/AGENTS.md` § "Type method parameters as ClosedSets, not strings". Theory data over every member of a ClosedSet comes from `GetAllValues().ToTheoryData()`.

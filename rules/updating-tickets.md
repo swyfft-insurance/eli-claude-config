@@ -19,10 +19,10 @@ A stage is single-use and records per-action results even on partial failure. To
 
 - The type field is `IssueType`. Values: Feature, Bug, Support, Epic, Inquiry. There is no "Task".
 - To close a ticket as not applicable or won't fix, set Stage to Done, then Deployed To to NA. Moving to Done auto-sets Deployed To to Production. The MCP `update_issue` rejects NA, so use the command API:
-  ```
-  YOUTRACK_TOKEN=$(powershell -NoProfile -Command "[System.Environment]::GetEnvironmentVariable('YOUTRACK_API_TOKEN', 'User')")
-  curl -s -X POST -H "Authorization: Bearer $YOUTRACK_TOKEN" -H "Content-Type: application/json" \
-    -d '{"query":"Deployed To NA","issues":[{"idReadable":"SW-XXXXX"}]}' \
+  ```powershell
+  $token = [System.Environment]::GetEnvironmentVariable('YOUTRACK_API_TOKEN', 'User')
+  curl.exe -s -X POST -H "Authorization: Bearer $token" -H "Content-Type: application/json" `
+    -d '{"query":"Deployed To NA","issues":[{"idReadable":"SW-XXXXX"}]}' `
     "https://swyfft.myjetbrains.com/youtrack/api/commands"
   ```
   HTTP 200 with an empty `{}` is success. The ticket then reads `Deployed To: None`, which is NA. A failure would read `Production`. On `None`, don't re-run the command or report a failure.

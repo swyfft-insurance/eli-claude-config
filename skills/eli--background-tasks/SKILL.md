@@ -15,13 +15,13 @@ No arguments required. Just invoke the skill.
 
 ### 1. Run the script (default — most recent session per CWD)
 
-```bash
+```powershell
 pwsh -NoProfile -File "$HOME/.claude/scripts/List-BackgroundTasks.ps1"
 ```
 
 ### 2. If the user asks for all sessions or a specific session
 
-```bash
+```powershell
 # All sessions across all CWDs:
 pwsh -NoProfile -File "$HOME/.claude/scripts/List-BackgroundTasks.ps1" -All
 

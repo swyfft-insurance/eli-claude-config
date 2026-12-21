@@ -55,9 +55,9 @@ that allows it. A sentence or value whose row is missing either is deleted.
 One row per bullet and `##` heading of `writing-tickets.md`, and one row per `##` heading of
 `comments-docs-and-external-writing.md`, derived when the skill runs:
 
-```bash
-grep -nE '^(## |- )' ~/.claude/step-rules/writing-tickets.md
-grep -n '^## ' ~/.claude/rules/comments-docs-and-external-writing.md
+```powershell
+Select-String -Path "$HOME/.claude/step-rules/writing-tickets.md" -Pattern '^(## |- )' | ForEach-Object { "$($_.LineNumber):$($_.Line)" }
+Select-String -Path "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber):$($_.Line)" }
 ```
 
 | Verdict | Means |

@@ -91,8 +91,10 @@ BUILD_AND_TEST_REQUIREMENTS = [
      "A test run checks line length and builds first, in the same command, joined with &&."),
     (_RUN + r"(?!" + _ARGS + r">\s*\"?[^\"\n]*artifacts/tests/)", None,
      "Every test run saves its output to the ticket's artifacts/tests/."),
-    (_RUN + r"[\s\S]*" + _RUN, r"eng/ci\.cs\s+--target=DryRun\s*\|\|\s*exit\s+1\b",
-     "Several runs in one command go after dotnet eng/ci.cs --target=DryRun || exit 1."),
+    (_RUN + r"[\s\S]*" + _RUN,
+     r"eng/ci\.cs\s+--target=DryRun\s*\r?\n\s*if\s*\(\s*\$LASTEXITCODE\s+-ne\s+0\s*\)\s*\{\s*exit\s+1\s*\}",
+     "Several runs in one command go after dotnet eng/ci.cs --target=DryRun, "
+     "then if ($LASTEXITCODE -ne 0) { exit 1 } on the next line."),
     (r"(?s)(?=.*" + _RUN + r".*" + _RUN + r").*" + _RUN + r"(?!\s+--no-build\b)", None,
      "Every run in a parallel command is dotnet eng/ci.cs --no-build."),
     (r"TestGroup=PreBindResidentialValidationTests",
@@ -107,7 +109,7 @@ BUILD_AND_TEST_REQUIREMENTS = [
     (r"ReportStaleOverridesForLiveConfigs", _is_set("QUOTE_DEF_OVERRIDE_AUDIT"),
      "The override audit sets QUOTE_DEF_OVERRIDE_AUDIT=true: /eli--quote-def-override-audit."),
     (r"--suite=(?:WebUi|Claims\.WebUi|Critical\.(?:Commercial|Flood|Generic|Homeowner))\b",
-     r"(?s)(?=.*trap\s+stop_site\s+EXIT)(?=.*--suite=(?:WebUi|Claims\.WebUi|Critical)\b[^\n]*--filter=)",
+     r"(?s)(?=.*finally\s*\{\s*Stop-Site\s*\})(?=.*--suite=(?:WebUi|Claims\.WebUi|Critical)\b[^\n]*--filter=)",
      "A UI test run has a --filter and always stops the site: /eli--run-ui-acceptance-tests-local."),
 ]
 
@@ -501,27 +503,6 @@ def main():
     if tool_name in ("Bash", "PowerShell"):
         cmd = tool_input.get("command", "")
 
-        # BLOCK: PowerShell here-strings (@'...'@ / @"..."@) in a Bash command. Bash does not
-        # parse them, so the @ delimiters land inside the payload. This has silently corrupted
-        # git commit messages more than once.
-        # The opening delimiter alone is the block signal: `@'` ending a line is never valid Bash,
-        # so how the text closes is irrelevant. Requiring a matching close let a command through
-        # whenever anything followed the closing delimiter (`'@ 2>&1 | tail -20`).
-        if tool_name == "Bash":
-            if re.search(r"@['\"]\s*$", cmd, re.M):
-                print(
-                    "BLOCKED: PowerShell here-string syntax (@'...'@) in a Bash command. Bash does "
-                    "not parse it, so the @ delimiters end up inside your text — this has corrupted "
-                    "commit messages before.\n\n"
-                    "For a multi-line git commit message, write the message to a file first:\n"
-                    "  git commit -F <path-to-message-file>\n\n"
-                    "For other multi-line text in Bash, use a real heredoc:\n"
-                    "  cat <<'EOF' > file\n  ...\n  EOF\n\n"
-                    "Or run the command with the PowerShell tool, where @'...'@ is valid.",
-                    file=sys.stderr,
-                )
-                sys.exit(2)
-
         # BLOCK: a build or test command without what that kind of command needs (BUILD_AND_TEST_REQUIREMENTS).
         broken_requirement = missing_build_or_test_requirement(cmd)
         if broken_requirement:
@@ -631,7 +612,7 @@ def main():
             print(
                 "BLOCKED: this SKILL.md text contains '$0', which the skill loader replaces with the skill's "
                 "arguments. Put the shell code that uses it in a script beside the SKILL.md "
-                "(eli--plan-audit/part-guard.sh, eli--code-complete-audit/section-guard.sh) and call the script.",
+                "(eli--plan-audit/part-guard.ps1, eli--code-complete-audit/section-guard.ps1) and call the script.",
                 file=sys.stderr,
             )
             sys.exit(2)
@@ -650,12 +631,6 @@ def check_bash_warnings(cmd):
         warnings.append(
             "REMINDER: git checkout -- destroys uncommitted changes. "
             "If this is a 'commit minus X' situation, use git reset HEAD <file> to unstage instead."
-        )
-
-    if re.search(r"\bprintenv\b", cmd):
-        warnings.append(
-            "REMINDER: printenv silently truncates values containing '='. "
-            "Use: powershell -NoProfile -Command \"[System.Environment]::GetEnvironmentVariable('VAR_NAME', 'User')\""
         )
 
     if re.search(r"git\s+add\s+(-A|--all|\.)\b", cmd):

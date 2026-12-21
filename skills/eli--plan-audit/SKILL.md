@@ -38,8 +38,8 @@ part of the audit. Resolve it deterministically, and resolve it before any later
    type from the ticket, the file paths, or what the work looks like.
 2. **Derive the valid types from `~/.claude/plan-types/` at runtime.** Never a list written here or recalled:
 
-   ```bash
-   grep -h '^# Plan type: ' ~/.claude/plan-types/*.md | sed 's/^# Plan type: //'
+   ```powershell
+   Select-String -Path "$HOME/.claude/plan-types/*.md" -Pattern '^# Plan type: ' | ForEach-Object { $_.Line -replace '^# Plan type: ', '' }
    ```
 
 3. **Match the declared type against that output exactly.** Then read that type's file in
@@ -98,19 +98,17 @@ The sections are the file's `##` and `###` headings, derived when the skill runs
 written here. Every rule in a section gets its own row: each bullet, numbered item or sentence that
 requires, bans or defines something:
 
-```bash
-grep -n '^##' ~/.claude/step-rules/plan-mode.md
+```powershell
+Select-String -Path "$HOME/.claude/step-rules/plan-mode.md" -Pattern '^##' | ForEach-Object { "$($_.LineNumber):$($_.Line)" }
 ```
 
 Then confirm every Part of the file has headings to audit:
 
-```bash
-bash ~/.claude/skills/eli--plan-audit/part-guard.sh
+```powershell
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/part-guard.ps1"
 ```
 
-Shell code that reads awk's whole-record field lives in a script beside this file: the skill loader replaces a dollar sign followed by 0 in SKILL.md with the arguments.
-
-Any output fails the audit: that Part has lost its `##` headings, and the grep above skips every rule
+Any output fails the audit: that Part has lost its `##` headings, and the search above skips every rule
 in it. Walk the Part by hand, a row per rule, and tell Eli its headings need restoring.
 
 Every heading gets a row whether or not the plan mentions it. The table is written to
@@ -134,12 +132,12 @@ never itself an N/A: silence is what the audit exists to catch.
 Type-specific playbooks are the minority of what governs a plan. Derive the full candidate set at
 runtime rather than from any list written here:
 
-```bash
-ls ~/.claude/rules/*.md ~/.claude/step-rules/*.md
+```powershell
+Get-ChildItem "$HOME/.claude/rules/*.md", "$HOME/.claude/step-rules/*.md" | ForEach-Object FullName
 ```
 
 Every file in that output gets a one-line verdict: **applies** or **N/A with the reason**. Then derive
-each applying file's rows the same way, `grep -n '^##' <file>`, and give every row a verdict in the same table, exactly as in 2a. The files Step 1 names are already in this set
+each applying file's rows the same way, `Select-String -Path <file> -Pattern '^##'`, and give every row a verdict in the same table, exactly as in 2a. The files Step 1 names are already in this set
 and always apply.
 
 The plan's type file, and every `~/.claude/plan-types/` file it names, gets a row per rule, as in 2a:
@@ -147,7 +145,7 @@ every bullet or numbered item, labeled with its bold name. A type file's banned 
 against the whole plan, not only the steps they sit under.
 
 A file marked applies that yields no `##` headings fails the audit: its format no longer matches the
-greps here.
+searches here.
 
 Add to the same pass:
 
@@ -161,25 +159,16 @@ A file marked N/A without a reason counts as unaudited, the same as a rule with 
 **Prove every section got a row, mechanically.** After writing the table, run this for each file
 marked applies, and for `plan-mode.md` and `plan-execution.md`:
 
-```bash
-grep -E '^##+ ' "<rules file>" | sed -E 's/^##+ //' | while IFS= read -r heading; do
-  grep -qF -- "$heading" ~/.claude/tickets/<ticket-folder>/artifacts/plan-audit.md \
-    || echo "MISSING: <rules file> :: $heading"
-done
+```powershell
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/heading-guard.ps1" <ticket-folder> "<rules file>"
 ```
 
 For `plan-mode.md`, `plan-execution.md`, the type file and every `~/.claude/plan-types/` file it names, check that every
 rule has a name and that every name got a row. Run it once per file; frontmatter and code blocks are
 skipped, and indented bullets count:
 
-```bash
-f=<file>
-body() { awk 'NR==1&&/^---/{fm=1;next} fm{if(/^---/)fm=0;next} /^ *```/{c=!c;next} !c' "$f"; }
-body | grep -E '^ *(- |[0-9]+\. )' | grep -vE '^ *(- |[0-9]+\. )\*\*' | sed "s|^|UNNAMED: $f :: |"
-body | grep -oE '^ *(- |[0-9]+\. )\*\*[^*]+\*\*' | sed -E 's/^ *(- |[0-9]+\. )\*\*//; s/\*\*$//' | while IFS= read -r name; do
-  grep -F -- "$(basename "$f")" ~/.claude/tickets/<ticket-folder>/artifacts/plan-audit.md | grep -qF -- ":: $name" \
-    || echo "MISSING: $f :: $name"
-done
+```powershell
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/rule-name-guard.ps1" <ticket-folder> "<file>"
 ```
 
 An `UNNAMED` line fails the audit: the rule gets a bold name in its file, with Eli's approval

@@ -10,7 +10,7 @@ Behavioral rules live in two folders. `~/.claude/rules/` holds the ones every se
 | Talking to Eli | `rules/talking-to-eli.md` | composing any response |
 | Auditing | `rules/auditing.md` | showing Eli any draft, or posting one |
 | Git Safety | `rules/git-safety.md` | any git push, commit, branch, merge, or rebase |
-| Windows / Tooling | `rules/windows-tooling.md` | using printenv, or pwsh with Unix paths |
+| Windows / Tooling | `rules/windows-tooling.md` | piping a background command, or pwsh with Unix paths |
 | Coding Standards | `rules/coding-standards.md` | writing or modifying any C# |
 | Refactoring Strategy | `rules/refactoring.md` | changing a type, signature, member name, or access modifier |
 | Comments, Docs & External Writing | `rules/comments-docs-and-external-writing.md` | writing comments, docs, RCAs, Slack/YouTrack, PR descriptions, or any persisted/external prose |

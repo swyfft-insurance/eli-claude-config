@@ -11,7 +11,7 @@ rows he names.
 
 ## Run
 
-```bash
+```powershell
 pwsh -NoProfile -File "$HOME/.claude/skills/eli--ticket-folders-overview/Get-TicketFolders.ps1"
 ```
 

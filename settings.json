@@ -129,6 +129,7 @@
       "Bash(pwsh -NoProfile -File \"$HOME/.claude/scripts/:*)"
     ],
     "deny": [
+      "Bash",
       "mcp__solarwinds__*",
       "Bash(*api.na-01.cloud.solarwinds.com*)",
       "PowerShell(*api.na-01.cloud.solarwinds.com*)",
@@ -220,7 +221,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell|Agent|AskUserQuestion|Write|Edit",
+        "matcher": "PowerShell|Agent|AskUserQuestion|Write|Edit",
         "hooks": [
           {
             "type": "command",

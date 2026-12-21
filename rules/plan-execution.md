@@ -17,11 +17,11 @@ audited-by: [code-complete]
 
 ## Read repo files with the `Read` tool, code files above all
 
-- **Read every repo file with the `Read` tool, code files first, while planning and executing.** A `Read` or `Edit` loads that subtree's `AGENTS.md` and the matching path-scoped `.claude/rules/*.md`; a Bash read (`cat`, `sed`, `head`) loads nothing.
+- **Read every repo file with the `Read` tool, code files first, while planning and executing.** A `Read` or `Edit` loads that subtree's `AGENTS.md` and the matching path-scoped `.claude/rules/*.md`; a shell read (`Get-Content`, `Select-String`) loads nothing.
 
 ## Build Once, Run Tests in Parallel
 
-- **When a verification step runs several suites, they go in one command: one build, then every suite at once** (`testing-execution.md` § "Building and running tests"). A skill's runs, such as `/eli--prebind-validation`'s, join the same command. It runs in the background with no `| tail` (`core-behavior.md` § "Other", `windows-tooling.md`). Never run independent suites sequentially.
+- **When a verification step runs several suites, they go in one command: one build, then every suite at once** (`testing-execution.md` § "Building and running tests"). A skill's runs, such as `/eli--prebind-validation`'s, join the same command. It runs in the background, never piped through `Select-Object -Last` (`core-behavior.md` § "Other", `windows-tooling.md`). Never run independent suites sequentially.
 
 ## Captured Asserts: Read Every Changed File
 

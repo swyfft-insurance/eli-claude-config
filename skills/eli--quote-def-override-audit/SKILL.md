@@ -30,8 +30,8 @@ None — it audits the whole override set.
 
 ## Run
 
-```bash
-export QUOTE_DEF_OVERRIDE_AUDIT=true
+```powershell
+$env:QUOTE_DEF_OVERRIDE_AUDIT = 'true'
 pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --suite=Services.Unit --shard=false --filter="/*/*/*/ReportStaleOverridesForLiveConfigs" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/quote-def-override-audit.txt" 2>&1
 ```
 

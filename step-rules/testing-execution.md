@@ -13,23 +13,27 @@ Tests are organized by folder, and so by namespace, for a reason: each namespace
 
 ## Building and running tests
 
-`pretooluse.py` blocks a build or test command that doesn't have the form below.
+`pretooluse.py` blocks a build or test command that doesn't have the form below. Every form runs with the PowerShell tool.
 
 - **A build checks line length first:**
-  ```bash
+  ```powershell
   pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs
   ```
 - **A test run builds first and saves its console output to the ticket's `artifacts/tests/`.** `ci.cs` never builds, and it runs whatever was built last:
-  ```bash
+  ```powershell
   pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --suite=<suite> --filter="<query>" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/<name>.txt" 2>&1
   ```
-- **Parallel runs go in one Bash command, behind one build.** `--target=DryRun` compiles `ci.cs` once, and `--no-build` stops each run from compiling it again. Here `--no-build` is about `ci.cs` itself, not the solution:
-  ```bash
-  pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun || exit 1
-  dotnet eng/ci.cs --no-build --suite=<suite> --filter="<query>" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/<name 1>.txt" 2>&1 &
-  dotnet eng/ci.cs --no-build --suite=<suite> --filter="<query>" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/<name 2>.txt" 2>&1 &
-  for run in $(jobs -p); do wait "$run" || failed=1; done; exit ${failed:-0}
+- **Parallel runs go in one PowerShell command, behind one build.** `--target=DryRun` compiles `ci.cs` once, and `--no-build` stops each run from compiling it again. Here `--no-build` is about `ci.cs` itself, not the solution. Each run is a thread job, and the command fails when any run does:
+  ```powershell
+  pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun
+  if ($LASTEXITCODE -ne 0) { exit 1 }
+  $runs = @(
+      Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=<suite> --filter="<query>" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/<name 1>.txt" 2>&1; $LASTEXITCODE }
+      Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=<suite> --filter="<query>" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/<name 2>.txt" 2>&1; $LASTEXITCODE }
+  )
+  if ($runs | Receive-Job -Wait -AutoRemoveJob | Where-Object { $_ -ne 0 }) { exit 1 }
   ```
+- **An environment variable a run needs is set with `$env:` before the build,** as in `$env:UPDATE_TEST_EXPECTED_RESULTS = 'true'`. The thread jobs share it.
 - **Some tests need more in the command.** The skill that runs them has it: `/eli--prebind-validation`, `/eli--byperil-audit-diagnostic`, `/eli--quote-def-override-audit` and `/eli--run-ui-acceptance-tests-local`.
 
 ### What each check is for

@@ -20,25 +20,28 @@ If seeding is needed, use the `/eli--seed` skill first.
 
 ## Step 2: Run the tests
 
-One background Bash command builds, then runs all 3 projects at once. The hook blocks it when a project is missing.
+One background PowerShell command builds, then runs all 3 projects at once. The hook blocks it when a project is missing.
 
-```bash
-export UPDATE_TEST_EXPECTED_RESULTS=true
-pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun || exit 1
-dotnet eng/ci.cs --no-build --suite=Services.Unit --filter="/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-services-unit.txt" 2>&1 &
-dotnet eng/ci.cs --no-build --suite=Services.Integration --filter="/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-services-integration.txt" 2>&1 &
-dotnet eng/ci.cs --no-build --suite=Integration --shard=false --filter="/*/Swyfft.Seeding.IntegrationTests*/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-seeding.txt" 2>&1 &
-for run in $(jobs -p); do wait "$run" || failed=1; done; exit ${failed:-0}
+```powershell
+$env:UPDATE_TEST_EXPECTED_RESULTS = 'true'
+pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun
+if ($LASTEXITCODE -ne 0) { exit 1 }
+$runs = @(
+    Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=Services.Unit --filter="/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-services-unit.txt" 2>&1; $LASTEXITCODE }
+    Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=Services.Integration --filter="/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-services-integration.txt" 2>&1; $LASTEXITCODE }
+    Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=Integration --shard=false --filter="/*/Swyfft.Seeding.IntegrationTests*/[TestGroup=PreBindResidentialValidationTests]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/prebind-seeding.txt" 2>&1; $LASTEXITCODE }
+)
+if ($runs | Receive-Job -Wait -AutoRemoveJob | Where-Object { $_ -ne 0 }) { exit 1 }
 ```
 
-Other suites the plan runs join the same command, each on its own line.
+Other suites the plan runs join the same command, each as its own `Start-ThreadJob` line.
 
 ## Step 3: Review the diffs
 
 After regeneration, check what changed in the expected result files:
 
-```bash
-git diff --stat -- "**/*ExpectedResults*"
+```powershell
+& "$HOME/.claude/scripts/Git-Diff.ps1" -Mode local -StatOnly # via-diff-skill
 ```
 
 Then review the actual diffs to verify:

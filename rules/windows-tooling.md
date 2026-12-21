@@ -4,10 +4,13 @@ audited-by: []
 
 # Windows / Tooling
 
-## Bash on Windows
+## The Bash tool is denied
 
-- Bash truncates env var values containing `=`. Read them with `powershell -NoProfile -Command "[System.Environment]::GetEnvironmentVariable('YOUTRACK_API_TOKEN', 'User')"`, not `printenv`.
-- Never pipe a background command through `tail`. It buffers everything and hides progress.
+`"Bash"` in `permissions.deny` in `~/.claude/settings.json` blocks the whole Bash tool, so every command runs through the PowerShell tool. This machine runs Windows, and Git Bash is here only because Git for Windows installs it. Commands, scripts and examples in rules and skills are PowerShell, and a new script is a `.ps1`.
+
+## Background commands
+
+- Never pipe a background command through `tail` or `Select-Object -Last`. Both buffer everything and hide progress.
 
 ## pwsh paths
 

@@ -37,14 +37,14 @@ The governing files, in pass order:
 - every `.claude/rules/*.md` in the repo except `frontend-*.md`, `powershell.md`, `teamcity.md`
   and `openapi-spec.md`
 
-`audit-files.sh`, beside this file, prints that list. It reads `~/.claude/rules/`, `~/.claude/step-rules/` and
+`audit-files.ps1`, beside this file, prints that list. It reads `~/.claude/rules/`, `~/.claude/step-rules/` and
 the repo's `.claude/rules/` when it runs, so a rule file added to any of them is audited without editing this skill.
 
 One pass per file. A file's sections are its `##` headings, derived when the skill runs, never from
 a list written here:
 
-```bash
-bash ~/.claude/skills/eli--code-complete-audit/audit-files.sh | xargs -d '\n' grep -Hn '^## '
+```powershell
+& "$HOME/.claude/skills/eli--code-complete-audit/audit-files.ps1" | ForEach-Object { Select-String -LiteralPath $_ -Pattern '^## ' } | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" }
 ```
 
 **A repo rule file the diff can't touch gets no pass.** When none of the `paths` globs in a repo
@@ -53,7 +53,7 @@ bash ~/.claude/skills/eli--code-complete-audit/audit-files.sh | xargs -d '\n' gr
 with no `paths` frontmatter always gets a pass.
 
 **Every personal rules file declares `audited-by`.** Its YAML frontmatter lists the audits that walk it
-(`audited-by: [code-complete]`, or `audited-by: []`). A `NO AUDITED-BY` line from `section-guard.sh`
+(`audited-by: [code-complete]`, or `audited-by: []`). A `NO AUDITED-BY` line from `section-guard.ps1`
 fails the audit.
 
 A conflict between a repo file and a personal rule is a hard stop (§ 2, step 4). `frontend-*.md` is left
@@ -94,8 +94,8 @@ the remaining sections then run over the surviving comments.
 
 **Prove every section got a row in this run, mechanically.** After the last pass, run from the repo root:
 
-```bash
-bash ~/.claude/skills/eli--code-complete-audit/section-guard.sh <ticket-folder>
+```powershell
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--code-complete-audit/section-guard.ps1" <ticket-folder>
 ```
 
 Any `MISSING` line fails the audit: walk that section and rerun until nothing prints. A

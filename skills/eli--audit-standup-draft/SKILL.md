@@ -86,7 +86,7 @@ Then read the draft file, start to finish.
 Every rule gets its own verdict, and the verdicts are written down: the table lives beside the draft
 as `~/Desktop/standups/<draft-name>-audit.md`, one row per rule with the verdict and the line of the
 draft that earns it. The rows are derived when the skill runs, never from a list written here:
-`grep -n '^##' <file>` for a file with headings, `grep -n '^- '` for a file that is a bullet list
+`Select-String -Path <file> -Pattern '^##'` for a file with headings, `Select-String -Path <file> -Pattern '^- '` for a file that is a bullet list
 (`slack.md` is a bullet list). A row with no verdict has not been audited, and no
 pass may be waved through as "the rest are fine". The file is never shown to Eli.
 

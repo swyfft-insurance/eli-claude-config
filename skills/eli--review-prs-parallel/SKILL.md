@@ -26,7 +26,7 @@ The user gives one of:
 - **A pasted list** of PR titles and numbers from the GitHub UI. Parse the message for `#NNNNN` patterns.
 - **A GitHub search query**, e.g. `/eli--review-prs-parallel is:pr is:open review-requested:@me`. Run it verbatim, adding and dropping no qualifiers. The PRs it returns are the batch:
 
-  ```bash
+  ```powershell
   gh pr list --repo swyfft-insurance/swyfft_web --search "<query>" --json number,title,author,baseRefName,headRefName,isDraft,headRefOid
   ```
 
@@ -34,7 +34,7 @@ With no argument, run the query in § "Default search query".
 
 If the user says "review all the open ones that need review", resolve via:
 
-```bash
+```powershell
 gh pr list --repo swyfft-insurance/swyfft_web --search "is:open review:required draft:false" --json number,title,author,isDraft
 ```
 
@@ -44,9 +44,9 @@ Default repo is `swyfft-insurance/swyfft_web` unless the user names another.
 
 ### 1. Pre-flight
 
-```bash
+```powershell
 # Confirm the local clone is fresh so subagents see current `origin/development`
-git -C /c/Users/eli.koslofsky/Documents/GitHub/swyfft_web fetch --no-write-fetch-head origin development
+git -C C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web fetch --no-write-fetch-head origin development
 ```
 
 For each PR, capture (in the main session, cheap):
@@ -66,7 +66,7 @@ though the parent PR's changes belong to the child.
 
 Pre-flight already captures `baseRefName`. For any PR whose base is not `development`, resolve it:
 
-```bash
+```powershell
 gh pr list --repo swyfft-insurance/swyfft_web --search "head:<baseRefName>" --json number,title,author,state
 ```
 
@@ -85,8 +85,8 @@ Then, for each stacked PR:
 A large addition count on a stacked PR usually means a generated file, not the parent's content.
 Confirm which before describing the size:
 
-```bash
-gh pr view <NUM> --repo swyfft-insurance/swyfft_web --json files --jq '.files[] | "\(.additions)	\(.path)"' | sort -rn | head
+```powershell
+(gh pr view <NUM> --repo swyfft-insurance/swyfft_web --json files | ConvertFrom-Json).files | Sort-Object additions -Descending | Select-Object -First 10 additions, path
 ```
 
 ### 2. Fan out
@@ -111,8 +111,8 @@ HARD CAPS:
 - Output under 600 words.
 - Stop early if you find a Critical issue.
 
-REPO (already fetched): /c/Users/eli.koslofsky/Documents/GitHub/swyfft_web
-Read base-branch versions with: `git -C /c/Users/eli.koslofsky/Documents/GitHub/swyfft_web show origin/development:path/to/file`
+REPO (already fetched): C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web
+Read base-branch versions with: `git -C C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web show origin/development:path/to/file`
 NEVER `git checkout`.
 
 PROCESS:
@@ -322,7 +322,7 @@ and reads each one back to confirm it landed before reporting success.
 
 **Plain approve (no body):**
 
-```bash
+```powershell
 python ~/.claude/scripts/pr-review.py approve {NUM}
 ```
 
@@ -332,27 +332,27 @@ Write the inline findings to a JSON array file, then post. Each element needs `p
 `line`, `body` (`side` defaults to `RIGHT`). Bodies live in the JSON as plain strings —
 write multi-line/Unicode text directly, no escaping gymnastics.
 
-```bash
-cat > /tmp/inline.json <<'JSON'
+```powershell
+@'
 [
   {"path": "path/to/file.cs", "line": 42, "body": "Finding text…"},
   {"path": "path/to/other.cs", "line": 100, "body": "Second finding…"}
 ]
-JSON
+'@ | Set-Content -Encoding utf8NoBOM "$env:TEMP/inline.json"
 
-python ~/.claude/scripts/pr-review.py comment {NUM} --inline /tmp/inline.json
+python ~/.claude/scripts/pr-review.py comment {NUM} --inline "$env:TEMP/inline.json"
 ```
 
 **Approve with inline findings** (counts as an approval; each inline thread still blocks merge until resolved). Same JSON file format as above:
 
-```bash
-python ~/.claude/scripts/pr-review.py approve {NUM} --inline /tmp/inline.json
+```powershell
+python ~/.claude/scripts/pr-review.py approve {NUM} --inline "$env:TEMP/inline.json"
 ```
 
 **Request changes** (only if Eli explicitly says so) — body required, inline optional:
 
-```bash
-python ~/.claude/scripts/pr-review.py request-changes {NUM} --body-file /tmp/body.txt --inline /tmp/inline.json
+```powershell
+python ~/.claude/scripts/pr-review.py request-changes {NUM} --body-file "$env:TEMP/body.txt" --inline "$env:TEMP/inline.json"
 ```
 
 **Reply in another reviewer's inline thread:** `python ~/.claude/scripts/pr-review.py reply {NUM} {COMMENT_ID} --body-file <f>`

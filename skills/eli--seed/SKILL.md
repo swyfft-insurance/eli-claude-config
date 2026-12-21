@@ -30,22 +30,22 @@ DELETE FROM EFSeedingHistories WHERE FileName LIKE '{STATE}\HOMEOWNER\BYPERIL\{R
 ```
 
 Run via sqlcmd against localhost:
-```bash
-pwsh -NoProfile -Command "& sqlcmd -S localhost -d SwyfftRating -E -Q \"DELETE FROM EFSeedingHistories WHERE FileName LIKE '{STATE}\HOMEOWNER\BYPERIL\{RATINGTYPE}\%'\" -W"
+```powershell
+sqlcmd -S localhost -d SwyfftRating -E -Q "DELETE FROM EFSeedingHistories WHERE FileName LIKE '{STATE}\HOMEOWNER\BYPERIL\{RATINGTYPE}\%'" -W
 ```
 
 ## Step 3: Run via the Run-Seed.ps1 wrapper
 
-The wrapper captures full output to a deterministic file in the ticket's `artifacts/seed/` area (`~/.claude/tickets/<TicketFolder>/artifacts/seed/`) and prints the tail + exit code so you can verify completion without re-running. Direct invocation of `Seed-*-Local.ps1` is blocked by the pretooluse hook.
+The wrapper captures full output to a deterministic file in the ticket's `artifacts/seed/` area (`~/.claude/tickets/<TicketFolder>/artifacts/seed/`) and prints the tail + exit code so you can verify completion without re-running. Direct invocation of `Seed-*-Local.ps1` is denied by the permission rules in `~/.claude/settings.json`.
 
 For elements:
-```bash
+```powershell
 pwsh -NoProfile -File "$HOME/.claude/scripts/Run-Seed.ps1" -Mode elements -TicketFolder "<SW-XXXXX-title>"
 ```
 Timeout: 300000ms (~5 min).
 
 For full database:
-```bash
+```powershell
 pwsh -NoProfile -File "$HOME/.claude/scripts/Run-Seed.ps1" -Mode database -TicketFolder "<SW-XXXXX-title>"
 ```
 Timeout: 600000ms (~10 min).

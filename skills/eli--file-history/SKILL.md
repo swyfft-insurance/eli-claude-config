@@ -29,7 +29,7 @@ skill runs MUST end with the bypass token `# via-file-history-skill` (the hook l
 `git blame` and `git show` are file/object-scoped and not blocked, but still append the token when
 this skill runs them, for consistency.
 
-Run via the PowerShell tool (Bash is flaky on this machine):
+Run via the PowerShell tool:
 `git log -S "GroupAndSetEarliest" --format="%h|%ai|%s" -- path/File.cs # via-file-history-skill`
 
 To find the ORIGINAL introduction, add `--reverse` and take the first row.

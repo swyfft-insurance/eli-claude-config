@@ -36,6 +36,6 @@ IMS is on-prem SQL Server, and the Azure prod-copy has no IMS tables. Use `Swyff
 **SSMS**: Server `swyfftimstestdb.swyfft.com`, Windows Authentication, Options → Connection Properties → Connect to database → `SwyfftImsStaging`, check Trust Server Certificate.
 
 **sqlcmd** (Windows Authentication; VPN required; on Linux/WSL run `kinit eli.koslofsky@CORP.SWYFFT.COM` first):
-```bash
+```powershell
 sqlcmd -S swyfftimstestdb.swyfft.com -d SwyfftImsStaging -E -C -Q "SELECT ..."
 ```

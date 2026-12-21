@@ -68,7 +68,7 @@ No `meetingTranscriptUrl` means the event is not a Teams meeting. Stop and say s
 
 Pass `--uri` the string given to `read_resource`, character for character:
 
-```bash
+```powershell
 python ~/.claude/skills/eli--meeting-transcript/save-transcript.py --uri "<meetingTranscriptUrl>" [--ticket-folder <TicketFolder>]
 ```
 

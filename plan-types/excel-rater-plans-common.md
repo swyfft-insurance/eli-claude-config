@@ -223,13 +223,16 @@ Every rater plan:
    - **`VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp`** reports each rater `Versions` default the newest config doesn't have yet (`EXCEL: V3 | LOOKUP: V2`). The baselines can't show these.
    - **`InputSheet_AllInputCellsShouldBeWrittenByCSharp`** reports each `Input` cell C# doesn't write.
 
-   ```bash
-   export UPDATE_TEST_EXPECTED_RESULTS=true
-   pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun || exit 1
-   dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*RaterFileContents_ShouldMatchCaptured/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/rater-file-contents.txt" 2>&1 &
-   dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/versions-sheet.txt" 2>&1 &
-   dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*InputSheet_AllInputCellsShouldBeWrittenByCSharp/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/input-sheet.txt" 2>&1 &
-   for run in $(jobs -p); do wait "$run" || failed=1; done; exit ${failed:-0}
+   ```powershell
+   $env:UPDATE_TEST_EXPECTED_RESULTS = 'true'
+   pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --target=DryRun
+   if ($LASTEXITCODE -ne 0) { exit 1 }
+   $runs = @(
+       Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*RaterFileContents_ShouldMatchCaptured/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/rater-file-contents.txt" 2>&1; $LASTEXITCODE }
+       Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*VersionsSheet_AllVersionCellsShouldBeWrittenByCSharp/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/versions-sheet.txt" 2>&1; $LASTEXITCODE }
+       Start-ThreadJob { Set-Location $using:PWD; dotnet eng/ci.cs --no-build --suite=Excel.Integration --filter="/*/*/*/*InputSheet_AllInputCellsShouldBeWrittenByCSharp/[<trait>]" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/input-sheet.txt" 2>&1; $LASTEXITCODE }
+   )
+   if ($runs | Receive-Job -Wait -AutoRemoveJob | Where-Object { $_ -ne 0 }) { exit 1 }
    ```
 
    `<trait>` is `TestGroup=ByPerilTests` for Homeowner and `TestGroup=Commercial` for Commercial. Every touched sheet in the diff, and every failure from the two sentinel checks, gets a verdict.

@@ -22,11 +22,11 @@ The format for each weekday. Edit this table when the schedule changes.
 
 ## Step 0: Pick the format from the schedule
 
-Read today's weekday with `date +%A` and take its format from § "Schedule". Don't ask.
+Read today's weekday with `Get-Date -Format dddd` and take its format from § "Schedule". Don't ask.
 
 ## Step 1: Run the data script
 
-```bash
+```powershell
 python ~/.claude/skills/eli--standup/standup.py
 ```
 
@@ -50,7 +50,7 @@ he was in and nothing landed. Ask, naming the day from `lastWorkingDayName` and 
 On "No", re-run the script with one more working day of walk-back and use that output instead.
 Repeat until he says he was working, or until a day comes back with work items.
 
-```bash
+```powershell
 python ~/.claude/skills/eli--standup/standup.py --working-days-back 2
 ```
 

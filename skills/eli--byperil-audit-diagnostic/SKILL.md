@@ -101,8 +101,9 @@ offer to repoint to prod-copy and re-run.
 
 After preflight passes, run this in the background:
 
-```bash
-export GITHUB_ACTIONS=true EXCEL_AUDIT_DIAGNOSTIC_TEST_QUOTE_IDS="<id>,<id>"
+```powershell
+$env:GITHUB_ACTIONS = 'true'
+$env:EXCEL_AUDIT_DIAGNOSTIC_TEST_QUOTE_IDS = '<id>,<id>'
 pwsh -NoProfile -File "$HOME/.claude/scripts/Test-LineLength.ps1" -Mode local && dotnet eng/build.cs && dotnet eng/ci.cs --suite=Excel.Integration --filter="/*/*/HomeownerExcelQuoteAuditDiagnosticTests" > "$HOME/.claude/tickets/<TicketFolder>/artifacts/tests/audit-diagnostic.txt" 2>&1
 ```
 

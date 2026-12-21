@@ -19,7 +19,7 @@ The user provides a ticket ID (e.g., `SW-49236`). If not provided, ask for one.
 
 ### 1. Run the Python script
 
-```bash
+```powershell
 python ~/.claude/skills/eli--read-ticket/read-ticket.py <ISSUE-ID> [TICKET-FOLDER]
 ```
 
@@ -64,7 +64,7 @@ unopened is context the reporter deliberately attached and you ignored.
   rendered pages plus text, tables intact — and needs no external binary. This is the default for
   any PDF of 10 pages or fewer, which is most attachments.
     - **Over 10 pages**, `pages` is required (max 20 per call). Don't read 100 pages blind:
-      `pdftotext -layout "<file>" - | grep -n "<term>"` to find the page, then Read that range.
+      `pdftotext -layout "<file>" - | Select-String "<term>" | ForEach-Object { "$($_.LineNumber): $($_.Line)" }` to find the page, then Read that range.
       Extracted text is a *locator*, never the read itself — it interleaves multi-column tables
       into wrong label/value pairs and drops every embedded image and screenshot.
     - **`pdftoppm is not installed`** means poppler is missing, or Claude Code's PATH predates its
@@ -98,7 +98,7 @@ Summarize the ticket with:
 
 ## Title-only mode
 
-```bash
+```powershell
 python ~/.claude/skills/eli--read-ticket/read-ticket.py --title-only <ISSUE-ID> [<ISSUE-ID> ...]
 ```
 

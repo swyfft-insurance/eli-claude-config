@@ -11,7 +11,7 @@ Every review comment, from a person or a bot (Copilot, Claude), is a claim about
 
 PR number (`/eli--pr-feedback 19821`). With none, use the current branch's PR without asking:
 
-```bash
+```powershell
 gh pr view --json number --jq .number
 ```
 
@@ -21,7 +21,7 @@ Ask only when that errors or returns more than one PR.
 
 ### 1. Fetch
 
-```bash
+```powershell
 python ~/.claude/scripts/pr-feedback.py fetch <PR#>
 ```
 
@@ -87,7 +87,7 @@ The decision is Eli's: recommend, never decide. He answers with one token (`a`, 
 - **A reply that describes a fix:** hold it, and present the next thread. It posts in step 7, after the push (`pr-mine-address-feedback.md` § "Order of operations: push before replying").
 - **An edit or a different pick:** re-present that thread whole and wait again.
 
-```bash
+```powershell
 python ~/.claude/scripts/pr-feedback.py reply <PR#> <comment-database-id> "<approved reply body>"
 python ~/.claude/scripts/pr-feedback.py resolve <thread-graphql-id>
 python ~/.claude/scripts/pr-feedback.py review-reply <PR#> "<approved reply body>"

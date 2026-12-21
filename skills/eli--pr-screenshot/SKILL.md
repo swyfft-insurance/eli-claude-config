@@ -63,7 +63,7 @@ A throwaway integration test creates the record a screenshot shows and saves it 
 
 1. On the Quote page, `browser_click` the `Print` button. The PDF downloads to `demos/`.
 2. Render each page and dump the word positions:
-   ```sh
+   ```powershell
    pdftoppm -png -r 150 "demos/<pdf>" demos/printed-quote
    pdftotext -bbox-layout "demos/<pdf>" demos/printed-quote-bbox.html
    ```
@@ -109,8 +109,8 @@ Run the commands below verbatim from the repo root, changing only the image file
 ![Confirmation page with the new element outlined in red](systems-update-attestation.png)
 ```
 
-```sh
-cp "$HOME/.claude/tickets/<ticket-folder>/artifacts/pr/systems-update-attestation.png" ./systems-update-attestation.png
+```powershell
+Copy-Item "$HOME/.claude/tickets/<ticket-folder>/artifacts/pr/systems-update-attestation.png" ./systems-update-attestation.png
 gh pr create --base development --title "<title>" --body-file "$HOME/.claude/tickets/<ticket-folder>/artifacts/pr/body.md" --reviewer swyfft-insurance/dev --attach "./systems-update-attestation.png#<alt>"
-rm ./systems-update-attestation.png
+Remove-Item ./systems-update-attestation.png
 ```
