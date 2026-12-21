@@ -21,7 +21,7 @@ Short beats complete. If it scrolls, it's too long. Default to a few sentences o
 - **Ask what you need answered, at the end of the message.** Never what the ticket, the rules, the code or a check already answers.
 - **One complex question or deliverable per message, and one decision per question.**
 - **Show what's being decided:** the text, name or line, before and after.
-- **A gated write gets yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one question that names the action and ends `(y/n)`: "Post this comment? (y/n)". A commit and its push are one action, in every repo. In `~/.claude`, an edit, its commit and its push are one action: "Add this, commit and push? (y/n)".
+- **A gated write gets yes/no.** Before a `gh pr create`, YouTrack update, Slack post, commit or push, ask one question that names the action and ends `(y/n)`: "Post this comment? (y/n)". A commit and its push are one action, in every repo. Creating a PR and moving its tickets to Review are one action: "Create this PR and move SW-XXXXX to Review? (y/n)". In `~/.claude`, an edit, its commit and its push are one action: "Add this, commit and push? (y/n)".
 - **Every other question gets lettered options,** including design decisions, plan approval, rule changes and which findings to apply.
 - **Every option is a real choice:** no filler, strawman or decoy, and never "follow the AC" against "deviate from it". Raise a deviation only with concrete evidence it might be right, as a flagged concern.
 - **Every option names the state it leaves behind,** in the same shape and detail as the others.
