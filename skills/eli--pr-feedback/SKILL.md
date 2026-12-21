@@ -75,7 +75,7 @@ The decision is Eli's: recommend, never decide. He answers with one token (`a`, 
 
 ### 5. Writing a reply
 
-- An agreement with a fix made is one word: "Done."
+- A fix made the way the reviewer proposed is one word: "Done." A fix that meets the ask another way than the reviewer proposed says how, in a sentence or two.
 - A decline, disagreement, correction or answer is a sentence or two per point, citing evidence (`comments-docs-and-external-writing.md` § "PR review prose: the shortest thing that lands the point").
 - A not-actionable reply says what failed.
 - A top-level reply opens by tagging the reviewer (`Responding to @ehrenw's review:`) and quotes each point it answers. An inline reply quotes only the sub-part it answers, if any.
@@ -106,6 +106,10 @@ After the last thread, when any pick needs a fix:
 ### 8. The PR description
 
 Apply `pr-mine-address-feedback.md` § "The PR description is a snapshot of the PR as opened" to the fixes. Draft an `### After review` bullet only for a fix that meets that bar.
+
+### 9. Re-request review
+
+After every thread is answered, re-request review from each reviewer whose comments were addressed and who hasn't approved the PR: `gh pr edit <PR#> --add-reviewer <login>`. It is a gated write, asked as one y/n.
 
 ## Claims
 
