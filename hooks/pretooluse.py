@@ -85,10 +85,6 @@ def _is_set(variable, value="true"):
 
 
 BUILD_AND_TEST_REQUIREMENTS = [
-    (_START + r"dotnet\s+test\b|(?:Unit|Integration|Acceptance)Tests\.exe\b", None,
-     "Tests run through dotnet eng/ci.cs."),
-    (_START + r"dotnet\s+build\b", None,
-     "The solution builds through dotnet eng/build.cs."),
     (_BUILD, _CHECKED_BUILD,
      "A build runs Test-LineLength.ps1 -Mode local first, joined with &&."),
     (_RUN, _CHECKED_BUILD + r"\s*&&\s*dotnet\s+eng/ci\.cs\b",
@@ -122,7 +118,7 @@ def missing_build_or_test_requirement(cmd):
     runs_only = re.sub(r"dotnet\s+\S*eng/(?:ci|build)\.cs\b" + _ARGS + r"--target=DryRun\b", "", command)
     if not re.search(_RUN, runs_only):
         # Listing or searching for these tests isn't running them.
-        requirements = BUILD_AND_TEST_REQUIREMENTS[:3]
+        requirements = BUILD_AND_TEST_REQUIREMENTS[:1]
     else:
         requirements = BUILD_AND_TEST_REQUIREMENTS
     for matches, must_contain, message in requirements:
@@ -167,15 +163,6 @@ def check_askuserquestion_warnings(tool_input):
     return warnings
 
 APPROVAL_STATE_PATH = os.path.expanduser("~/.claude/.post-approval-state.json")
-APPROVAL_OVERRIDE_PATH = os.path.expanduser("~/.claude/.approve-next-post")
-
-# Tools that publish to a human outside this conversation.
-GATED_POST_TOOLS = {
-    "mcp__YouTrackNative__add_issue_comment",
-    "mcp__YouTrackNative__create_issue",
-    "mcp__YouTrackNative__update_issue",
-    "mcp__slack__slack_send_message",
-}
 
 # A command quoted inside another command's argument text (a Progress entry, a commit message)
 # never runs, so these checks match only where a shell command starts: the beginning of the text,
@@ -184,14 +171,6 @@ GATED_POST_TOOLS = {
 COMMAND_START = (
     r"(?:^|[;&|({`\n]|(?<![\w-])(?i:-(?:c|command))\s+[\"'])"
     r"\s*(?:\w+=\S*\s+)*(?:\S*[/\\])?"
-)
-
-GATED_POST_COMMAND_PATTERNS = (
-    (COMMAND_START + r"gh\s+pr\s+(create|comment|edit|review)\b", "gh pr create/comment/edit/review"),
-    (COMMAND_START + r"gh\s+issue\s+(create|comment|edit)\b", "gh issue create/comment/edit"),
-    (r"\bcurl\b[^|;]*\b(POST|PUT)\b[^|;]*youtrack", "curl POST/PUT to the YouTrack API"),
-    (r"\bcurl\b[^|;]*youtrack[^|;]*\b(POST|PUT)\b", "curl POST/PUT to the YouTrack API"),
-    (r"\bgit\b[^|;&]*\bworktree\s+add\b", "git worktree add"),
 )
 
 # The whole message must BE an approval. "yes but reword the second paragraph" is an edit,
@@ -226,46 +205,6 @@ APPROVAL_RE = re.compile(
     r")[\s.!]*$",
     re.IGNORECASE,
 )
-
-
-def last_human_message(transcript_path):
-    """Return (uuid, text) of the most recent message a human actually typed.
-
-    Tool results also arrive as type 'user' records, but they carry tool_result blocks and
-    no text, so they're skipped — otherwise the newest "user message" would almost always
-    be a tool result rather than anything the user said.
-    """
-    if not transcript_path or not os.path.exists(transcript_path):
-        return (None, None)
-    found = (None, None)
-    try:
-        with open(transcript_path, encoding="utf-8-sig") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except Exception:
-                    continue
-                if rec.get("type") != "user" or rec.get("isMeta"):
-                    continue
-                content = rec.get("message", {}).get("content")
-                if isinstance(content, str):
-                    text = content
-                elif isinstance(content, list):
-                    text = "".join(
-                        b.get("text", "") for b in content
-                        if isinstance(b, dict) and b.get("type") == "text"
-                    )
-                else:
-                    continue
-                text = re.sub(r"<system-reminder>.*?</system-reminder>", "", text, flags=re.DOTALL)
-                if text.strip():
-                    found = (rec.get("uuid"), text.strip())
-    except Exception:
-        return (None, None)
-    return found
 
 
 def read_spent_approvals():
@@ -406,72 +345,6 @@ def check_youtrack_batch(data, tool_name, tool_input):
     return None
 
 
-def check_post_approval(data, tool_name, tool_input):
-    """Block anything that publishes outside this conversation without an explicit go-ahead.
-
-    Gate 2 asks for a draft and a clear approval before posting. Stating that rule in the
-    prompt has not held — the failure is always the same shape: the user sends an edit to
-    the draft and the edit gets read as consent. This checks the one fact that settles it,
-    outside the model's own judgment: did a human type an approval since the last publish?
-    Returns a block message, or None to allow.
-    """
-    label = None
-    if tool_name in GATED_POST_TOOLS:
-        label = tool_name
-    elif tool_name in ("Bash", "PowerShell"):
-        cmd = tool_input.get("command", "") or ""
-        for pattern, description in GATED_POST_COMMAND_PATTERNS:
-            if re.search(pattern, cmd, re.IGNORECASE):
-                label = description
-                break
-    if not label:
-        return None
-
-    # Moving a ticket to Review is workflow bookkeeping, not a publishing decision: the PR is
-    # already up, so the ticket is in Review by definition. Asking wastes a turn after the user
-    # believes the work is done. Scoped to a Stage->Review update carrying nothing else.
-    if tool_name == "mcp__YouTrackNative__update_issue":
-        fields = tool_input.get("customFields") or {}
-        stage_only = list(fields.keys()) == ["Stage"] and fields.get("Stage") == "Review"
-        carries_nothing_else = not tool_input.get("summary") and not tool_input.get("description")
-        if stage_only and carries_nothing_else:
-            return None
-
-    # One-shot manual release, for when the transcript can't be read.
-    if os.path.exists(APPROVAL_OVERRIDE_PATH):
-        try:
-            os.remove(APPROVAL_OVERRIDE_PATH)
-        except Exception:
-            pass
-        return None
-
-    uuid, text = last_human_message(data.get("transcript_path"))
-    if not uuid:
-        return (
-            f"BLOCKED ({label}): the transcript could not be read, so the hook cannot confirm "
-            "the user approved this. Ask for approval, then have the user create "
-            f"{APPROVAL_OVERRIDE_PATH} to release a single send." + NO_WORKAROUND
-        )
-    if not APPROVAL_RE.match(text):
-        max_preview = 80
-        preview = text if len(text) <= max_preview else text[:max_preview] + "..."
-        return (
-            f"BLOCKED ({label}): the user's most recent message is not an approval. It reads:\n"
-            f"  {preview!r}\n"
-            "An edit to the draft, a question, or a correction is NOT consent. Put the draft in "
-            "your response and wait for an explicit go-ahead. See core-behavior.md § Gate 2."
-            + NO_WORKAROUND
-        )
-    if uuid in read_spent_approvals():
-        return (
-            f"BLOCKED ({label}): that approval was already used for an earlier publish. "
-            "One approval authorizes one send — ask again before publishing anything else."
-            + NO_WORKAROUND
-        )
-    spend_approval(uuid)
-    return None
-
-
 # The PR title is the only input to the YouTrack stage automation
 # (.github/workflows/youtrack-update-on-merge.yml reads it and nothing else), so a ticket the PR
 # covers but leaves out of the title never advances, and the wrong stage surfaces weeks later.
@@ -599,39 +472,6 @@ def main():
         print(batch_block, file=sys.stderr)
         sys.exit(2)
 
-    # BLOCK: publishing outside this conversation without an explicit, unspent approval.
-    post_block = check_post_approval(data, tool_name, tool_input)
-    if post_block:
-        print(post_block, file=sys.stderr)
-        sys.exit(2)
-
-    # BLOCK: SolarWinds MCP tools — must use /search-logs skill instead.
-    if re.search(r"^mcp__solarwinds__", tool_name):
-        print(
-            "BLOCKED: Do not call SolarWinds MCP tools directly. "
-            "Use the /search-logs skill, which calls ~/.claude/scripts/Search-SolarWinds.ps1. "
-            "The MCP tool has known issues with date ranges and Invoke-RestMethod.",
-            file=sys.stderr,
-        )
-        sys.exit(2)
-
-    # BLOCK: YouTrack ticket reads — must use the /eli--read-ticket skill instead.
-    # Reading a ticket is one usage: /eli--read-ticket returns the full ticket (description, every
-    # comment, custom fields incl. Stage, attachments) — the same complete view a human gets
-    # opening it. get_issue / get_issue_comments invite partial reads that miss context.
-    # /eli--read-ticket runs read-ticket.py (direct REST), not these MCP tools, so it's unaffected.
-    # No bypass: an MCP call has no command string to carry a token (matches the SolarWinds block).
-    if tool_name in ("mcp__YouTrackNative__get_issue", "mcp__YouTrackNative__get_issue_comments"):
-        print(
-            "BLOCKED: Do not read YouTrack tickets via the MCP get tools. "
-            "Use the /eli--read-ticket skill — it returns the full ticket (description, all comments, "
-            "custom fields incl. Stage, attachments), the same view you get opening the ticket. "
-            "It accepts the readable ID (SW-XXXXX) or the internal entity ID (2-XXXXX). "
-            "search_issues and the write tools are unaffected.",
-            file=sys.stderr,
-        )
-        sys.exit(2)
-
     # AskUserQuestion-specific guardrail
     if tool_name == "AskUserQuestion":
         for warning in check_askuserquestion_warnings(tool_input):
@@ -661,24 +501,6 @@ def main():
     if tool_name in ("Bash", "PowerShell"):
         cmd = tool_input.get("command", "")
 
-        # BLOCK: any GitHub-posting command carrying a copilot mention. An @copilot mention in a
-        # posted body (even inside quoted text) spawns a coding-agent session on the PR under Eli's
-        # account. Belt-and-suspenders with the body guards inside pr-feedback.py / pr-review.py,
-        # which also catch bodies sourced from files the command line never shows.
-        posting_surface = re.search(
-            r"pr-feedback\.py|pr-review\.py|gh\s+pr\s+(comment|review|create|edit)"
-            r"|gh\s+api\s+(?=.*(-X\s*(POST|PATCH)|--method\s*(POST|PATCH)))(?=.*(/comments|/reviews))",
-            cmd,
-        )
-        if posting_surface and re.search(r"@copilot", cmd, re.IGNORECASE):
-            print(
-                "BLOCKED: this command posts to GitHub and contains a copilot mention. "
-                "Tagging copilot is BANNED — it spawns a coding-agent session on the PR. "
-                "Remove the mention (including inside quoted text). No bypass.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
         # BLOCK: PowerShell here-strings (@'...'@ / @"..."@) in a Bash command. Bash does not
         # parse them, so the @ delimiters land inside the payload. This has silently corrupted
         # git commit messages more than once.
@@ -699,76 +521,6 @@ def main():
                     file=sys.stderr,
                 )
                 sys.exit(2)
-
-        # BLOCK: Direct SolarWinds API calls — must use /search-logs skill instead.
-        # Allow calls from the Search-SolarWinds.ps1 script itself.
-        if re.search(r"api\.na-01\.cloud\.solarwinds\.com", cmd) and not re.search(r"Search-SolarWinds", cmd):
-            print(
-                "BLOCKED: Do not call the SolarWinds API directly. "
-                "Use the /search-logs skill, which calls ~/.claude/scripts/Search-SolarWinds.ps1.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: lazy YouTrack ticket reads via the REST API — must use /eli--read-ticket.
-        # /eli--read-ticket is the one-stop ticket read (description, comments, custom fields,
-        # attachments, field-change history, tags). A raw GET dodges it — both the by-id form
-        # (/api/issues/{id}, /comments, /activities, ...) and the search/list form
-        # (/api/issues?query=...&fields=description,comments(...)). Hence /api/issues[/?].
-        # Writes stay open: POST/PUT/DELETE (e.g. the /api/commands Deployed To NA call,
-        # which isn't under /api/issues anyway) are not reads. read-ticket.py reads via Python
-        # urllib, so its command ("python .../read-ticket.py") contains no /api/issues.
-        is_yt_issue_read = re.search(r"youtrack[^\n]*?/api/issues[/?]", cmd)
-        is_yt_write = re.search(
-            r"-X\s*(POST|PUT|DELETE)|-XPOST|-XPUT|--request\s+(POST|PUT|DELETE)|-Method\s+(Post|Put|Delete)",
-            cmd,
-            re.IGNORECASE,
-        )
-        if is_yt_issue_read and not is_yt_write and "read-ticket.py" not in cmd:
-            print(
-                "BLOCKED: Do not read YouTrack tickets via the REST API directly. "
-                "Use the /eli--read-ticket skill — the single source for everything about a ticket "
-                "(description, all comments, custom fields incl. Stage, attachments, and "
-                "field-change history). It accepts SW-XXXXX or the internal 2-XXXXX id. "
-                "Writes (POST/PUT to the command/issue API) are unaffected.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: truncating /eli--read-ticket output - the skill returns the FULL ticket on purpose.
-        # Piping read-ticket.py through head/tail/more/Select-Object -First clips the description,
-        # ACs, or comments - the exact content the skill exists to deliver. If the JSON is large,
-        # parse out the fields you need (python -c over the parsed object); never lop off the end.
-        if "read-ticket.py" in cmd and re.search(
-            r"\|\s*(head|tail|more)\b|Select-Object\s+-(First|Last)\b|Select\s+-(First|Last)\b",
-            cmd,
-        ):
-            print(
-                "BLOCKED: Do not pipe /eli--read-ticket output through head, tail, more, or "
-                "Select-Object -First/-Last. The skill returns the full ticket on purpose; "
-                "clipping it drops the description, acceptance criteria, or comments, the exact "
-                "content the skill exists to deliver. If the JSON is large, parse out the fields "
-                "you need (e.g. python -c over the parsed object); never truncate the end.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: Seed scripts must go through Run-Seed.ps1 wrapper, which captures
-        # full output to a deterministic file so completion is verifiable. Direct
-        # invocation produces truncated stdout that hides whether the seed actually
-        # completed — repeatedly led the agent to guess by running tests.
-        if re.search(r"Seed-(Elements|Database)-Local\.ps1", cmd) and "Run-Seed.ps1" not in cmd:
-            print(
-                "BLOCKED: Do NOT invoke Seed-Database-Local.ps1 or Seed-Elements-Local.ps1 directly. "
-                "Use the Run-Seed.ps1 wrapper, which captures full output to a deterministic log file "
-                "and prints the tail + exit code so completion is verifiable:\n\n"
-                "  pwsh -NoProfile -File \"$HOME/.claude/scripts/Run-Seed.ps1\" -Mode database\n"
-                "  pwsh -NoProfile -File \"$HOME/.claude/scripts/Run-Seed.ps1\" -Mode elements\n\n"
-                "The /eli--seed skill instructions reflect this. Do NOT bypass this block — it exists "
-                "because direct invocation truncates output and hides failures.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
 
         # BLOCK: a build or test command without what that kind of command needs (BUILD_AND_TEST_REQUIREMENTS).
         broken_requirement = missing_build_or_test_requirement(cmd)
@@ -793,77 +545,6 @@ def main():
                 "so any ref fetched into this clone can be merged into the checked-out branch by a "
                 "pull. Add --no-write-fetch-head to every git fetch. "
                 "See ~/.claude/rules/git-safety.md. No bypass.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: Bulk merge conflict resolution — must resolve one file at a time.
-        # The /resolve-conflicts skill appends "# via-resolve-conflicts-skill" to bypass.
-        if re.search(r"git\s+checkout\s+--(ours|theirs)", cmd) and "# via-resolve-conflicts-skill" not in cmd:
-            # Count file paths after --ours/--theirs (split on whitespace, count quoted or unquoted paths)
-            # Simple heuristic: if the command has more than one file path, block it.
-            parts = re.split(r"git\s+checkout\s+--(?:ours|theirs)\s+", cmd, maxsplit=1)
-            if len(parts) > 1:
-                file_args = parts[1].strip()
-                # Count files: split by unquoted whitespace or by closing quote + whitespace
-                file_count = len(re.findall(r'"[^"]+"|\'[^\']+\'|\S+', file_args))
-                if file_count > 1:
-                    print(
-                        "BLOCKED: Do not bulk-resolve merge conflicts. "
-                        "Resolve one file at a time — read the conflict markers, understand both sides, "
-                        "then resolve. See ~/.claude/step-rules/merge-conflicts.md.",
-                        file=sys.stderr,
-                    )
-                    sys.exit(2)
-
-        # BLOCK: Raw git diff calls — must use /eli--diff skill.
-        # The skill appends "# via-diff-skill" to bypass this block.
-        if re.search(r"git\s+diff", cmd) and "# via-diff-skill" not in cmd:
-            print(
-                "BLOCKED: Do not run git diff directly. "
-                "Use the /eli--diff skill:\n\n"
-                "  /eli--diff local   — uncommitted changes (working tree vs last commit)\n"
-                "  /eli--diff branch  — committed changes vs development\n\n"
-                "You MUST choose one. No default.\n\n"
-                "Do NOT dodge this by reconstructing the same view another way "
-                "(git diff --name-only, git show <ref>:<file>, git log -p, etc.). "
-                "Those commands are fine for their OWN jobs — reading a specific commit, "
-                "a file at a ref, or history — but never to inspect the local or branch "
-                "changes /eli--diff already covers. Use /diff.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: Raw PR comment reply/resolve calls — must use /eli--pr-feedback skill.
-        if re.search(r"gh\s+api.*pulls.*/comments.*replies|resolveReviewThread", cmd) \
-           and not re.search(r"pr-feedback", cmd):
-            print(
-                "BLOCKED: Do not reply to or resolve PR comments directly. "
-                "Use the /eli--pr-feedback skill, which enforces research-then-draft-then-approve workflow. "
-                "On someone else's PR, use `pr-review.py reply`.",
-                file=sys.stderr,
-            )
-            sys.exit(2)
-
-        # BLOCK: Raw PR review/comment WRITES — must use ~/.claude/scripts/pr-review.py.
-        # Writes only: `gh pr review`, `gh pr comment`, and `gh api` POSTs that CREATE a
-        # review/comment. Reads are deliberately left alone — `gh pr view --json
-        # reviews,comments`, any `gh api ... GET`, and the script's own read-back all pass.
-        gh_pr_write = re.search(COMMAND_START + r"gh\s+pr\s+(review|comment)\b", cmd)
-        gh_api_create = (
-            re.search(r"\bgh\s+api\b", cmd)
-            and re.search(r"pulls/\d+/(reviews|comments)\b", cmd)
-            and re.search(r"(-X\s*POST|-XPOST|--method\s+POST)", cmd)
-        )
-        if (gh_pr_write or gh_api_create) and not re.search(r"pr-review\.py|pr-feedback", cmd):
-            print(
-                "BLOCKED: Do not post PR reviews/comments directly. "
-                "Use ~/.claude/scripts/pr-review.py (approve | comment --inline <json> | "
-                "request-changes --body-file <f> | reply <PR#> <comment-id> --body-file <f>). "
-                "It sends bodies verbatim via `gh api "
-                "--input` and reads each one back to confirm it landed — preventing the "
-                "literal-@file / mangled-body class of bug. Reads (gh pr view, gh api GET) "
-                "are not blocked.",
                 file=sys.stderr,
             )
             sys.exit(2)

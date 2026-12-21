@@ -127,6 +127,82 @@
       "Read(//c/Users/eli.koslofsky/**)",
       "PowerShell(& \"$HOME/.claude/scripts/:*)",
       "Bash(pwsh -NoProfile -File \"$HOME/.claude/scripts/:*)"
+    ],
+    "deny": [
+      "mcp__solarwinds__*",
+      "Bash(*api.na-01.cloud.solarwinds.com*)",
+      "PowerShell(*api.na-01.cloud.solarwinds.com*)",
+      "mcp__YouTrackNative__get_issue",
+      "mcp__YouTrackNative__get_issue_comments",
+      "Bash(*youtrack*/api/issues*)",
+      "PowerShell(*youtrack*/api/issues*)",
+      "Bash(*read-ticket.py*| head*)",
+      "Bash(*read-ticket.py*| tail*)",
+      "Bash(*read-ticket.py*| more*)",
+      "PowerShell(*read-ticket.py*Select-Object -First*)",
+      "PowerShell(*read-ticket.py*Select-Object -Last*)",
+      "Bash(*Seed-Database-Local.ps1*)",
+      "Bash(*Seed-Elements-Local.ps1*)",
+      "PowerShell(*Seed-Database-Local.ps1*)",
+      "PowerShell(*Seed-Elements-Local.ps1*)",
+      "Bash(*git diff*)",
+      "PowerShell(*git diff*)",
+      "Bash(*resolveReviewThread*)",
+      "PowerShell(*resolveReviewThread*)",
+      "Bash(*gh api*pulls*/comments*/replies*)",
+      "PowerShell(*gh api*pulls*/comments*/replies*)",
+      "Bash(*gh pr review*)",
+      "Bash(*gh pr comment*)",
+      "PowerShell(*gh pr review*)",
+      "PowerShell(*gh pr comment*)",
+      "Bash(*gh api*pulls/*/reviews*POST*)",
+      "Bash(*gh api*POST*pulls/*/reviews*)",
+      "Bash(*gh api*pulls/*/comments*POST*)",
+      "Bash(*gh api*POST*pulls/*/comments*)",
+      "PowerShell(*gh api*pulls/*/reviews*POST*)",
+      "PowerShell(*gh api*POST*pulls/*/reviews*)",
+      "PowerShell(*gh api*pulls/*/comments*POST*)",
+      "PowerShell(*gh api*POST*pulls/*/comments*)",
+      "Bash(*@copilot*)",
+      "PowerShell(*@copilot*)",
+      "Bash(*dotnet test*)",
+      "Bash(*dotnet build*)",
+      "PowerShell(*dotnet test*)",
+      "PowerShell(*dotnet build*)",
+      "Bash(*UnitTests.exe*)",
+      "Bash(*IntegrationTests.exe*)",
+      "Bash(*AcceptanceTests.exe*)",
+      "PowerShell(*UnitTests.exe*)",
+      "PowerShell(*IntegrationTests.exe*)",
+      "PowerShell(*AcceptanceTests.exe*)"
+    ],
+    "ask": [
+      "mcp__YouTrackNative__add_issue_comment",
+      "mcp__YouTrackNative__create_issue",
+      "mcp__YouTrackNative__update_issue",
+      "mcp__slack__slack_send_message",
+      "Bash(*gh pr create*)",
+      "Bash(*gh pr edit*)",
+      "Bash(*gh issue create*)",
+      "Bash(*gh issue comment*)",
+      "Bash(*gh issue edit*)",
+      "PowerShell(*gh pr create*)",
+      "PowerShell(*gh pr edit*)",
+      "PowerShell(*gh issue create*)",
+      "PowerShell(*gh issue comment*)",
+      "PowerShell(*gh issue edit*)",
+      "Bash(*curl*youtrack*POST*)",
+      "Bash(*curl*POST*youtrack*)",
+      "Bash(*curl*youtrack*PUT*)",
+      "Bash(*curl*PUT*youtrack*)",
+      "PowerShell(*curl*youtrack*POST*)",
+      "PowerShell(*curl*POST*youtrack*)",
+      "PowerShell(*curl*youtrack*PUT*)",
+      "PowerShell(*curl*PUT*youtrack*)",
+      "Bash(*git checkout --ours*)",
+      "Bash(*git checkout --theirs*)",
+      "PowerShell(*git checkout --ours*)",
+      "PowerShell(*git checkout --theirs*)"
     ]
   },
   "model": "opus",
@@ -136,18 +212,20 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 C:/Users/eli.koslofsky/.claude/hooks/userpromptsubmit.py"
+            "command": "C:/Python313/python.exe",
+            "args": ["C:/Users/eli.koslofsky/.claude/hooks/userpromptsubmit.py"]
           }
         ]
       }
     ],
     "PreToolUse": [
       {
-        "matcher": "*",
+        "matcher": "Bash|PowerShell|Agent|AskUserQuestion|Write|Edit",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 C:/Users/eli.koslofsky/.claude/hooks/pretooluse.py"
+            "command": "C:/Python313/python.exe",
+            "args": ["C:/Users/eli.koslofsky/.claude/hooks/pretooluse.py"]
           }
         ]
       }
@@ -157,7 +235,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 C:/Users/eli.koslofsky/.claude/hooks/stop.py"
+            "command": "C:/Python313/python.exe",
+            "args": ["C:/Users/eli.koslofsky/.claude/hooks/stop.py"]
           }
         ]
       }
