@@ -19,7 +19,7 @@
 - **The audit diagnostic is the reproducing test.**
 - **The bans in `rater-bug.md` § 4 apply.**
 
-1. **SolarWinds first:** through `/search-logs`, search the ticket's own search-link terms, verbatim, from its filing date ("First seen") to now. The work list is whatever still fails, not the quotes the ticket was filed for.
+1. **SolarWinds first:** through `/eli--search-logs`, search the ticket's own search-link terms, verbatim, from its filing date ("First seen") to now. The work list is whatever still fails, not the quotes the ticket was filed for.
 2. **Group by distinct failure** (config, state, error shape) and diagnose each group with `/eli--byperil-audit-diagnostic`, interpreted per the `eli--audit-doc-mismatch-investigation` skill. Someone else's diagnosis, the ticket's included, is a starting point: verify each of its claims.
 
 - **Beta evidence is read against the weekly cycle** (`release-schedule.md` § "The weekly schedule"). Before drawing a conclusion from a beta record or log line, say which Tuesday cut its code came from and which Sunday refresh it was created after.

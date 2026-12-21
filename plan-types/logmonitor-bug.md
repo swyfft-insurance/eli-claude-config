@@ -12,7 +12,7 @@
 
 Follows `bug.md`, plus:
 
-- **Every log search goes through `/search-logs`,** never the repo's `solarwinds` skill, `fix-log-bug` or `swo`.
+- **Every log search goes through `/eli--search-logs`,** never the repo's `solarwinds` skill, `fix-log-bug` or `swo`.
 - **Run a ticket's SolarWinds query verbatim:** URL-decode it and run every term and scope exactly, including the full `program:(...)` list and the severity. Never paraphrase, narrow or substitute terms. Zero results from a modified query prove nothing. Propose a different query only after running the verbatim one, labeled as not the ticket's query.
 
 ## 4. Design

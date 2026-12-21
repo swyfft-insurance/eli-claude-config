@@ -1,4 +1,9 @@
-Search SolarWinds Observability logs.
+---
+name: eli--search-logs
+description: Search SolarWinds Observability logs through Search-SolarWinds.ps1, saving every result to the ticket's artifacts. Use for every SolarWinds log search, such as tracing a quote ID or running a ticket's log query.
+---
+
+# Search SolarWinds Logs
 
 ## Required Arguments
 

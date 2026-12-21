@@ -38,7 +38,7 @@ Behavioral rules live in two folders. `~/.claude/rules/` holds the ones every se
 | Quote-def Dates & Ordering | `step-rules/quote-def-dates-and-ordering.md` | editing QuoteDefinitions.txt / Seeder.cs overrides / HomeownerStateConfig versions, or reasoning about go-live dates, ordering, and which test enforces what |
 | DB Querying | `rules/db-querying.md` | writing or running any SQL query |
 | Beta/Prod-Copy Database | `rules/beta-prod-db.md` | connecting to any Azure SQL beta, dev, or prod-copy database |
-| SolarWinds Logs | `~/.claude/commands/search-logs.md` | searching or analyzing SolarWinds logs. Every search goes through `/search-logs`, never the repo's `solarwinds` skill or `swo` |
+| SolarWinds Logs | `~/.claude/skills/eli--search-logs/SKILL.md` | searching or analyzing SolarWinds logs. Every search goes through `/eli--search-logs`, never the repo's `solarwinds` skill or `swo` |
 | Investigation | `rules/investigation.md` | investigating any bug or test failure |
 | Merge Conflicts | `step-rules/merge-conflicts.md` | resolving any merge conflict |
 | Meta (architecture) | `rules/meta.md` | modifying any rules file, CLAUDE.md, or memory |

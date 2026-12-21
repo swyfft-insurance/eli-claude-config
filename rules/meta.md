@@ -12,6 +12,7 @@ audited-by: []
 - `~/.claude/plan-types/*.md` hold everything specific to one plan type, plus the rater playbooks both rater types read. Nothing loads them at launch: `plan-mode.md` Part A, a plan's pre-reads and `/eli--plan-audit` read the one a plan needs. `CLAUDE.md` has one pointer row for the folder. The one exception to "each rule lives in exactly one place": a type file writes out every rule its type depends on, so a rule that also governs work outside planning lives in its own file and in the type file. Every rule in a type file, bullet or numbered item, starts with a bold name, which `/eli--plan-audit` checks it by.
 - `~/.claude/hooks/pretooluse.py` only blocks tool calls. A block message that carries rule text reads it from the rules file on disk. Never hardcode rule text in it.
 - Each rule lives in exactly one place.
+- Every personal skill lives at `~/.claude/skills/eli--<name>/SKILL.md`, and its `name:` carries the same `eli--` prefix. The prefix tells Eli's skills apart from the repo's.
 
 ## Which folder a rule goes in
 
