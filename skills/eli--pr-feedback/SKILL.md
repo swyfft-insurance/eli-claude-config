@@ -49,6 +49,7 @@ Sort each comment first:
 - **A question**: answered in its reply from the research. A question that proposes a change ("should this also handle Y?") is a requested change and gets a verdict.
 - **A claim about wording, docs, naming, tests or style**: actionable when it is true, the diff adds or changes what it's about, and it has an Impact (`~/.claude/step-rules/review-findings.md`).
 - **A claim that the code does the wrong thing**: judge it by `~/.claude/step-rules/review-findings.md`. It is actionable only when all five answers hold, each with its evidence.
+- **Every verdict weighs how cheap the request is** (`pr-mine-address-feedback.md` § "Every verdict weighs how cheap the request is").
 
 A comment that fails is not actionable. On an inline thread, its reply says what failed and why, and the thread is resolved.
 

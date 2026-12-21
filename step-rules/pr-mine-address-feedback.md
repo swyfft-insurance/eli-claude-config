@@ -23,6 +23,10 @@ A comment goes to Eli for a ruling only when it requests a change and passes the
 
 Not actionable is not the same as not answered: still reply to the thread, still resolve it. A top-level review that asks for nothing is the exception: it gets no reply.
 
+## Every verdict weighs how cheap the request is
+
+Every verdict also says how cheap the reviewer's request is to make. A cheap request may be worth getting made even when its finding fails Likelihood or Impact.
+
 ## A feedback fix is the minimum change that resolves the comment
 
 An approved PR changes only where a verified comment requires it. The fix is the smallest diff that makes the comment's failing test pass.
