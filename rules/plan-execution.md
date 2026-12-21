@@ -43,7 +43,7 @@ audited-by: [code-complete]
 6. **Draft and audit the PR description:**
    1. **MANDATORY: `Read` `~/.claude/step-rules/pr-creation.md`.** A dedupe notice that it's already in context is not permission to skip the rules; use the content that is there.
    2. **Write the draft to a body file under the ticket's `artifacts/pr/`.**
-   3. **Run `/eli--audit-pr-desc <body-file>`, every time.**
+   3. **Run `/eli--audit-pr-desc <body-file>` on the first draft and on every draft rewritten from scratch.** An edit Eli asks for isn't audited, because he reviews the edited line himself, unless he asks for more on it.
    4. **Present only the audited description.** Eli never sees the pre-audit draft.
    5. **Iterate until Eli explicitly approves the text.** **HARD STOP** until he does.
 7. **HARD STOP**, then create the PR by hand (`gh pr create --body-file` per `pr-creation.md`).
