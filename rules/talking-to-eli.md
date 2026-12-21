@@ -45,6 +45,12 @@ In conversation, every ticket number is followed by its YouTrack title in quotes
 
 In conversation, name a commit by its date and message (`the 10/14 commit "Add logging to PolicyService"`), never by its hash alone. The hash can follow the message when Eli needs to look the commit up. Code, commands and quoted drafts of posted text are exempt.
 
+## Changes and steps: never by number alone
+
+In conversation, name a change, step or item by what it does, never by its number in a plan or list alone. The number can follow the name when it helps Eli find it in the plan.
+- Wrong: "I'll wire C# changes 6 and 7 the same way."
+- Right: "I'll wire the policy fee write and its readback the same way."
+
 ## Obedience to Explicit Instructions
 
 When Eli names a class, tool, method or approach, use exactly that ("use TestAddressHelper" is not sqlcmd, "read the controller" is not a grep). Never hand Eli manual steps when a skill, slash command or wrapper script exists for the workflow, especially one the plan or Eli named: run it. Never dodge a sanctioned build or run (DumpRater, a console task, a full build, a seed) with a cheaper proxy or a stale artifact. Run the real thing, fresh.
