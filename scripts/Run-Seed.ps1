@@ -49,6 +49,9 @@ if (-not (Test-Path -LiteralPath $script)) {
     exit 1
 }
 
+# Stamps each line with the time it was written, so the log shows how long each step took.
+filter Add-LogTimestamp { "$(Get-Date -Format 'HH:mm:ss') $_" }
+
 $skipAgencySync = $Mode -eq 'database' -and -not $SyncAgents
 
 Write-Host "Seed mode: $Mode"
@@ -67,10 +70,10 @@ try {
     # signals left. Seed a sentinel so a script that never runs cannot look like a clean exit 0.
     $global:LASTEXITCODE = 0
     if ($skipAgencySync) {
-        & $script -skipSyncAgenciesAndAgents $true *>&1 | Tee-Object -FilePath $logPath
+        & $script -skipSyncAgenciesAndAgents $true *>&1 | Add-LogTimestamp | Tee-Object -FilePath $logPath
     }
     else {
-        & $script *>&1 | Tee-Object -FilePath $logPath
+        & $script *>&1 | Add-LogTimestamp | Tee-Object -FilePath $logPath
     }
     $seedSucceeded = $?
     $seedExitCode = $LASTEXITCODE
