@@ -42,6 +42,10 @@ Never post a reply before the code it describes is on the remote. Order: make th
 
 An `@copilot` mention anywhere in a posted body, quoted text included, spawns a coding-agent session under Eli's account. Never tag copilot, and never work around the guards in pr-feedback.py, pr-review.py and the pretooluse hook. The posted body is the approved draft byte for byte: never regenerate it from a parse, template or script, and read the exact body back against the approved text before posting.
 
+## Never re-request a review from Copilot
+
+Never re-request a review from Copilot, under any circumstances, and never ask Eli whether to. Only human reviewers are ever re-requested.
+
 ## The PR description is a snapshot of the PR as opened
 
 The description and its Verification section describe the PR as opened. A fix made after that changes the description only when it changes what was done or why, adds a key decision a reviewer needs (`pr-creation.md` § "Writing the PR description"), or makes a sentence in the description false. A fix that only adds tests or changes a count leaves the description alone: its commit and thread reply carry it.

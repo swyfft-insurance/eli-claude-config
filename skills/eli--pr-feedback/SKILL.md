@@ -110,7 +110,9 @@ Apply `pr-mine-address-feedback.md` § "The PR description is a snapshot of the 
 
 ### 9. Re-request review
 
-After every thread is answered, ask one y/n naming each reviewer whose comments were addressed and whose latest review is not an approval. On "y", run `python ~/.claude/scripts/pr-feedback.py rerequest <PR#> <login>` for each.
+Copilot is never re-requested and never named in this question (`pr-mine-address-feedback.md` § "Never re-request a review from Copilot"). When no human reviewer qualifies, skip this step without mentioning it.
+
+After every thread is answered, ask one y/n naming each human reviewer whose comments were addressed and whose latest review is not an approval. On "y", run `python ~/.claude/scripts/pr-feedback.py rerequest <PR#> <login>` for each.
 
 ## Claims
 

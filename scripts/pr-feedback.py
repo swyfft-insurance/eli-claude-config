@@ -6,7 +6,7 @@ Subcommands:
     reply <PR#> <comment-id> <body>   Reply to a review comment
     resolve <thread-id>               Resolve a review thread
     edit <comment-id> <body>          Replace the body of a review comment you posted
-    rerequest <PR#> <login>           Re-request a review, refusing a reviewer whose latest review is an approval
+    rerequest <PR#> <login>           Re-request a review, refusing Copilot and a reviewer whose latest review is an approval
 
 Uses `gh` CLI for GitHub API calls. Must be on PATH.
 """
@@ -220,7 +220,9 @@ def review_reply(pr_number, body):
 
 
 def rerequest(pr_number, login):
-    """Re-request a review. Refuses a reviewer whose latest review is an approval, which a re-request clears."""
+    """Re-request a review. Refuses Copilot, and a reviewer whose latest review is an approval, which a re-request clears."""
+    if "copilot" in login.lower():
+        sys.exit("BLOCKED: a review is never re-requested from Copilot.")
     reviews = gh("pr", "view", str(pr_number), "--repo", f"{OWNER}/{REPO}", "--json", "latestReviews")
     latest = next(
         (r for r in reviews.get("latestReviews", []) if (r.get("author") or {}).get("login") == login), None)
