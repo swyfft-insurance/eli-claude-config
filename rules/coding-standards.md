@@ -72,6 +72,10 @@ A static helper class is only for logic whose callers share no base class. Logic
 
 Before creating a class, search the codebase for the class that already holds that kind of code, and put the code there. Create a new class only when no existing one fits, and the plan says why.
 
+## Being added by the same change isn't, on its own, a reason to group members
+
+Members added by the same change may well belong together, but that alone isn't a reason to group them. Fencing them off in a block, nested class or section of their own makes them look like a unit. When the only thing grouping them is that they were added together, the next person to add a member has to work out why those are separate and which group theirs belongs in. That is session-biased code.
+
 ## Identifier names must be self-documenting
 
 - **Reveal intent to a reader who has never seen the code.** A name says what the thing is, what it holds or returns, and what it is for, read where it is used rather than where it is declared. Favor clarity over brevity.
