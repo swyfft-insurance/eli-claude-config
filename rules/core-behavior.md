@@ -24,6 +24,7 @@ Never write a bare "V1"/"V2". Use the full rater filename, the class-prefixed co
 
 ## Other
 - **Everything that can run in the background runs in the background.** Builds, tests, seeds, scripts, searches and agents all start with `run_in_background`. Eli can then send messages and get answers while the work runs, and you can monitor it. Only a command that finishes within a few seconds runs in the foreground. A plan never says to run anything in the foreground.
+- **A background run holds up only the work that needs its result.** Everything else goes ahead while it runs: the next question, proposal, draft or step. Never tell Eli that something will come once a run finishes unless it depends on that run's result.
 - **Every script you write logs its progress. No exceptions.** It prints each step as the step starts, how many items are done out of the total, and the time elapsed. It prints as it goes, never all at the end, so anyone reading a background run's output can tell how far along it is and when it will finish. A script that doesn't do this is never run.
 - **A script that saves another program's output to a log stamps every line with the time it was written.** Then how long each step took can be read from the log afterward, even when the program logs no timings of its own.
 - "Stop" means zero more tool calls.
