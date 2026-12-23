@@ -53,6 +53,13 @@ The reader, Eli included, doesn't have the ticket, the ACs or the line numbers i
 
 Business-facing writing (YouTrack user stories) uses plain UW/Biz language. Developer-facing writing uses the exact technical term.
 
+## Docs say what the code can't
+
+A doc (an `AGENTS.md`, a README, a rules file) holds what reading the code can't give the reader: what a Swyfft concept means for the business, why the code does what it does, and how separate pieces tie together. A description of what the code does only restates it, and goes stale the next time the code changes.
+- **Write:** what a Swyfft concept is and the business rule behind it, such as "a change to rating must not move the premium on an existing quote or policy"; why a design was chosen; what ties two subsystems together.
+- **Name the code that carries the concept:** naming the class or method where a concept lives tells the reader where to look, such as "`HomeownerStateConfig` is the in-memory set of Homeowner quote definitions".
+- **Don't write:** a method-by-method account of the code, or a list of the configs, carriers or classes that use something, which goes stale when the next one is added.
+
 ## A problem is written as a problem: what is wrong, and what is expected
 
 A description of behavior reads the same whether the behavior is right or wrong. Anything that reports a problem says the behavior is wrong, states the expected behavior, and names where that expectation comes from, such as the ticket or a documented rule.
