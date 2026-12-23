@@ -42,7 +42,7 @@ part of the audit. Resolve it deterministically, and resolve it before any later
    Select-String -Path "$HOME/.claude/plan-types/*.md" -Pattern '^# Plan type: ' | ForEach-Object { $_.Line -replace '^# Plan type: ', '' } > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/plan-types.txt"
    ```
 
-   Every command in this skill saves its output under `artifacts/plan-audit-runs/` (create it first), and the audit acts on the file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
+   Every command in this skill saves its output under `artifacts/plan-audit-runs/` (create it first), and the audit acts on the file (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
 
 3. **Match the declared type against that file exactly.** Then read that type's file in
    `~/.claude/plan-types/` and list every file and skill it names.

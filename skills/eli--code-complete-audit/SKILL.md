@@ -47,7 +47,7 @@ a list written here:
 & "$HOME/.claude/skills/eli--code-complete-audit/audit-files.ps1" | ForEach-Object { Select-String -LiteralPath $_ -Pattern '^## ' } | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" } > "$HOME/.claude/tickets/<ticket-folder>/artifacts/code-complete-runs/sections.txt"
 ```
 
-Read the sections from that file. Every command in this skill saves its output under `artifacts/code-complete-runs/` (create it first), and the audit acts on the file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
+Read the sections from that file. Every command in this skill saves its output under `artifacts/code-complete-runs/` (create it first), and the audit acts on the file (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
 
 **A repo rule file the diff can't touch gets no pass.** When none of the `paths` globs in a repo
 `.claude/rules/*.md` file's frontmatter matches a file in the diff, record one row,

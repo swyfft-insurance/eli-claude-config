@@ -15,7 +15,7 @@ rows he names.
 pwsh -NoProfile -File "$HOME/.claude/skills/eli--ticket-folders-overview/Get-TicketFolders.ps1" > "$HOME/.claude/ticket-folders-overview/overview-<yyyyMMdd-HHmmss>.txt"
 ```
 
-Add `-Json` for machine-readable output when the report needs further filtering, saved the same way with a `.json` extension. Present the result from that file, never from the console.
+Add `-Json` for machine-readable output when the report needs further filtering, saved the same way with a `.json` extension. Present the result from that file.
 
 ## Present the result
 

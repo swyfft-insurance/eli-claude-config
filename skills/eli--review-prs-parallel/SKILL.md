@@ -119,7 +119,7 @@ HARD CAPS:
 REPO (already fetched): C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web
 Read base-branch versions by saving each with: `git -C C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web show origin/development:path/to/file > "{BATCH_FOLDER}/pr-{NUM}-base/path/to/file"`, then reading that file.
 NEVER `git checkout`.
-Save every command's output to a file under {BATCH_FOLDER} and read it from there, never from the console.
+Save every command's output to a file under {BATCH_FOLDER} and read it from there.
 
 PROCESS:
 1. Read the ticket(s) with the read-ticket script — full ticket (description, all comments, custom fields, attachments). The MCP get tools are blocked by the pretooluse hook; use the script:
@@ -204,7 +204,7 @@ reports that land after it. Waiting for the last report is the only order that l
 as the last thing on his screen. Once presentations start, nothing is still running, so nothing can
 land between a question and his answer.
 
-While waiting, do step 4b's work on each PR as its report lands, so the step 3c batch is ready the moment the last report lands. A PR's report is `<batch folder>/pr-<NUM>-review.md`, never the agent's reply.
+While waiting, do step 4b's work on each PR as its report lands, so the step 3c batch is ready the moment the last report lands. A PR's report is `<batch folder>/pr-<NUM>-review.md`.
 
 ### 3c. Batch the plain approves into one message, before any other presentation
 

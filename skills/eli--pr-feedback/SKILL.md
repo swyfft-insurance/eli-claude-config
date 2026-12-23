@@ -17,7 +17,7 @@ gh pr view --json number --jq .number > "$HOME/.claude/tickets/<ticket-folder>/a
 
 Ask only when that errors or returns more than one PR.
 
-Every command in this skill saves its output in the ticket's `artifacts/pr/`, and the skill acts on that file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
+Every command in this skill saves its output in the ticket's `artifacts/pr/`, and the skill acts on that file (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
 
 ## Steps
 

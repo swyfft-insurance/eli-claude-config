@@ -38,7 +38,7 @@ Read the rows-affected count from that file.
 
 ## Step 3: Run via the Run-Seed.ps1 wrapper
 
-The wrapper captures full output to a deterministic file in the ticket's `artifacts/seed/` area (`~/.claude/tickets/<TicketFolder>/artifacts/seed/`) and prints the tail + exit code. Verify completion from that file, never from the printed tail. Direct invocation of `Seed-*-Local.ps1` is denied by the permission rules in `~/.claude/settings.json`.
+The wrapper captures full output to a deterministic file in the ticket's `artifacts/seed/` area (`~/.claude/tickets/<TicketFolder>/artifacts/seed/`) and prints the tail + exit code. Verify completion from that file. Direct invocation of `Seed-*-Local.ps1` is denied by the permission rules in `~/.claude/settings.json`.
 
 For elements:
 ```powershell
