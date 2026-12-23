@@ -24,6 +24,8 @@ An `### After review` bullet, and any sentence it strikes and replaces, is audit
 
 ## 2. Check the description against the rules
 
+Audit the Why first. Record one row per Why item, quoting its source: the ticket's words, the stakeholder's message, or Eli's ruling in the plan. An item whose source isn't quoted, or that describes what the code does or how it was built, is deleted. Its replacement comes from the record, never from the code.
+
 Record one row per `##` heading of the two rule files in `artifacts/pr/body-audit.md`, with a verdict: Satisfied (naming the sentence that earns it), N/A (with the reason), or Violated (fixed, then re-recorded). Derive the headings when the skill runs:
 
     Select-String -Path "$HOME/.claude/step-rules/pr-creation.md", "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" }

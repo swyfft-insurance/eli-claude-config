@@ -17,13 +17,15 @@ Read the plan in its entirety, Progress included. The plan is based on a read of
 
 The PR is the final unit. The description gives the final state of what we produced, never the intermediary steps:
 - **What we did**, explained briefly.
-- **Why**, including each key decision a reviewer needs and why it was made.
+- **Why**: the reason the change exists, and the reason for each key decision a reviewer needs. A reason is a requirement, a defect or a ruling, and it comes from the record: the ticket, a stakeholder's own words, or Eli's ruling in the plan. Each Why item cites its source. A description of what the code does, how it was built, or an argument for a choice is not a reason.
 - **Also in this PR** (optional): changes outside the work the ticket asks for, each with its why. Include the section only when one exists.
   - **In:** a change that isn't a key decision but would make a reviewer ask why it is in the PR.
   - **In:** a captured-assert change the PR carries from an unrelated change, with the change that produced it. Whether the PR carries it at all goes to Eli first, in planning or as soon as it turns up.
   - **Out:** how the work was built, such as a method extracted so a class can override it, logic moved up to a shared base class, or a new virtual member with a neutral default.
   - **Out:** captured-assert changes the PR's own changes produce.
 - **Verification**: one line per suite or check, saying what ran and the result. Describe what ran, never what didn't: no skipped-test counts or skip notes.
+
+Write the Why first, from the record: the ticket's requirement, then each of Eli's rulings in the plan that a reviewer needs. Write What after it.
 
 Keep it short, about 150 words before Verification, but never at the cost of meaning. Every item makes sense on its own to a reviewer who hasn't read the plan, and states its why in full.
 
