@@ -27,7 +27,7 @@ The user gives one of:
 - **A GitHub search query**, e.g. `/eli--review-prs-parallel is:pr is:open review-requested:@me`. Run it verbatim, adding and dropping no qualifiers. The PRs it returns are the batch:
 
   ```powershell
-  gh pr list --repo swyfft-insurance/swyfft_web --search "<query>" --json number,title,author,baseRefName,headRefName,isDraft,headRefOid
+  gh pr list --repo swyfft-insurance/swyfft_web --search "<query>" --json number,title,author,baseRefName,headRefName,isDraft,headRefOid > "<batch folder>/batch.json"
   ```
 
 With no argument, run the query in § "Default search query".
@@ -35,10 +35,14 @@ With no argument, run the query in § "Default search query".
 If the user says "review all the open ones that need review", resolve via:
 
 ```powershell
-gh pr list --repo swyfft-insurance/swyfft_web --search "is:open review:required draft:false" --json number,title,author,isDraft
+gh pr list --repo swyfft-insurance/swyfft_web --search "is:open review:required draft:false" --json number,title,author,isDraft > "<batch folder>/batch.json"
 ```
 
 Default repo is `swyfft-insurance/swyfft_web` unless the user names another.
+
+## The batch folder
+
+Every command output this skill acts on, and every agent's report, is saved in the batch folder `~/.claude/pr-reviews/<yyyyMMdd-HHmmss>/`, created before anything else runs, and read back from there (`meta.md` § "A skill's output is a file, and whatever uses it reads the file"). `<batch folder>` below means that path.
 
 ## Steps
 
@@ -67,7 +71,7 @@ though the parent PR's changes belong to the child.
 Pre-flight already captures `baseRefName`. For any PR whose base is not `development`, resolve it:
 
 ```powershell
-gh pr list --repo swyfft-insurance/swyfft_web --search "head:<baseRefName>" --json number,title,author,state
+gh pr list --repo swyfft-insurance/swyfft_web --search "head:<baseRefName>" --json number,title,author,state > "<batch folder>/pr-<NUM>-parent.json"
 ```
 
 Then, for each stacked PR:
@@ -86,12 +90,13 @@ A large addition count on a stacked PR usually means a generated file, not the p
 Confirm which before describing the size:
 
 ```powershell
-(gh pr view <NUM> --repo swyfft-insurance/swyfft_web --json files | ConvertFrom-Json).files | Sort-Object additions -Descending | Select-Object -First 10 additions, path
+gh pr view <NUM> --repo swyfft-insurance/swyfft_web --json files > "<batch folder>/pr-<NUM>-files.json"
+(Get-Content "<batch folder>/pr-<NUM>-files.json" | ConvertFrom-Json).files | Sort-Object additions -Descending | Select-Object -First 10 additions, path
 ```
 
 ### 2. Fan out
 
-Send a single message with one `Agent` (`general-purpose`) tool call per PR, in parallel. Use this prompt template — fill in `{NUM}`, `{TITLE}`, `{AUTHOR}`, `{TICKETS}`, `{MINUTES}`, `{FILE_COUNT}` and `{OTHER_FILES}` (the last three sized to each PR), and any `{DRAFT_NOTE}` flag:
+Send a single message with one `Agent` (`general-purpose`) tool call per PR, in parallel. Use this prompt template — fill in `{NUM}`, `{TITLE}`, `{AUTHOR}`, `{TICKETS}`, `{BATCH_FOLDER}`, `{MINUTES}`, `{FILE_COUNT}` and `{OTHER_FILES}` (the last three sized to each PR), and any `{DRAFT_NOTE}` flag:
 
 ```
 Review PR #{NUM} on swyfft-insurance/swyfft_web for fundamental bugs and red flags only.
@@ -112,25 +117,26 @@ HARD CAPS:
 - Stop early if you find a Critical issue.
 
 REPO (already fetched): C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web
-Read base-branch versions with: `git -C C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web show origin/development:path/to/file`
+Read base-branch versions by saving each with: `git -C C:/Users/eli.koslofsky/Documents/GitHub/swyfft_web show origin/development:path/to/file > "{BATCH_FOLDER}/pr-{NUM}-base/path/to/file"`, then reading that file.
 NEVER `git checkout`.
+Save every command's output to a file under {BATCH_FOLDER} and read it from there, never from the console.
 
 PROCESS:
 1. Read the ticket(s) with the read-ticket script — full ticket (description, all comments, custom fields, attachments). The MCP get tools are blocked by the pretooluse hook; use the script:
    python ~/.claude/skills/eli--read-ticket/read-ticket.py {TICKET} pr-review-{TICKET}
    The second argument is required here. These are other people's tickets being reviewed, not Eli's own work, so their dumps go in `pr-review-` prefixed folders. Without it every reviewed ticket creates a folder that looks identical to Eli's ticket work under `~/.claude/tickets/`.
    It accepts the readable ID (SW-XXXXX) or the internal entity ID (2-XXXXX). Form a one-sentence understanding of each. Flag scope mismatch with the PR.
-   Read the dump from the folder the script prints. Never copy its output into a scratchpad file: parallel reviewers share the scratchpad, and a generic filename gets overwritten with another PR's ticket.
+   Read the newest `~/.claude/tickets/pr-review-{TICKET}/artifacts/ticket-dumps/*/ticket.json`. Never copy it into a scratchpad file: parallel reviewers share the scratchpad, and a generic filename gets overwritten with another PR's ticket.
 
 2. Fetch PR:
-   gh pr view {NUM} --repo swyfft-insurance/swyfft_web --json files,additions,deletions,body,isDraft,headRefOid
-   gh pr diff {NUM} --repo swyfft-insurance/swyfft_web
+   gh pr view {NUM} --repo swyfft-insurance/swyfft_web --json files,additions,deletions,body,isDraft,headRefOid > "{BATCH_FOLDER}/pr-{NUM}-view.json"
+   gh pr diff {NUM} --repo swyfft-insurance/swyfft_web > "{BATCH_FOLDER}/pr-{NUM}.diff"
 
 3. Fetch existing reviews/comments (don't duplicate already-flagged issues):
-   gh pr view {NUM} --repo swyfft-insurance/swyfft_web --json reviews,comments
-   gh api "repos/swyfft-insurance/swyfft_web/pulls/{NUM}/comments"
+   gh pr view {NUM} --repo swyfft-insurance/swyfft_web --json reviews,comments > "{BATCH_FOLDER}/pr-{NUM}-reviews.json"
+   gh api "repos/swyfft-insurance/swyfft_web/pulls/{NUM}/comments" > "{BATCH_FOLDER}/pr-{NUM}-review-comments.json"
 
-4. For touched files, read base-branch versions via `git show origin/development:...` and form a mental model of the change.
+4. For touched files, read the saved base-branch versions and form a mental model of the change.
 
 5. Assess only Critical (logic bugs, data loss, security) and Major (broken contracts, missed edges, regression risk) **in the CODE**. NO nits, NO style. Read ~/.claude/step-rules/review-findings.md, judge every candidate finding by it, and drop any that fails an answer.
 
@@ -164,7 +170,7 @@ The real ones live outside the diff, or in the gap between the diff and a requir
 
 Your scope-match check compares the DIFF to the TICKET. When the diff deviates from the ticket and the body discloses that deviation with reasoning, that is not a finding: report it in one line as "deviation, disclosed in body" so the orchestrator knows it was already handled.
 
-OUTPUT FORMAT (<600 words):
+OUTPUT FORMAT (<600 words), written to "{BATCH_FOLDER}/pr-{NUM}-review.md". Your reply is only that file's path.
 PR #{NUM} — {one-line summary}
 Reviewed head: {headRefOid}
 Ticket understanding: {one sentence per ticket}
@@ -175,7 +181,7 @@ Findings:
 - [Major] {file:line, then the five answers from review-findings.md}
 (or "No critical/major findings — recommend approve")
 
-DO NOT POST ANYTHING (no gh pr review, no gh pr comment, no gh api ...replies). Return findings only.
+DO NOT POST ANYTHING (no gh pr review, no gh pr comment, no gh api ...replies). Write findings to the file only.
 ```
 
 **Banned phrases in the prompt** (per `pre-pr-review.md`): "be thorough", "trace 2-3 levels", "look hard", "read enough surrounding context", "question your assumptions". Don't add them.
@@ -198,7 +204,7 @@ reports that land after it. Waiting for the last report is the only order that l
 as the last thing on his screen. Once presentations start, nothing is still running, so nothing can
 land between a question and his answer.
 
-While waiting, do step 4b's work on each PR as its report lands, so the step 3c batch is ready the moment the last report lands.
+While waiting, do step 4b's work on each PR as its report lands, so the step 3c batch is ready the moment the last report lands. A PR's report is `<batch folder>/pr-<NUM>-review.md`, never the agent's reply.
 
 ### 3c. Batch the plain approves into one message, before any other presentation
 
@@ -247,10 +253,10 @@ A subagent's findings are unverified claims. They are produced under a 5-minute 
 and a 1-level trace cap, so they routinely rest on a premise the agent never checked. Presenting
 them raw wastes Eli's turn on claims that do not survive first contact with the code.
 
-**Step zero: confirm the review covers the current head** (`pr-theirs-review.md` § "Review the PR as it is now"). Compare the agent's `Reviewed head` with `gh pr view <NUM> --json headRefOid`. If they differ, read the commits added since the reviewed head yourself, before anything else. Never launch another agent for them.
+**Step zero: confirm the review covers the current head** (`pr-theirs-review.md` § "Review the PR as it is now"). Compare the report's `Reviewed head` with `gh pr view <NUM> --json headRefOid > "<batch folder>/pr-<NUM>-head.json"`. If they differ, read the commits added since the reviewed head yourself, before anything else. Never launch another agent for them.
 
 **Step one, before any of the rest: read that PR's body in full** (`gh pr view <NUM> --repo
-swyfft-insurance/swyfft_web --json body --jq '.body'`). Read the whole thing, Reviewer Notes
+swyfft-insurance/swyfft_web --json body --jq '.body' > "<batch folder>/pr-<NUM>-body.md"`, then read that file). Read the whole thing, Reviewer Notes
 included, and kill every finding the author already discloses, explains, or records as deliberate.
 This runs first because it is the cheapest filter in the whole skill: one read against one document
 that routinely answers the finding outright, and no amount of code verification afterwards
@@ -338,21 +344,21 @@ write multi-line/Unicode text directly, no escaping gymnastics.
   {"path": "path/to/file.cs", "line": 42, "body": "Finding text…"},
   {"path": "path/to/other.cs", "line": 100, "body": "Second finding…"}
 ]
-'@ | Set-Content -Encoding utf8NoBOM "$env:TEMP/inline.json"
+'@ | Set-Content -Encoding utf8NoBOM "<batch folder>/pr-{NUM}-inline.json"
 
-python ~/.claude/scripts/pr-review.py comment {NUM} --inline "$env:TEMP/inline.json"
+python ~/.claude/scripts/pr-review.py comment {NUM} --inline "<batch folder>/pr-{NUM}-inline.json"
 ```
 
 **Approve with inline findings** (counts as an approval; each inline thread still blocks merge until resolved). Same JSON file format as above:
 
 ```powershell
-python ~/.claude/scripts/pr-review.py approve {NUM} --inline "$env:TEMP/inline.json"
+python ~/.claude/scripts/pr-review.py approve {NUM} --inline "<batch folder>/pr-{NUM}-inline.json"
 ```
 
 **Request changes** (only if Eli explicitly says so) — body required, inline optional:
 
 ```powershell
-python ~/.claude/scripts/pr-review.py request-changes {NUM} --body-file "$env:TEMP/body.txt" --inline "$env:TEMP/inline.json"
+python ~/.claude/scripts/pr-review.py request-changes {NUM} --body-file "<batch folder>/pr-{NUM}-body.txt" --inline "<batch folder>/pr-{NUM}-inline.json"
 ```
 
 **Reply in another reviewer's inline thread:** `python ~/.claude/scripts/pr-review.py reply {NUM} {COMMENT_ID} --body-file <f>`

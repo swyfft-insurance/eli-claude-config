@@ -5,7 +5,7 @@ description: Audit my most recent message by running every audit that applies to
 
 # Audit Message: run every audit that applies, then say it right or retract it
 
-When invoked, do this and nothing else. The subject is the file passed as the argument, an unsent draft, when there is one, and otherwise the last message you sent before this skill was invoked. Every skill invoked here audits that subject wherever its own instructions say "the last message you sent". Each step runs on the text the step before it produced. A skill invoked here skips its own "present" step, and its output feeds the next step.
+When invoked, do this and nothing else. The subject is the file passed as the argument, an unsent draft, when there is one. Otherwise it is the last message you sent before this skill was invoked, which you first write to a file: the ticket's `artifacts/messages/msg-<yyyyMMdd-HHmmss>.md`, or `~/.claude/messages/` when there's no ticket. Every skill invoked here audits that file wherever its own instructions say "the last message you sent". Each step reads the file and writes its corrected text back to it before the next step runs. A skill invoked here skips its own "present" step.
 
 ## 1. Facts
 
@@ -31,7 +31,7 @@ The rows are the `##` headings of those files, derived when the skill runs:
 
     Select-String -Path "$HOME/.claude/rules/core-behavior.md", "$HOME/.claude/rules/talking-to-eli.md", "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" }
 
-plus the headings of any topical file added. Every heading gets a verdict: **Satisfied** with the sentence that earns it, **N/A** with the reason, or **Violated** with the fix applied. The table goes in `msg-audit.md` in the session scratchpad and is never shown to Eli.
+plus the headings of any topical file added. Every heading gets a verdict: **Satisfied** with the sentence that earns it, **N/A** with the reason, or **Violated** with the fix applied. The table goes in `msg-audit.md` beside the subject file and is never shown to Eli.
 
 ## 6. Word slop
 
@@ -41,9 +41,8 @@ Invoke `/eli--word-slop` on the text steps 1 to 5 produced. It runs last (`~/.cl
 
 Never write a Retractions block, and never quote a failed claim back at Eli. Deleted claims leave no trace in the output.
 
-- **The message survives**: present the full corrected message and nothing else. Every fix is made silently.
+- **The message survives**: present the full corrected message from the subject file and nothing else. Every fix is made silently.
 - **The message does not survive** (its core point fails verification, or it shouldn't have been sent): don't re-present it. Say in one or two sentences that it was wrong, state what is true with its evidence, and re-ask any question that still stands.
-- **The subject is a file**: write the corrected text back to the file before presenting it.
 
 ## 8. Constraints
 

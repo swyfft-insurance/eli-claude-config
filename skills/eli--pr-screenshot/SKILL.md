@@ -12,7 +12,7 @@ description: Capture, outline and attach a screenshot to a PR, only when Eli ask
 
 ### Build the subject with a throwaway test
 
-A throwaway integration test creates the record a screenshot shows and saves it to the local database in the state the screenshot needs. The test prints each record's page URL, which is the page to capture. The test is never committed.
+A throwaway integration test creates the record a screenshot shows and saves it to the local database in the state the screenshot needs. The test prints each record's page URL, which is the page to capture. Run it in the build-and-run form of `testing-execution.md` § "Building and running tests", saved to `artifacts/tests/screenshot-subject.txt`, and read the URL from that file. The test is never committed.
 
 ### Web page (Playwright MCP)
 

@@ -85,7 +85,7 @@ A fix never adds a claim that itself needs checking, and never adds words to def
 
 ## Before replying: justify every change, in writing
 
-Compare your output with the input, sentence by sentence. Write one row per change to `fact-check.md` in the ticket's `artifacts/`, or in the session scratchpad when there is no ticket. The file is never shown to Eli.
+Compare your output with the input, sentence by sentence. Write one row per change to `fact-check.md` in the ticket's `artifacts/`, or in `~/.claude/messages/` when there is no ticket. The file is never shown to Eli.
 
 | Input text | Plain reading, in context | Evidence the plain reading is false |
 

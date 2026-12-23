@@ -44,8 +44,10 @@ One pass per file. A file's sections are its `##` headings, derived when the ski
 a list written here:
 
 ```powershell
-& "$HOME/.claude/skills/eli--code-complete-audit/audit-files.ps1" | ForEach-Object { Select-String -LiteralPath $_ -Pattern '^## ' } | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" }
+& "$HOME/.claude/skills/eli--code-complete-audit/audit-files.ps1" | ForEach-Object { Select-String -LiteralPath $_ -Pattern '^## ' } | ForEach-Object { "$($_.Path):$($_.LineNumber):$($_.Line)" } > "$HOME/.claude/tickets/<ticket-folder>/artifacts/code-complete-runs/sections.txt"
 ```
+
+Read the sections from that file. Every command in this skill saves its output under `artifacts/code-complete-runs/` (create it first), and the audit acts on the file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
 
 **A repo rule file the diff can't touch gets no pass.** When none of the `paths` globs in a repo
 `.claude/rules/*.md` file's frontmatter matches a file in the diff, record one row,
@@ -95,17 +97,17 @@ the remaining sections then run over the surviving comments.
 **Prove every section got a row in this run, mechanically.** After the last pass, run from the repo root:
 
 ```powershell
-pwsh -NoProfile -File "$HOME/.claude/skills/eli--code-complete-audit/section-guard.ps1" <ticket-folder>
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--code-complete-audit/section-guard.ps1" <ticket-folder> > "$HOME/.claude/tickets/<ticket-folder>/artifacts/code-complete-runs/section-guard.txt"
 ```
 
-Any `MISSING` line fails the audit: walk that section and rerun until nothing prints. A
+Any `MISSING` line in that file fails the audit: walk that section and rerun until the file is empty. A
 `NO SECTIONS` line means a governing file has no `##` heading, so none of its rules got a verdict.
 That is a hard stop: tell Eli which file.
 
 ## 3. Terminate
 
 After the last pass, run the line-length gate (`~/.claude/scripts/Test-LineLength.ps1 -Mode branch`,
-then `-Mode local` for anything uncommitted) and re-walk every section whose fixes touched code. Stop
+then `-Mode local` for anything uncommitted), each saved to `code-complete-runs/line-length-<mode>.txt`, and re-walk every section whose fixes touched code. Stop
 when a full pass records zero violations.
 
 ## 4. Output

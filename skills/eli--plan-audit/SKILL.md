@@ -39,10 +39,12 @@ part of the audit. Resolve it deterministically, and resolve it before any later
 2. **Derive the valid types from `~/.claude/plan-types/` at runtime.** Never a list written here or recalled:
 
    ```powershell
-   Select-String -Path "$HOME/.claude/plan-types/*.md" -Pattern '^# Plan type: ' | ForEach-Object { $_.Line -replace '^# Plan type: ', '' }
+   Select-String -Path "$HOME/.claude/plan-types/*.md" -Pattern '^# Plan type: ' | ForEach-Object { $_.Line -replace '^# Plan type: ', '' } > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/plan-types.txt"
    ```
 
-3. **Match the declared type against that output exactly.** Then read that type's file in
+   Every command in this skill saves its output under `artifacts/plan-audit-runs/` (create it first), and the audit acts on the file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
+
+3. **Match the declared type against that file exactly.** Then read that type's file in
    `~/.claude/plan-types/` and list every file and skill it names.
 
 The resolution happens silently. Nothing about it is reported.
@@ -99,16 +101,16 @@ written here. Every rule in a section gets its own row: each bullet, numbered it
 requires, bans or defines something:
 
 ```powershell
-Select-String -Path "$HOME/.claude/step-rules/plan-mode.md" -Pattern '^##' | ForEach-Object { "$($_.LineNumber):$($_.Line)" }
+Select-String -Path "$HOME/.claude/step-rules/plan-mode.md" -Pattern '^##' | ForEach-Object { "$($_.LineNumber):$($_.Line)" } > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/plan-mode-headings.txt"
 ```
 
 Then confirm every Part of the file has headings to audit:
 
 ```powershell
-pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/part-guard.ps1"
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/part-guard.ps1" > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/part-guard.txt"
 ```
 
-Any output fails the audit: that Part has lost its `##` headings, and the search above skips every rule
+Any line in that file fails the audit: that Part has lost its `##` headings, and the search above skips every rule
 in it. Walk the Part by hand, a row per rule, and tell Eli its headings need restoring.
 
 Every heading gets a row whether or not the plan mentions it. The table is written to
@@ -133,11 +135,11 @@ Type-specific playbooks are the minority of what governs a plan. Derive the full
 runtime rather than from any list written here:
 
 ```powershell
-Get-ChildItem "$HOME/.claude/rules/*.md", "$HOME/.claude/step-rules/*.md" | ForEach-Object FullName
+Get-ChildItem "$HOME/.claude/rules/*.md", "$HOME/.claude/step-rules/*.md" | ForEach-Object FullName > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/governing-files.txt"
 ```
 
 Every file in that output gets a one-line verdict: **applies** or **N/A with the reason**. Then derive
-each applying file's rows the same way, `Select-String -Path <file> -Pattern '^##'`, and give every row a verdict in the same table, exactly as in 2a. The files Step 1 names are already in this set
+each applying file's rows the same way, `Select-String -Path <file> -Pattern '^##'` saved to `plan-audit-runs/headings-<file name>.txt`, and give every row a verdict in the same table, exactly as in 2a. The files Step 1 names are already in this set
 and always apply.
 
 The plan's type file, and every `~/.claude/plan-types/` file it names, gets a row per rule, as in 2a:
@@ -160,7 +162,7 @@ A file marked N/A without a reason counts as unaudited, the same as a rule with 
 marked applies, and for `plan-mode.md` and `plan-execution.md`:
 
 ```powershell
-pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/heading-guard.ps1" <ticket-folder> "<rules file>"
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/heading-guard.ps1" <ticket-folder> "<rules file>" > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/heading-guard-<file name>.txt"
 ```
 
 For `plan-mode.md`, `plan-execution.md`, the type file and every `~/.claude/plan-types/` file it names, check that every
@@ -168,14 +170,14 @@ rule has a name and that every name got a row. Run it once per file; frontmatter
 skipped, and indented bullets count:
 
 ```powershell
-pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/rule-name-guard.ps1" <ticket-folder> "<file>"
+pwsh -NoProfile -File "$HOME/.claude/skills/eli--plan-audit/rule-name-guard.ps1" <ticket-folder> "<file>" > "$HOME/.claude/tickets/<ticket-folder>/artifacts/plan-audit-runs/rule-name-guard-<file name>.txt"
 ```
 
-An `UNNAMED` line fails the audit: the rule gets a bold name in its file, with Eli's approval
+An `UNNAMED` line in that file fails the audit: the rule gets a bold name in its file, with Eli's approval
 (`meta.md`), before the audit is done.
 
-Any `MISSING` line fails the audit: walk that section against the plan, record its row, and rerun
-until nothing prints. A one-line verdict standing in for a whole file is exactly what this catches,
+Any `MISSING` line in either guard's file fails the audit: walk that section against the plan, record its row, and rerun
+until the file is empty. A one-line verdict standing in for a whole file is exactly what this catches,
 and it is how a rule gets skipped while the audit reports the file as covered.
 
 ## 3. Claim audit

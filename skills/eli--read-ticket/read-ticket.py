@@ -367,8 +367,8 @@ def main():
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
-    # Print to stdout
-    print(json.dumps(output, indent=2, ensure_ascii=False))
+    # The file is the output. The path tells the caller which dump to read.
+    print(output_file)
 
 
 if __name__ == "__main__":

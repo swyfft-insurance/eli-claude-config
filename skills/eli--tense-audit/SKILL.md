@@ -11,7 +11,7 @@ description: Audit a draft's tense clause by clause. Name the world each clause 
 
 ## 2. One row per clause
 
-Write the table to the ticket's `artifacts/`, or the session scratchpad when there is no ticket. It is never shown to Eli.
+Write the table to the ticket's `artifacts/`, or `~/.claude/messages/` when there is no ticket. It is never shown to Eli.
 
 | Clause | Environment | Code state | Tense-map row | Required tense | Actual tense | Fix |
 

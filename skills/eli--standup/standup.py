@@ -15,6 +15,7 @@ import subprocess
 import urllib.request
 import urllib.parse
 from datetime import date, datetime, timezone, timedelta, tzinfo
+from pathlib import Path
 import calendar
 
 # Force UTF-8 stdout/stderr regardless of the Windows console codepage (cp1252),
@@ -642,7 +643,13 @@ def main():
         "workItems": items,
     }
 
-    print(json.dumps(output, indent=2, ensure_ascii=False))
+    # The file is the output. A re-run with more walk-back replaces the day's file.
+    output_dir = Path.home() / ".claude" / "standups"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / f"standup-{today.isoformat()}.json"
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+    print(output_file)
 
 
 if __name__ == "__main__":

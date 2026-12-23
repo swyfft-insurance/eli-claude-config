@@ -52,7 +52,7 @@ With options:
 
 ## Where the diff is saved
 
-Every run also writes its output to `artifacts/diffs/` in a ticket folder: the one `-TicketFolder` names, or else the one whose name starts with the branch's `SW-XXXXX`. With neither, it goes to `~/.claude/diffs/`. The file is named for the mode and the refs it compares, such as `diff-all-<branch>-vs-origin_development-<yyyyMMdd-HHmmss>.txt`, and the run prints its path last.
+Every run also writes its output to `artifacts/diffs/` in a ticket folder: the one `-TicketFolder` names, or else the one whose name starts with the branch's `SW-XXXXX`. With neither, it goes to `~/.claude/diffs/`. The file is named for the mode and the refs it compares, such as `diff-all-<branch>-vs-origin_development-<yyyyMMdd-HHmmss>.txt`, and the run prints its path last. Read the diff from that file, never from the console.
 
 ## Rules
 

@@ -12,20 +12,22 @@ Every review comment, from a person or a bot (Copilot, Claude), is a claim about
 PR number (`/eli--pr-feedback 19821`). With none, use the current branch's PR without asking:
 
 ```powershell
-gh pr view --json number --jq .number
+gh pr view --json number --jq .number > "$HOME/.claude/tickets/<ticket-folder>/artifacts/pr/pr-number.txt"
 ```
 
 Ask only when that errors or returns more than one PR.
+
+Every command in this skill saves its output in the ticket's `artifacts/pr/`, and the skill acts on that file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file").
 
 ## Steps
 
 ### 1. Fetch
 
 ```powershell
-python ~/.claude/scripts/pr-feedback.py fetch <PR#>
+python ~/.claude/scripts/pr-feedback.py fetch <PR#> > "$HOME/.claude/tickets/<ticket-folder>/artifacts/pr/feedback-<yyyyMMdd-HHmmss>.json"
 ```
 
-Timeout 30000ms. The JSON has `unresolvedThreads` (inline threads, attached to lines) and `reviews` (top-level review bodies). A Copilot review's body is out of scope (`~/.claude/step-rules/pr-mine-address-feedback.md` § "Copilot reviews: inline comments only").
+Timeout 30000ms. Read that file. The JSON has `unresolvedThreads` (inline threads, attached to lines) and `reviews` (top-level review bodies). A Copilot review's body is out of scope (`~/.claude/step-rules/pr-mine-address-feedback.md` § "Copilot reviews: inline comments only").
 
 ### 2. Research
 

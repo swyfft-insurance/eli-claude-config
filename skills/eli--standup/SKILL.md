@@ -30,7 +30,7 @@ Read today's weekday with `Get-Date -Format dddd` and take its format from § "S
 python ~/.claude/skills/eli--standup/standup.py
 ```
 
-Timeout: 60000ms. The script gathers GitHub PRs, YouTrack issues, and YouTrack activities, then outputs structured JSON with work items already attributed to the correct days.
+Timeout: 60000ms. The script gathers GitHub PRs, YouTrack issues, and YouTrack activities, then writes structured JSON, with work items already attributed to the correct days, to `~/.claude/standups/standup-<today>.json` and prints the file's path. Read that file with the Read tool. Every later step works from it.
 
 If the script errors, show the error and stop.
 
@@ -47,7 +47,7 @@ he was in and nothing landed. Ask, naming the day from `lastWorkingDayName` and 
 > 1. **Yes**, use it
 > 2. **No, I was out**, walk back another working day
 
-On "No", re-run the script with one more working day of walk-back and use that output instead.
+On "No", re-run the script with one more working day of walk-back. It replaces the day's file, and every later step reads the new one.
 Repeat until he says he was working, or until a day comes back with work items.
 
 ```powershell

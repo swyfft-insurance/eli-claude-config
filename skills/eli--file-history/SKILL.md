@@ -29,8 +29,8 @@ skill runs MUST end with the bypass token `# via-file-history-skill` (the hook l
 `git blame` and `git show` are file/object-scoped and not blocked, but still append the token when
 this skill runs them, for consistency.
 
-Run via the PowerShell tool:
-`git log -S "GroupAndSetEarliest" --format="%h|%ai|%s" -- path/File.cs # via-file-history-skill`
+Run via the PowerShell tool. Every command this skill runs, `gh` and `read-ticket.py` included, saves its output to a file in the ticket's `artifacts/history/` (create it first), or `~/.claude/history/` when there's no ticket, with the redirect before the bypass token. The skill acts on that file, never the console (`meta.md` § "A skill's output is a file, and whatever uses it reads the file"):
+`git log -S "GroupAndSetEarliest" --format="%h|%ai|%s" -- path/File.cs > "$HOME/.claude/tickets/<ticket-folder>/artifacts/history/log-S-GroupAndSetEarliest.txt" # via-file-history-skill`
 
 To find the ORIGINAL introduction, add `--reverse` and take the first row.
 

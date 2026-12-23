@@ -16,8 +16,10 @@ No arguments required. Just invoke the skill.
 ### 1. Run the script (default — most recent session per CWD)
 
 ```powershell
-pwsh -NoProfile -File "$HOME/.claude/scripts/List-BackgroundTasks.ps1"
+pwsh -NoProfile -File "$HOME/.claude/scripts/List-BackgroundTasks.ps1" > "$HOME/.claude/background-tasks/tasks-<yyyyMMdd-HHmmss>.txt"
 ```
+
+Every run, including the ones in step 2, saves its output to `~/.claude/background-tasks/`, and step 3 reads that file, never the console.
 
 ### 2. If the user asks for all sessions or a specific session
 

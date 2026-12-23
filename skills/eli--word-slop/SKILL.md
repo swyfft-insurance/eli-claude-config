@@ -53,7 +53,7 @@ message a skill prescribes keeps that skill's shape.
 
 ## 4. Record every cut
 
-Before presenting, write `word-slop.md` to the ticket's `artifacts/`, or the session scratchpad
+Before presenting, write `word-slop.md` to the ticket's `artifacts/`, or `~/.claude/messages/`
 when there is no ticket. It is never shown to Eli. One row per sentence of the old message:
 
 | Old sentence | Kept: the part of the ask it answers | Cut: the step 3 bullet or step 1 skill section that cuts it |

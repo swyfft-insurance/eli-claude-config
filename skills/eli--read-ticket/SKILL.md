@@ -28,11 +28,11 @@ Set timeout to 30000ms. The script:
 - Fetches all comments (paginated)
 - Fetches field-change history (Stage transitions, reassignments, priority changes)
 - Downloads all attachments into a timestamped dump under the ticket's folder: `~/.claude/tickets/<TICKET-FOLDER>/artifacts/ticket-dumps/<timestamp>/` (images in `images/`, other files in `attachments/`). `<TICKET-FOLDER>` is optional — it defaults to the issue ID, so a first read lands in `tickets/<ISSUE-ID>/…`; pass an existing plan folder's name to co-locate the dump with that ticket's work.
-- Outputs structured JSON to stdout
+- Writes the ticket as structured JSON to `ticket.json` in that dump folder, and prints the file's path
 
-### 2. Parse the JSON output
+### 2. Read `ticket.json`
 
-The output contains:
+Read the newest `artifacts/ticket-dumps/*/ticket.json` in the ticket folder with the Read tool. It contains:
 
 | Field | Content |
 |-------|---------|

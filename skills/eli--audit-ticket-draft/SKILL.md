@@ -56,9 +56,11 @@ One row per bullet and `##` heading of `writing-tickets.md`, and one row per `##
 `comments-docs-and-external-writing.md`, derived when the skill runs:
 
 ```powershell
-Select-String -Path "$HOME/.claude/step-rules/writing-tickets.md" -Pattern '^(## |- )' | ForEach-Object { "$($_.LineNumber):$($_.Line)" }
-Select-String -Path "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber):$($_.Line)" }
+Select-String -Path "$HOME/.claude/step-rules/writing-tickets.md" -Pattern '^(## |- )' | ForEach-Object { "$($_.LineNumber):$($_.Line)" } > "<draft folder>/ticket-audit-rows-writing-tickets.txt"
+Select-String -Path "$HOME/.claude/rules/comments-docs-and-external-writing.md" -Pattern '^## ' | ForEach-Object { "$($_.LineNumber):$($_.Line)" } > "<draft folder>/ticket-audit-rows-comments-docs.txt"
 ```
+
+`<draft folder>` is the folder the draft file is in. The rows come from those two files.
 
 | Verdict | Means |
 |---|---|
