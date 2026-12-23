@@ -2,6 +2,7 @@
 .SYNOPSIS
     Safe git diff wrapper. Prevents conflating uncommitted vs committed diffs, and never drops
     untracked files.
+    Every run also saves its output to a file, and prints the file's path last.
 
 .PARAMETER Mode
     Required.
@@ -18,6 +19,10 @@
 .PARAMETER Base
     Optional ref that `branch` and `all` compare against instead of origin/development. For a branch
     in a gh stack, pass the branch below it (origin/<branch>) so the diff holds only this layer.
+
+.PARAMETER TicketFolder
+    Optional folder name under ~/.claude/tickets to save the diff in. Without it, the folder whose name
+    starts with the branch's SW-XXXXX. With neither, ~/.claude/diffs.
 #>
 [CmdletBinding()]
 param(
@@ -30,6 +35,8 @@ param(
     [switch]$StatOnly,
 
     [string]$Base,
+
+    [string]$TicketFolder,
 
     [string]$RepoRoot = 'C:\Users\eli.koslofsky\Documents\GitHub\swyfft_web'
 )
@@ -106,12 +113,44 @@ function Show-TrackedDiff {
     & git @gitArgs
 }
 
+function Get-DiffArtifactDirectory {
+    $ticketsRoot = Join-Path $HOME '.claude' 'tickets'
+    if ($TicketFolder) {
+        $ticketPath = Join-Path $ticketsRoot $TicketFolder
+        if (-not (Test-Path $ticketPath)) { throw "Ticket folder '$TicketFolder' does not exist under $ticketsRoot." }
+        return Join-Path $ticketPath 'artifacts' 'diffs'
+    }
+    $ticketId = [regex]::Match("$(git branch --show-current)", 'SW-\d+').Value
+    $ticketMatch = if ($ticketId) {
+        Get-ChildItem $ticketsRoot -Directory |
+            Where-Object { $_.Name -eq $ticketId -or $_.Name.StartsWith("$ticketId-") } |
+            Select-Object -First 1
+    }
+    if ($ticketMatch) { return Join-Path $ticketMatch.FullName 'artifacts' 'diffs' }
+    return Join-Path $HOME '.claude' 'diffs'
+}
+
+# Named for the mode and the two things it compares. local compares the branch with its own last commit.
+function Get-DiffFileName {
+    param([string]$BaseRef)
+    $branch = git branch --show-current
+    if (-not $branch) { $branch = git rev-parse --short HEAD }
+    $compared = if ($Mode -eq 'local') { $branch } else { "$branch-vs-$BaseRef" }
+    "diff-$Mode-$($compared -replace '[\\/]', '_')-$(Get-Date -Format 'yyyyMMdd-HHmmss').txt"
+}
+
 $baseRef = if ($Base) {
     git rev-parse --verify --quiet $Base | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Base ref '$Base' does not exist. Fetch it first." }
     $Base
 } else { Get-DevelopmentRef }
 
+$artifactDirectory = Get-DiffArtifactDirectory
+New-Item -ItemType Directory -Force $artifactDirectory | Out-Null
+$artifactPath = Join-Path $artifactDirectory (Get-DiffFileName -BaseRef $baseRef)
+
+# 6>&1 puts the Write-Host headers in the file too. git's stderr warnings stay on the console only.
+& {
 switch ($Mode) {
     'local' {
         Write-Host "=== DIFF: Uncommitted changes (working tree vs last commit) ===" -ForegroundColor Cyan
@@ -139,3 +178,7 @@ switch ($Mode) {
         Show-UntrackedFiles -ScopePath $Path -Stat:$StatOnly
     }
 }
+} 6>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $artifactPath
+
+Write-Host ""
+Write-Host "Saved to $artifactPath" -ForegroundColor Cyan

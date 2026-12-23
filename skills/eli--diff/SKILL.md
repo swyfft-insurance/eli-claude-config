@@ -22,6 +22,7 @@ Optional flags after the mode:
 - `-Path "path/to/file"` — scope to a specific file or folder. A moved file shows only what changed in it
 - `-Base "origin/<branch below>"`: compare `branch` or `all` against that ref instead of `origin/development`. Use it for a branch in a gh stack.
 - `-RepoRoot "<path>"`: diff a different repo, such as `$HOME/.claude`. Defaults to swyfft_web.
+- `-TicketFolder "<folder>"`: the folder under `~/.claude/tickets/` to save the diff in.
 
 ## Run
 
@@ -48,6 +49,10 @@ With options:
 | `all` | Working tree vs the branch's merge base with `origin/development` | Yes | Yes | Yes |
 
 `branch` and `all` baseline on `origin/development`, never the local `development` ref, which is stale on a machine that lives on feature branches. Fetch first if the remote-tracking ref might be behind.
+
+## Where the diff is saved
+
+Every run also writes its output to `artifacts/diffs/` in a ticket folder: the one `-TicketFolder` names, or else the one whose name starts with the branch's `SW-XXXXX`. With neither, it goes to `~/.claude/diffs/`. The file is named for the mode and the refs it compares, such as `diff-all-<branch>-vs-origin_development-<yyyyMMdd-HHmmss>.txt`, and the run prints its path last.
 
 ## Rules
 

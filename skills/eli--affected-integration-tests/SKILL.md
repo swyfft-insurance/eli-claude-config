@@ -9,7 +9,9 @@ description: Find every integration test whose run reaches the code a change tou
 
 The ticket folder is required. With no ticket folder, stop and ask. `minutes` is the agent's time budget, 3 when omitted. Run it after Eli says his code-complete review is done, simultaneously with the verification build.
 
-## 1. Spawn one fresh agent
+## 1. Save the diff, then spawn one fresh agent
+
+Run `& "$HOME/.claude/scripts/Git-Diff.ps1" -Mode all -TicketFolder <ticket-folder> # via-diff-skill`. It saves the diff and prints the file's path last.
 
 Not a fork. The prompt, with the ticket folder and minutes filled in:
 
@@ -21,10 +23,10 @@ Not a fork. The prompt, with the ticket folder and minutes filled in:
 
 Read only: no edits, builds, test runs or seeds. The repo is `C:\Users\eli.koslofsky\Documents\GitHub\swyfft_web`.
 
-1. Read the diff: `& "$HOME/.claude/scripts/Git-Diff.ps1" -Mode all # via-diff-skill`. Trace every changed `.cs` file outside the test projects, except `*_Generated.cs`.
+1. Read the newest `diff-all-*.txt` in `~/.claude/tickets/<ticket-folder>/artifacts/diffs/`. Trace every changed `.cs` file outside the test projects, except `*_Generated.cs`.
 2. For each changed file, read the `AGENTS.md` of its folder, then find every test in the `*.IntegrationTests` projects whose run reaches the changed code. Trace it by reading the code: from the changed members up through everything that reaches them, including what reaches them without a direct call (DI, factories, registrations), to the entry points the tests call.
 3. Write `~/.claude/tickets/<ticket-folder>/artifacts/tests/affected-integration-tests.md`: one row per test class (project, class, the changed file it reaches). Report the file's path.
 
 ## 3. After the agent
 
-Drop the classes a verification skill in the plan already runs (`plan-mode.md` § "Never list a test a verification skill already runs"). The rest join the verification run (`plan-execution.md` § "Build Once, Run Tests in Parallel", `testing-execution.md` § "Select tests by namespace").
+Read `~/.claude/tickets/<ticket-folder>/artifacts/tests/affected-integration-tests.md`. Drop the classes a verification skill in the plan already runs (`plan-mode.md` § "Never list a test a verification skill already runs"). The rest join the verification run (`plan-execution.md` § "Build Once, Run Tests in Parallel", `testing-execution.md` § "Select tests by namespace").

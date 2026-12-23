@@ -14,6 +14,10 @@ audited-by: []
 - Each rule lives in exactly one place.
 - Every personal skill lives at `~/.claude/skills/eli--<name>/SKILL.md`, and its `name:` carries the same `eli--` prefix. The prefix tells Eli's skills apart from the repo's.
 
+## A skill's output is a file, and whatever uses it reads the file
+
+A skill or script whose output another step uses (a diff, a test list, query results, a report) writes that output to a file in the ticket's `artifacts/`, or under `~/.claude/` when there's no ticket, and says where. A later step, another skill or an agent that uses the output reads that file, never the console output or what the session holds in memory. For example, `Git-Diff.ps1` saves every diff to the ticket's `artifacts/diffs/`, and the agent `/eli--affected-integration-tests` spawns reads the diff from there.
+
 ## Which folder a rule goes in
 
 Everything Claude Code loads on its own stays in context for the whole session, and loads again after every compaction. A rule earns that cost only when nearly every session uses it.
