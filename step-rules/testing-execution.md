@@ -4,6 +4,13 @@ audited-by: [code-complete]
 
 # Test Execution
 
+## ⚠️ Acceptance tests are slow: run only the ones the change needs, and only the cases it needs
+
+An acceptance test (any `*.AcceptanceTests` project, the API lifecycle matrix included) takes minutes to tens of minutes per test. Run one only when no unit or integration test can prove the behavior, and then run only that test:
+- **Filter to one class and one method,** never a namespace, trait or suite.
+- **Run only the cases the change needs.** In a theory or matrix, comment out every row the change doesn't reach for the run, and restore them before the commit.
+- **A behavior the change's unit or integration tests already prove gets no acceptance run.**
+
 ## Test Scope
 Match test scope to change scope: a changed test file runs that test, and changed production code runs the tests that cover it. Never default to the full suite.
 
